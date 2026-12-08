@@ -15,6 +15,7 @@ const libNet = require("./lib/net");
 const libSession = require("./lib/session");
 const libOverlayStyle = require("./lib/overlaystyle");
 const libTheme = require("./lib/theme");
+const libLeagues = require("./lib/leagues");
 const { computeCropRect, intersect } = require("./lib/capture");
 
 // iconita din taskbar: in dev electron.exe are iconita Electron daca fereastra nu are
@@ -652,18 +653,25 @@ async function doUpdate(asset) {
 // primaryValue = pret in moneda PRIMARA a ligii (core.primary: de obicei "divine",
 // dar pe hardcore poate fi "exalted"). Normalizam totul la "per 1 Divine" mai jos.
 const NINJA_BASE = "https://poe.ninja/poe2/api/economy";
+const NINJA_INDEX = "https://poe.ninja/poe2/api/data/index-state";
 // User-Agent cu versiunea reala a aplicatiei (era hardcodat "1.0")
 const NINJA_UA = `PathOfExpedition/${app.getVersion()} (desktop app; contact: local)`;
+const NINJA_HEADERS = {
+  "User-Agent": NINJA_UA,
+  "Accept": "application/json",
+  "Referer": "https://poe.ninja/poe2/",
+};
 // Categoriile care apar efectiv ca recompense in panoul Runeshape/Expedition.
 // Restul categoriilor din poe.ninja nu apar niciodata in panou si doar
 // maresc suprafata de potriviri fuzzy gresite.
 const NINJA_TYPES = ["Currency", "Runes", "Expedition", "Verisium", "UncutGems"];
-// Ligile oferite in dropdown.
+// Ligile oferite in dropdown: index-state-ul poe.ninja + fallback local.
 // Sirul e folosit VERBATIM ca parametru "league" al API-ului poe.ninja, asa ca
-// "HC X" e varianta Hardcore a ligii "X". "Standard" e liga permanenta (poe.ninja
-// are date reale de exchange pentru ea); "Hardcore" permanent e omis intentionat
-// (poe.ninja n-are date de exchange pentru el).
-const AVAILABLE_LEAGUES = ["Forbidden Rites", "HC Forbidden Rites", "Runes of Aldur", "HC Runes of Aldur", "Standard"];
+// "HC X" e varianta Hardcore a ligii "X".
+let availableLeagues = libLeagues.normalize(null);
+function pricesEmpty() {
+  return !priceCache || !priceCache.map || Object.keys(priceCache.map).length === 0;
+}
 let priceCache = { map: {}, keys: [], keysByLength: {}, fetchedAt: 0 };   // map: nameLower -> {price, id, name}; price = in Divine
 let pricesStale = false;                      // true = afisam prețuri din snapshot local (offline)
 const PRICE_TTL = 5 * 60 * 1000;               // 5 min (respectam cache-ul lor ~5 min)
@@ -858,16 +866,28 @@ function valueTier(div) {
 // la refresh manual), ca timestamp-ul din footer sa fie mereu real
 function notifyPrices() {
   if (win && !win.isDestroyed()) {
-    win.webContents.send("prices", { at: priceCache.fetchedAt, stale: pricesStale });
+    win.webContents.send("prices", { at: priceCache.fetchedAt, stale: pricesStale, empty: pricesEmpty() });
+  }
+}
+// Lista de ligi vine de la poe.ninja (aceleasi date ca site-ul). Pornirea are
+// fallback local, deci UI-ul functioneaza si offline sau imediat dupa o lansare.
+async function refreshLeagues() {
+  try {
+    const r = await fetchT(NINJA_INDEX, { headers: NINJA_HEADERS }, 15000);
+    if (!r.ok) { log("leagues: HTTP", r.status); return; }
+    const j = await r.json();
+    const next = libLeagues.normalize(j);
+    if (!next.length) return;
+    availableLeagues = next;
+    if (win && !win.isDestroyed()) win.webContents.send("leagues", availableLeagues);
+    log("leagues: updated", availableLeagues.join(" | "));
+  } catch (e) {
+    log("leagues: refresh failed", e.message);
   }
 }
 async function fetchPrices(league) {
   log("fetchPrices: START league=", league);
-  const headers = {
-    "User-Agent": NINJA_UA,
-    "Accept": "application/json",
-    "Referer": "https://poe.ninja/poe2/",
-  };
+  const headers = NINJA_HEADERS;
   const tasks = NINJA_TYPES.map(async (type) => {
     const url = `${NINJA_BASE}/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`;
     try {
@@ -922,6 +942,13 @@ async function fetchPrices(league) {
   if (Object.keys(map).length === 0) {
     // poe.ninja / retea indisponibila: recadere la ultimul snapshot local (aceeasi liga)
     if (loadPricesSnapshot(league)) { notifyPrices(); return priceCache.map; }
+    // Liga nu are inca date (ex. o liga noua neindexata de poe.ninja). Marcam
+    // cache-ul gol si fetchedAt=0, ca UI-ul sa spuna clar "unavailable".
+    priceCache = { map: {}, keys: [], keysByLength: {}, fetchedAt: 0 };
+    pricesStale = false;
+    log("fetchPrices: no data for league", league);
+    notifyPrices();
+    return map;
   }
   pricesStale = false;
   priceCache = { map, keys: Object.keys(map), keysByLength, fetchedAt: Date.now() };
@@ -1027,7 +1054,7 @@ function configPath() {
   return path.join(app.getPath("userData"), "config.json");
 }
 function loadConfig() {
-  const defaults = { league: "Forbidden Rites", region: null, runeRegion: null, overlay: false,
+  const defaults = { league: libLeagues.DEFAULT_LEAGUE, region: null, runeRegion: null, overlay: false,
     runeOverlay: false, soundAlert: false, alertMin: 1, minDivine: 0, hideNames: false, font: "segoe",
     lang: "en", langAuto: true, gameLang: "auto", overlayStyle: libOverlayStyle.normalize({}),
     theme: libTheme.DEFAULT };
@@ -1267,7 +1294,7 @@ async function doScan(force) {
       }
     }
     if (!force && pHash === lastScanHash && lastScanLang === gameLang && priceCache.fetchedAt === lastScanPricesAt) {
-      return { rows: lastRows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, unchanged: true };
+      return { rows: lastRows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), unchanged: true };
     }
     log("doScan: START");
     // salvam PNG in temp (cu path Windows ca sa mearga WinRT StorageFile)
@@ -1301,7 +1328,7 @@ async function doScan(force) {
       lastScanHash = langChanged ? null : pHash;
       lastScanLang = gameLang;
       lastScanPricesAt = priceCache.fetchedAt;
-      return { rows: [], at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, panelMissing: true };
+      return { rows: [], at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), panelMissing: true };
     }
     const rows = parseLines(lines);
     // FILTRU CHAT: pastram doar randuri cu cantitate explicita (Nx) SAU item cunoscut in API.
@@ -1344,7 +1371,7 @@ async function doScan(force) {
       log("alert: new items >= " + alertMin + " div:", newHigh);
       if (win && !win.isDestroyed()) win.webContents.send("alert", { count: newHigh, min: alertMin });
     }
-    return { rows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale };
+    return { rows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty() };
   } catch (e) {
     return { rows: [], error: String(e) };
   }
@@ -1529,7 +1556,7 @@ function notifyRuneOverlayState() {
 }
 
 // ---------- IPC ----------
-ipcMain.handle("get-config", () => ({ ...config, version: app.getVersion(), availableLeagues: AVAILABLE_LEAGUES, pricesAt: priceCache.fetchedAt, pricesStale, portable: IS_PORTABLE, guideEnabled: GUIDE_ENABLED, session: libSession.summary(session, Date.now()) }));
+ipcMain.handle("get-config", () => ({ ...config, version: app.getVersion(), availableLeagues, pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), portable: IS_PORTABLE, guideEnabled: GUIDE_ENABLED, session: libSession.summary(session, Date.now()) }));
 // ---------- Rune Planner (baza de date + reverse-lookup) ----------
 // Datele (data/runes.json + data/recipes.json) se incarca o singura data.
 planner.loadData();
@@ -1634,7 +1661,7 @@ function poeNinjaItemUrl(league, category, name) {
 // pagina itemului pe poe.ninja (volum, istoric de pret); URL-ul e construit in main
 // din componente validate (rendererul nu poate injecta un URL arbitrar).
 function openItemPage(r) {
-  const league = r && AVAILABLE_LEAGUES.includes(r.league) ? r.league : config.league;
+  const league = r && availableLeagues.includes(r.league) ? r.league : config.league;
   const category = r && NINJA_TYPES.includes(r.category) ? r.category : null;
   const raw = r ? (r.matchedName || r.name) : null;   // numele din API (nu textul OCR)
   const name = typeof raw === "string" && nameSlug(raw) ? raw : null;
@@ -1684,7 +1711,7 @@ ipcMain.handle("open-debug", () => {
   debugWin.on("closed", () => { debugWin = null; });
 });
 ipcMain.handle("set-league", async (_e, league) => {
-  if (!AVAILABLE_LEAGUES.includes(league)) return config.league;
+  if (!availableLeagues.includes(league)) return config.league;
   config.league = league;
   saveConfig();
   log("set-league:", league);
@@ -1700,9 +1727,9 @@ ipcMain.handle("refresh-prices", async () => {
     // re-pretuieste randurile deja afisate, fara o noua captura OCR
     repriceLastRows();
     if (lastRows.length) {
-      broadcast({ rows: lastRows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale });
+      broadcast({ rows: lastRows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty() });
     }
-    return { ok: true, count: Object.keys(map).length, at: priceCache.fetchedAt, stale: pricesStale };
+    return { ok: true, count: Object.keys(map).length, at: priceCache.fetchedAt, stale: pricesStale, empty: pricesEmpty() };
   } catch (e) {
     return { ok: false, error: String(e) };
   }
@@ -1917,6 +1944,8 @@ if (isSingleInstance) app.whenReady().then(() => {
   }
   saveConfig();
   createWindow();
+  // lista de ligi: din poe.ninja, cu fallback local; nu blocheaza pornirea
+  refreshLeagues().catch(() => {});
   // limba jocului (numele localizate + motorul OCR) trebuie rezolvata INAINTE de
   // primul scan: altfel overlay-ul compara nume germane cu preturi englezesti.
   refreshGameLang().catch(() => {});
@@ -1925,18 +1954,20 @@ if (isSingleInstance) app.whenReady().then(() => {
   if (config.region) startPoll();
   // preturile: in background (cu timeout), NU blocheaza deschiderea ferestrelor.
   // primul scan (la 3s) le prinde deja incarcate; pana atunci itemele arata "unknown".
-  fetchPrices(config.league || "Forbidden Rites").catch(() => {});
+  fetchPrices(config.league || libLeagues.DEFAULT_LEAGUE).catch(() => {});
   // auto-refresh preturi la 30 min
   setInterval(async () => {
     try {
-      await fetchPrices(config.league || "Forbidden Rites");
+      await fetchPrices(config.league || libLeagues.DEFAULT_LEAGUE);
       log("auto-refresh: prices updated", Object.keys(priceCache.map).length);
     } catch (e) { log("auto-refresh: error", e.message || e); }
   }, 30 * 60 * 1000);
+  // ligile se schimba rar; reimprospatam lista la fiecare 6 ore
+  setInterval(() => { refreshLeagues().catch(() => {}); }, 6 * 60 * 60 * 1000);
   // daca ramanem pe prețuri "stale" (offline), reîncercam la 5 min
   setInterval(async () => {
     if (!pricesStale) return;
-    try { await fetchPrices(config.league || "Forbidden Rites"); }
+    try { await fetchPrices(config.league || libLeagues.DEFAULT_LEAGUE); }
     catch (e) { log("retry prices:", e.message || e); }
   }, 5 * 60 * 1000);
 });

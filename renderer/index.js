@@ -50,10 +50,12 @@ function ping() {
   } catch {}
 }
 
-let lastPricesAt = null, lastPricesStale = false;
-function setPricesTime(ts, stale) {
+let lastPricesAt = null, lastPricesStale = false, lastPricesEmpty = false;
+function setPricesTime(ts, stale, empty) {
   lastPricesAt = ts || null;
   lastPricesStale = !!stale;
+  lastPricesEmpty = !!empty;
+  if (lastPricesEmpty) { pricesTimeEl.textContent = T("footer.pricesUnavailable"); return; }
   const suffix = stale ? T("footer.cachedOffline") : "";
   const pad = (n) => String(n).padStart(2, "0");
   if (!ts) { pricesTimeEl.textContent = T("footer.pricesUpdated", { when: T("footer.never") + suffix }); return; }
@@ -61,6 +63,11 @@ function setPricesTime(ts, stale) {
   const date = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
   const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   pricesTimeEl.textContent = T("footer.pricesUpdated", { when: `${date} ${time}${suffix}` });
+}
+function fillLeagues(list, selected) {
+  const all = [...new Set([...(list || []), selected].filter(Boolean))];
+  leagueEl.innerHTML = all.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+  leagueEl.value = all.includes(selected) ? selected : (all[0] || "");
 }
 
 function esc(s) {
@@ -164,11 +171,13 @@ function render(rows, error, panelMissing, errorKey) {
 leagueEl.onchange = async () => {
   statusEl.textContent = T("status.switchingLeague");
   await window.api.setLeague(leagueEl.value);
-  statusEl.textContent = T("status.league", { league: leagueEl.value });
   const cfg = await window.api.getConfig();
-  setPricesTime(cfg.pricesAt, cfg.pricesStale);
+  setPricesTime(cfg.pricesAt, cfg.pricesStale, cfg.pricesEmpty);
   const r = await window.api.scanNow();
   render(r.rows, r.error, r.panelMissing, r.errorKey);
+  statusEl.textContent = (r && r.pricesEmpty && !r.error && !r.errorKey)
+    ? T("status.pricesUnavailable")
+    : T("status.league", { league: leagueEl.value });
 };
 
 let hasRegion = false;
@@ -183,9 +192,8 @@ async function boot() {
   if (!guideEnabled && document.getElementById("tab-guide")) {
     document.getElementById("tab-guide").hidden = true;
   }
-  leagueEl.innerHTML = leagues.map(l => `<option value="${l}">${l}</option>`).join("");
-  leagueEl.value = cfg.league || leagues[0] || "";
-  setPricesTime(cfg.pricesAt, cfg.pricesStale);
+  fillLeagues(leagues, cfg.league || leagues[0] || "");
+  setPricesTime(cfg.pricesAt, cfg.pricesStale, cfg.pricesEmpty);
   setOvlBtn(!!cfg.overlay);
   setSndBtn(!!cfg.soundAlert);
   setNmBtn(!cfg.hideNames);
@@ -402,9 +410,9 @@ async function refreshPricesNow() {
   statusEl.textContent = T("status.loadingPrices");
   const r = await window.api.refreshPrices();
   if (btn) btn.disabled = false;
-  if (r.at) setPricesTime(r.at, r.stale);
+  if (r.at || r.empty) setPricesTime(r.at, r.stale, r.empty);
   statusEl.textContent = r.ok
-    ? (r.stale ? T("status.pricesCached", { n: r.count }) : T("status.pricesUpdated", { n: r.count }))
+    ? (r.empty ? T("status.pricesUnavailable") : (r.stale ? T("status.pricesCached", { n: r.count }) : T("status.pricesUpdated", { n: r.count })))
     : T("status.error", { error: r.error });
   return r;
 }
@@ -478,12 +486,13 @@ document.getElementById("optDebug").onclick = () => {
 };
 
 window.api.onScan((data) => {
-  if (data.pricesAt) setPricesTime(data.pricesAt, data.pricesStale);
+  if (data.pricesAt || data.pricesEmpty !== undefined) setPricesTime(data.pricesAt, data.pricesStale, data.pricesEmpty);
   if (data.session) renderSession(data.session);
   render(data.rows, data.error, data.panelMissing, data.errorKey);
 });
 window.api.onSession((s) => renderSession(s));
-window.api.onPrices((d) => { if (d && d.at) setPricesTime(d.at, d.stale); });
+window.api.onPrices((d) => { if (d) setPricesTime(d.at, d.stale, d.empty); });
+window.api.onLeagues((list) => { fillLeagues(list, leagueEl.value); });
 document.getElementById("sessReset").onclick = async () => {
   const r = await window.api.resetSession();
   if (r && r.ok) {
@@ -740,7 +749,7 @@ function relang() {
   gameLangSel.options[0].textContent = T("opt.gameLangAuto");
   langSel.value = langAuto ? "auto" : I18N.lang;
   setOvlBtn(overlayOn); setSndBtn(soundOn); setNmBtn(namesOn);
-  setPricesTime(lastPricesAt, lastPricesStale);
+  setPricesTime(lastPricesAt, lastPricesStale, lastPricesEmpty);
   render(curRows, null);
   if (lastSession) renderSession(lastSession);
   renderChips(); renderChase(); updatePlan(); renderCombos();

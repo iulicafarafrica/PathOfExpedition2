@@ -33,6 +33,7 @@ contextBridge.exposeInMainWorld("api", {
   onScan: (cb) => ipcRenderer.on("scan", (_e, data) => cb(data)),
   onAlert: (cb) => ipcRenderer.on("alert", (_e, data) => cb(data)),
   onPrices: (cb) => ipcRenderer.on("prices", (_e, data) => cb(data)),
+  onLeagues: (cb) => ipcRenderer.on("leagues", (_e, data) => cb(data)),
   onSession: (cb) => ipcRenderer.on("session", (_e, data) => cb(data)),
   onOverlayStyle: (cb) => ipcRenderer.on("app-overlay-style", (_e, s) => cb(s)),
   // avertismente din main proces (ex. fereastra blocata) - audit S6

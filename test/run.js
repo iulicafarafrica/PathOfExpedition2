@@ -639,6 +639,40 @@ t("theme.normalize: orice valoare necunoscuta cade pe parchment", () => {
   assert.strictEqual(libTheme.normalize(undefined), "parchment");
 });
 
+// ---------- leagues (lista poe.ninja + fallback) ----------
+const libLeagues = require("../lib/leagues");
+t("leagues.normalize: include liga noua chiar daca poe.ninja nu o are inca", () => {
+  const list = libLeagues.normalize({
+    economyLeagues: [{ name: "Standard" }],
+    oldEconomyLeagues: [{ name: "Forbidden Rites" }],
+  });
+  assert.strictEqual(list[0], libLeagues.DEFAULT_LEAGUE);
+  assert.ok(list.includes("HC Conquerors of Wraeclast"));
+  assert.ok(list.includes("Standard"));
+  assert.ok(list.includes("Forbidden Rites"));
+});
+t("leagues.fromIndexState: sare peste SSF si ligile private", () => {
+  const list = libLeagues.fromIndexState({
+    economyLeagues: [
+      { name: "Standard" },
+      { name: "Conquerors of Wraeclast" },
+      { name: "Private League", isPrivate: true },
+    ],
+    oldEconomyLeagues: [{ name: "SSF Forbidden Rites" }, { name: "Forbidden Rites" }],
+  });
+  assert.deepStrictEqual(list, ["Standard", "Conquerors of Wraeclast", "Forbidden Rites"]);
+});
+t("leagues.normalize: fara duplicate si cu ligile vechi pastrate", () => {
+  const list = libLeagues.normalize({
+    economyLeagues: [{ name: "Standard" }, { name: "HC Conquerors of Wraeclast" }],
+    oldEconomyLeagues: [{ name: "Forbidden Rites" }, { name: "Forbidden Rites" }],
+  });
+  assert.strictEqual(new Set(list).size, list.length);
+  for (const name of ["Conquerors of Wraeclast", "HC Conquerors of Wraeclast", "Standard", "Forbidden Rites", "Runes of Aldur"]) {
+    assert.ok(list.includes(name), "lipseste " + name);
+  }
+});
+
 // ---------- ordinea de initializare in main.js ----------
 t("main.js: constantele folosite de loadConfig sunt declarate inainte de apel", () => {
   const fs = require("node:fs");

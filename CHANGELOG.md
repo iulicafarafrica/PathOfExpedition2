@@ -4,6 +4,15 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.3.2] - 2026-12-08
+
+### Added
+- Support for the Conquerors of Wraeclast league, including its Hardcore variant, and the new league as the default for new installations.
+- League list refreshed from poe.ninja's index state, with a local fallback. Legacy leagues remain available for existing characters.
+
+### Changed
+- When poe.ninja has not published prices for a league yet, the app now says so explicitly instead of showing an old or empty price snapshot.
+
 ## [1.3.1] - 2026-11-21
 
 ### Added
