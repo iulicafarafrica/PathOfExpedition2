@@ -4,6 +4,21 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.4.0] - 2026-12-11
+
+### Added
+- Redesigned main window layout: grouped toolbar (League, Filter, Capture, Actions), a price card with column headers, a session rail with stat tiles, and a settings drawer grouped by Appearance, Alerts, Overlay style and Data.
+- Session tiles for drops, best drop, run time and panel total, with Reset run and History actions and a visible previous-runs list.
+
+### Changed
+- Flat visual language across the main window: larger corner radii on controls and cards, lighter surfaces with thin borders, a darker parchment background, and larger base type sizes.
+- The minimum-value filter now uses a switch control, matching the quick filter chips.
+- Main window zoom adjusted to 1.0 to match the new type sizes. The in-game overlay, OCR and themes behaviour are unchanged.
+
+### Fixed
+- Undefined CSS variables for the switch track, chip state and input surfaces, which could leave those controls unpainted.
+- Tabs are now real buttons with selected state, the settings drawer closes with Escape, and keyboard focus is visible on interactive controls.
+
 ## [1.3.2] - 2026-12-08
 
 ### Added

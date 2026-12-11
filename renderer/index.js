@@ -14,6 +14,9 @@ const alertMinSel = document.getElementById("alertMinSel");
 const sessTotalEl = document.getElementById("sessTotal");
 const sessRateEl = document.getElementById("sessRate");
 const sessStatsEl = document.getElementById("sessStats");
+const sessDropsEl = document.getElementById("sessDrops");
+const sessBestEl = document.getElementById("sessBest");
+const sessTimeEl = document.getElementById("sessTime");
 const sessHistoryEl = document.getElementById("sessHistory");
 let overlayOn = false;
 let soundOn = false;
@@ -55,6 +58,14 @@ function setPricesTime(ts, stale, empty) {
   lastPricesAt = ts || null;
   lastPricesStale = !!stale;
   lastPricesEmpty = !!empty;
+  const pill = document.getElementById("pricesPill");
+  const pillText = document.getElementById("pricesPillText");
+  if (pill && pillText) {
+    pill.classList.toggle("warn", !!empty || !!stale);
+    pillText.textContent = empty ? T("prices.pillUnavailable") : stale ? T("footer.cachedOffline") : T("status.scanning");
+  }
+  const strip = document.getElementById("statusStrip");
+  if (strip) strip.classList.toggle("warn", !!empty);
   if (lastPricesEmpty) { pricesTimeEl.textContent = T("footer.pricesUnavailable"); return; }
   const suffix = stale ? T("footer.cachedOffline") : "";
   const pad = (n) => String(n).padStart(2, "0");
@@ -68,6 +79,11 @@ function fillLeagues(list, selected) {
   const all = [...new Set([...(list || []), selected].filter(Boolean))];
   leagueEl.innerHTML = all.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
   leagueEl.value = all.includes(selected) ? selected : (all[0] || "");
+  syncSubtitle();
+}
+function syncSubtitle() {
+  const el = document.getElementById("appSubtitle");
+  if (el) el.textContent = leagueEl.value ? leagueEl.value + " · poe.ninja" : "";
 }
 
 function esc(s) {
@@ -84,15 +100,23 @@ function sessionRate(run) {
   const ms = Math.max((run.endedAt || 0) - (run.startedAt || 0), 60000);
   return ((run.totalDivine || 0) / (ms / 3600000)).toFixed(1);
 }
+function fmtDuration(ms) {
+  const totalMin = Math.floor((Number(ms) || 0) / 60000);
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  return h > 0 ? h + "h " + String(m).padStart(2, "0") + "m" : m + "m";
+}
 function renderSession(s) {
   if (!s) return;
   lastSession = s;
-  sessTotalEl.textContent = fmtDiv(s.totalDivine) + " div";
+  sessTotalEl.textContent = fmtDiv(s.totalDivine);
   sessRateEl.textContent = (s.count > 0 && s.durationMs >= 60000)
     ? T("session.rate", { n: s.perHour.toFixed(1) })
     : "—";
   const best = s.best ? T("session.best", { name: s.best.name, n: fmtDiv(s.best.value) }) : "—";
-  sessStatsEl.textContent = T("session.stats", { count: s.count || 0, best });
+  if (sessStatsEl) sessStatsEl.textContent = T("session.stats", { count: s.count || 0, best });
+  if (sessDropsEl) sessDropsEl.textContent = String(s.count || 0);
+  if (sessBestEl) sessBestEl.textContent = s.best ? fmtDiv(s.best.value) + " div" : "—";
+  if (sessTimeEl) sessTimeEl.textContent = fmtDuration(s.durationMs);
   const hist = Array.isArray(s.history) ? s.history : [];
   if (!hist.length) {
     sessHistoryEl.innerHTML = `<div class="empty">${esc(T("session.empty"))}</div>`;
@@ -109,14 +133,15 @@ function renderSession(s) {
       count: run.count || 0,
       rate: sessionRate(run),
     });
-    return `<div class="sess-run"><span class="sd">${esc(when)}</span><span class="sr">${esc(row)}</span></div>`;
+    const parts = row.split("·").map((x) => x.trim());
+    return `<div class="sess-run"><span class="sd">${esc(when)}</span><b class="st">${esc(parts[0] || "")}</b><span class="sr">${esc(parts[1] || "")}</span></div>`;
   }).join("");
 }
 
 // mini-grafic 7 zile din sparkline.data (aceeasi logica precum in overlay)
 function sparkSvg(data, trend) {
   if (!Array.isArray(data) || data.length < 2) return "";
-  const w = 46, h = 14, p = 1.5;
+  const w = 56, h = 18, p = 2;
   const min = Math.min(...data), max = Math.max(...data);
   const span = (max - min) || 1;
   const pts = data.map((v, i) => {
@@ -124,12 +149,14 @@ function sparkSvg(data, trend) {
     const y = p + (1 - (v - min) / span) * (h - 2 * p);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(" ");
-  const col = trend === "down" ? "#8a2a2a" : trend === "up" ? "#2f6b34" : "#8a7a55";
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+  const col = trend === "down" ? "var(--red)" : trend === "up" ? "var(--green)" : "var(--ink-soft)";
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" style="stroke:${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 }
 
 function render(rows, error, panelMissing, errorKey) {
   curRows = error ? [] : rows;
+  const panelEl = document.getElementById("sessPanel");
+  if (panelEl) panelEl.textContent = fmtDiv((rows || []).reduce((a, r) => a + (r.totalDivine || 0), 0)) + " div";
   // errorKey = cheie de traducere (mesajul vine din main proces, deja localizat in UI)
   const msg = errorKey ? T(errorKey) : error;
   if (msg) { listEl.innerHTML = `<div class="err">${esc(msg)}</div>`; return; }
@@ -146,10 +173,11 @@ function render(rows, error, panelMissing, errorKey) {
   listEl.innerHTML = shown.map((r, i) => {
     const ico = r.icon ? `<img class="ico" src="${esc(r.icon)}" alt="">` : "";
     const name = esc(r.displayName || r.matchedName || r.name);
+    const sub = r.category ? `<span class="item-sub">${esc(r.category)}</span>` : "";
     const tier = r.tier ? ` ${r.tier}` : "";
     const clickable = r.matchedName ? " clickable" : "";
     const spark = `<span class="spark">${sparkSvg(r.trendData, r.trend)}</span>`;
-    let trend = '<span class="trend"></span>';
+    let trend = "";
     if (r.trend === "up" || r.trend === "down") {
       const arrow = r.trend === "up" ? "▲" : "▼";
       const pct = Number.isFinite(r.trendPct) ? " " + Math.abs(r.trendPct).toFixed(1) + "%" : "";
@@ -157,7 +185,7 @@ function render(rows, error, panelMissing, errorKey) {
       trend = `<span class="trend ${r.trend}${pump}">${arrow}${pct}</span>`;
     }
     const price = r.display ? esc(r.display.text) : "?";
-    return `<div class="row${tier}${clickable}" data-i="${i}">${ico}<span class="name">${name}</span>${spark}${trend}<span class="qty">${esc(r.qty)}x</span><span class="price">${price}</span></div>`;
+    return `<div class="row${tier}${clickable}" data-i="${i}">${ico}<span class="name"><span class="item-name">${name}</span>${sub}</span>${spark}<span class="qty">${esc(r.qty)}x</span><span class="price"><span class="price-main">${price}</span>${trend}</span></div>`;
   }).join("");
   // click pe un rand cu preț -> pagina itemului pe poe.ninja (volum, istoric)
   listEl.querySelectorAll(".row.clickable").forEach((el) => {
@@ -171,6 +199,7 @@ function render(rows, error, panelMissing, errorKey) {
 leagueEl.onchange = async () => {
   statusEl.textContent = T("status.switchingLeague");
   await window.api.setLeague(leagueEl.value);
+  syncSubtitle();
   const cfg = await window.api.getConfig();
   setPricesTime(cfg.pricesAt, cfg.pricesStale, cfg.pricesEmpty);
   const r = await window.api.scanNow();
@@ -330,10 +359,12 @@ gameLangSel.onchange = async () => {
     statusEl.textContent = r.ocr === false ? T("status.ocrLangMissing", { lang: label }) : T("status.gameLang", { lang: label });
   }
 };
-function closeOpt() { optMenu.hidden = true; }
-optBtn.onclick = (e) => { e.stopPropagation(); optMenu.hidden = !optMenu.hidden; };
+function closeOpt() { optMenu.hidden = true; optBtn.setAttribute("aria-expanded", "false"); }
+optBtn.onclick = (e) => { e.stopPropagation(); optMenu.hidden = !optMenu.hidden; optBtn.setAttribute("aria-expanded", String(!optMenu.hidden)); };
 optMenu.onclick = (e) => e.stopPropagation();   // click in meniu nu-l inchide
+document.getElementById("optClose").onclick = () => closeOpt();
 document.addEventListener("click", () => closeOpt());
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeOpt(); });
 fontSel.onchange = async () => {
   const r = await window.api.setFont(fontSel.value);
   if (r && r.ok) { FontUI.apply(r.font); statusEl.textContent = T("status.font", { font: FontUI.byId(r.font).label }); }
@@ -500,6 +531,11 @@ document.getElementById("sessReset").onclick = async () => {
     statusEl.textContent = T("session.done");
   }
 };
+document.getElementById("sessHistoryBtn").onclick = () => {
+  const d = document.getElementById("sessHistoryWrap");
+  d.open = !d.open;
+  document.getElementById("sessHistoryBtn").setAttribute("aria-expanded", String(d.open));
+};
 
 // alerta sonora: item nou de la pragul ales in sus
 window.api.onAlert((d) => {
@@ -526,7 +562,9 @@ function showTab(which) {
   const ids = { prices: "tab-prices", planner: "tab-planner", combos: "tab-combos", guide: "tab-guide", other: "tab-other" };
   for (const k of Object.keys(ids)) {
     document.getElementById(ids[k]).hidden = k !== which;
-    document.getElementById("tabBtn" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === which);
+    const btn = document.getElementById("tabBtn" + k[0].toUpperCase() + k.slice(1));
+    btn.classList.toggle("active", k === which);
+    btn.setAttribute("aria-selected", String(k === which));
   }
 }
 document.getElementById("tabBtnPrices").onclick = () => showTab("prices");

@@ -101,7 +101,7 @@ log("configPath:", path.join(app.getPath ? "(app not ready)" : "", "config.json"
 const ALERT_MIN_CHOICES = [1, 5, 10, 20];
 // Scaleaza toata interfata principala (text, butoane, imagini) proportional.
 // Coordonatele OCR/overlay nu sunt afectate: ele vin din captura de ecran, nu din CSS.
-const UI_ZOOM = 1.3;
+const UI_ZOOM = 1.0;
 let win = null;
 let debugWin = null;   // fereastra Debug (log OCR)
 let overlayWin = null;   // overlay-ul transparent peste panoul din joc
@@ -1127,11 +1127,11 @@ function flushSession() {
 function createWindow() {
   const b = config.window;
   win = new BrowserWindow({
-    width: b?.width || 720,
+    width: b?.width || 900,
     height: b?.height || 640,
     x: b?.x,
     y: b?.y,
-    minWidth: 600,
+    minWidth: 680,
     minHeight: 480,
     title: "Path of Expedition",
     icon: APP_ICON,
