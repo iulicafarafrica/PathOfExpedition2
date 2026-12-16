@@ -91,7 +91,7 @@ Your region and league are saved. If you move the game window, re-select the reg
 
 | | |
 | --- | --- |
-| **Live poe.ninja prices** | Currency, Runes, Expedition, Verisium and Uncut Gems, normalized per 1 Divine and shown in your league's currency (exalted on HC, divine on softcore). |
+| **Live poe.ninja prices** | Currency, Runes, Expedition, Verisium, Uncut Gems and Omens/Sagas, normalized per 1 Divine and shown in your league's currency (exalted on HC, divine on softcore). |
 | **Stack totals** | `5x` shows the whole stack, with the unit price in parentheses. |
 | **Value tiers** | **gold** = 10+ Divine, **green** = 1+ Divine. Everything else stays readable. |
 | **Price trend** | ▲ green / ▼ red arrow for the last 7 days, so you know if it's a good time to sell. |
@@ -340,6 +340,12 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### Unreleased
+
+#### Fixed
+- Expedition sagas (Uhtred's, Olroth's, Medved's and Vorana's Saga) now get a price. poe.ninja serves them under the `Ritual` category instead of `Expedition`, so that category is now fetched as well (6 instead of 5 requests per refresh).
+- Clicking an item row now opens the right poe.ninja page in the current league again: the `Conquerors of Wraeclast` / `HC Conquerors of Wraeclast` league slugs were missing, and the saga pages live under `/omens/`.
 
 ### 1.3.2 - 2026-12-08
 

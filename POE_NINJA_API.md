@@ -44,7 +44,7 @@ Only the **economy overview** endpoints (PoE1 + PoE2). No secrets — you can re
 | SoulCores | Soul Cores |
 | Idols | Idols |
 | Runes | Runes |
-| Ritual | Omens |
+| Ritual | Omens (and the 4 Expedition sagas: Uhtred's / Olroth's / Medved's / Vorana's Saga) |
 | Expedition | Expedition |
 | Delirium | Liquid Emotions |
 | Breach | Catalysts |
@@ -74,9 +74,13 @@ Only the **economy overview** endpoints (PoE1 + PoE2). No secrets — you can re
 ## Our implementation
 - Base URL: `https://poe.ninja/poe2/api/economy`
 - Main endpoint: `GET /poe2/api/economy/exchange/current/overview?league={league}&type={type}`
-- Categories we fetch (`NINJA_TYPES`): **Currency, Runes, Expedition, Verisium, UncutGems** (5 categories).
-- We do **not** call the `/leagues` endpoint. Leagues are a **hardcoded** list:
-  `Forbidden Rites`, `HC Forbidden Rites`, `Runes of Aldur`, `HC Runes of Aldur`, `Standard`.
+- Categories we fetch (`NINJA_TYPES` in `main.js`): **Currency, Runes, Expedition, Verisium, UncutGems, Ritual** (6 categories).
+  `Ritual` is required for the sagas: poe.ninja files them under `type=Ritual` (item page `/poe2/economy/{league}/omens/{name}`),
+  while `type=Expedition` only holds the Fluxes and the Expedition Logbook. Verified live 2026-12:
+  `type=Ritual` = 34 items (30 Omens + 4 Sagas), all with `category: "Ritual"`.
+- We do **not** call the `/leagues` endpoint. Leagues come from poe.ninja's index-state with a local
+  fallback list (`lib/leagues.js`: `Conquerors of Wraeclast`, `HC Conquerors of Wraeclast`, `Standard`,
+  `Hardcore`, `Forbidden Rites`, `HC Forbidden Rites`, `Runes of Aldur`, `HC Runes of Aldur`).
   The selected league name is sent verbatim as the `league` parameter.
 - We build a map `name(lowercased) -> {price, id, name}`, where `price` is normalized to Divine:
   `primaryValue * divinePerPrimary`, with `divinePerPrimary = 1` when `core.primary === "divine"`,

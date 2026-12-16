@@ -4,6 +4,12 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [Unreleased]
+
+### Fixed
+- Expedition sagas (Uhtred's, Olroth's, Medved's and Vorana's Saga) now get a price. poe.ninja serves them under the `Ritual` category instead of `Expedition`, so that category is now fetched as well (6 instead of 5 requests per refresh).
+- Clicking an item row now opens the right poe.ninja page in the current league again: the `Conquerors of Wraeclast` / `HC Conquerors of Wraeclast` league slugs were missing, and the saga pages live under `/omens/`.
+
 ## [1.3.2] - 2026-12-08
 
 ### Added

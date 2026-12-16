@@ -664,7 +664,11 @@ const NINJA_HEADERS = {
 // Categoriile care apar efectiv ca recompense in panoul Runeshape/Expedition.
 // Restul categoriilor din poe.ninja nu apar niciodata in panou si doar
 // maresc suprafata de potriviri fuzzy gresite.
-const NINJA_TYPES = ["Currency", "Runes", "Expedition", "Verisium", "UncutGems"];
+// "Ritual" e obligatoriu pentru saga-uri: poe.ninja pune cele 4 saga de
+// Expedition (Uhtred's / Olroth's / Medved's / Vorana's Saga) sub type=Ritual,
+// nu sub type=Expedition (ala are doar fluxurile + Expedition Logbook).
+// Verificat live pe API (2026-12): type=Ritual = 30 omen-uri + 4 saga-uri.
+const NINJA_TYPES = ["Currency", "Runes", "Expedition", "Verisium", "UncutGems", "Ritual"];
 // Ligile oferite in dropdown: index-state-ul poe.ninja + fallback local.
 // Sirul e folosit VERBATIM ca parametru "league" al API-ului poe.ninja, asa ca
 // "HC X" e varianta Hardcore a ligii "X".
@@ -1642,15 +1646,19 @@ ipcMain.handle("open-external", (_e, url) => {
 // pagina itemului pe poe.ninja (volum, istoric de preț):
 // /poe2/economy/{league}/{category}/{name-slug} — structura verificata din sitemap-ul lor.
 const LEAGUE_SLUGS = {
+  "Conquerors of Wraeclast": "conquerorsofwraeclast",
+  "HC Conquerors of Wraeclast": "conquerorsofwraeclasthc",
   "Forbidden Rites": "forbiddenrites",
   "HC Forbidden Rites": "forbiddenriteshc",
   "Runes of Aldur": "runesofaldur",
   "HC Runes of Aldur": "runesofaldurhc",
+  "Hardcore": "hardcore",
   "Standard": "standard",
 };
-const CATEGORY_SLUGS = { Currency: "currency", Runes: "runes", UncutGems: "uncut-gems", Verisium: "verisium", Expedition: "expedition" };
+// Ritual se cheama "omens" pe site (saga-urile stau acolo, sub /omens/)
+const CATEGORY_SLUGS = { Currency: "currency", Runes: "runes", UncutGems: "uncut-gems", Verisium: "verisium", Expedition: "expedition", Ritual: "omens" };
 // "Jeweller's Orb" -> "jewellers-orb": apostroful se scoate (NU devine cratima).
-// Verificat pe toti cei 277 de itemi din API (toate categoriile); slug-ul e
+// Verificat pe toti itemii din API (toate categoriile); slug-ul e
 // identic in orice liga, se schimba doar segmentul de liga din URL.
 function nameSlug(s) { return libText.nameSlug(s); }
 function poeNinjaItemUrl(league, category, name) {
