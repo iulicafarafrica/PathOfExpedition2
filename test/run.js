@@ -78,6 +78,12 @@ t("planner: baza de date 1.0 are 33 rune si 324 retete", () => {
   assert.ok(rec.some((r) => r.reward === "Ancient Rune of Blades"));
   assert.ok(!rec.some((r) => /^Refutation/.test(r.reward)));
 });
+t("planner: valueDiv exista pentru preturi si null pentru restul", () => {
+  for (const r of planner.listRecipes()) {
+    if (r.value != null) assert.ok(typeof r.valueDiv === "number" && r.valueDiv > 0, r.reward);
+    else assert.strictEqual(r.valueDiv, null, r.reward);
+  }
+});
 t("planner.listRecipes: lista nu e goala", () => {
   const r = planner.listRecipes();
   assert.ok(Array.isArray(r) && r.length > 0);

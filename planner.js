@@ -79,6 +79,7 @@ function listRecipes() {
     random: !!r.random,
     value: r.value != null ? r.value : null,
     valueCur: r.valueCur || null,
+    valueDiv: r.valueDiv != null ? r.valueDiv : null,
     unlock: r.unlock || null,
     danger: recipeDanger(r),
   }));

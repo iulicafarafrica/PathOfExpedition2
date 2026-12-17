@@ -661,7 +661,7 @@ function renderChase() {
 function renderPlanList(el, arr, emptyMsg) {
   if (!arr || !arr.length) { el.innerHTML = emptyMsg ? `<div class="empty">${esc(emptyMsg)}</div>` : `<div class="empty">—</div>`; return; }
   el.innerHTML = arr.map((r) => {
-    const runes = r.runes.map(runeShort).join(" · ");
+    const runes = r.runes.map((rn) => `<button type="button" class="rlink" data-rune="${esc(rn)}">${esc(runeShort(rn))}</button>`).join(" · ");
     // interpolarea i18n este esc-ata (audit S5): valorile vin din fisierele noastre de date
     const extra = r.danger.extra ? esc(T("planner.moreRunes", { n: r.danger.extra })) : "";
     const costTxt = r.dispCost ? esc(T("planner.cost", { cost: r.dispCost })) : "";
@@ -669,8 +669,16 @@ function renderPlanList(el, arr, emptyMsg) {
     const q = r.qty > 1 ? `<span class="rq">${r.qty}×</span>` : "";
     const netHtml = r.dispNet != null ? `<span class="net ${r.netPos ? "pos" : "neg"}" title="${esc(T("planner.netTip"))}">${r.netPos ? "+" : "−"}${esc(r.dispNet)}</span>` : "";
     const boon = /boon$/i.test(r.reward) ? `<span class="boonb" title="${esc(T("planner.boonTip"))}">${esc(T("planner.boon"))}</span>` : "";
-    return `<div class="pr">${q}<span class="rname">${esc(r.reward)}<span class="sub">${esc(runes)}${extra}${costTxt}</span></span>${boon}${dgrHtml(r.danger)}${netHtml}<span class="rprice">${price}</span></div>`;
+    return `<div class="pr">${q}<span class="rname">${esc(r.reward)}<span class="sub">${runes}${extra}${costTxt}</span></span>${boon}${dgrHtml(r.danger)}${netHtml}<span class="rprice">${price}</span></div>`;
   }).join("");
+  el.querySelectorAll(".rlink").forEach((b) => {
+    b.onclick = (e) => {
+      e.preventDefault();
+      cbSearchEl.value = b.dataset.rune || "";
+      cbCatEl.value = "all";
+      showTab("combos");
+    };
+  });
 }
 async function updatePlan() {
   const runes = selectedList();
@@ -751,9 +759,12 @@ function renderCombos() {
   const arr = allRecipes.filter((r) =>
     (cat === "all" || r.category === cat) &&
     (!q || (r.reward + " " + r.runes.join(" ")).toLowerCase().includes(q)));
+  // preturile statice sunt in monede diferite (divine/exalted/chaos): sortam dupa
+  // valoarea normalizata in Divine (valueDiv), iar recompensele fara pret la final
+  const divOf = (r) => (r.valueDiv != null ? r.valueDiv : -1);
   arr.sort((a, b) =>
     String(a.category).localeCompare(b.category) ||
-    (b.value || 0) - (a.value || 0) ||
+    divOf(b) - divOf(a) ||
     a.reward.localeCompare(b.reward));
   cbCountEl.textContent = T(arr.length === 1 ? "combos.countOne" : "combos.countMany", { n: arr.length }) + T("combos.hint");
   cbListEl.innerHTML = arr.map((r) => {

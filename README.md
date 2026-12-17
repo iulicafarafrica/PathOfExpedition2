@@ -180,7 +180,7 @@ The app bundles an offline database of **all 33 runes** (tier, monster danger, s
 | **Spread advice** | Only gold-bordered runes propagate to later Remnants. It tells you which to carry forward (*Spread: Power, Opulent*) and which to avoid (*Don't carry forward: Life*). |
 | **Chase** | Jackpots and boons worth going for (**Mirror of Kalandra, 10× Divine Orb, the four Boons**), with a live check on whether you're already **on track**. |
 
-**All Combos tab.** The full 324-combination database, searchable by rune or reward, with filters:
+**All Combos tab.** The full 324-combination database, searchable by rune or reward (or click any rune name in a Rune Planner recipe to jump straight to it), sorted by value, with filters:
 
 `Alloys (14)` · `Currency (93)` · `Gems (59)` · `Runes (134)` · `Uniques (24)`
 
@@ -325,7 +325,7 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **92 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **93 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
 - **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (324 combinations, patch 1.0.0, static fallback prices from a live poe.ninja snapshot), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
@@ -341,6 +341,15 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.5.4 - 2026-12-18
+
+#### Fixed
+- All Combos now sorts rows by normalized Divine value (`valueDiv`) instead of comparing raw numbers across divine, exalted and chaos; unpriced rows stay at the end of each category. Previously e.g. Divine Orb x10 was sorted below cheap currency and Aldur's Saga below 74 exalted items.
+- Rune names in Rune Planner recipe rows are now clickable and open All Combos filtered by that rune, matching the existing hint.
+
+#### Changed
+- `npm run update-prices` also writes `valueDiv` and refreshed the static price snapshot from live poe.ninja.
 
 ### 1.5.3 - 2026-12-18
 

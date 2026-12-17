@@ -1,6 +1,7 @@
 // Actualizeaza preturile statice (value/valueCur) din data/recipes.json cu un
 // snapshot live de pe poe.ninja (aceeasi sursa si aceleasi categorii ca overlay-ul).
 // Folosite ca fallback offline in Planner si afisate direct in tabul All Combos.
+// Scrie si valueDiv (valoarea totala in Divine), folosit pentru sortarea din All Combos.
 // Rulare manuala: node tools/update-prices.js [--league "Conquerors of Wraeclast"]
 "use strict";
 const fs = require("fs");
@@ -81,6 +82,7 @@ async function fetchJson(url) {
     // sa ajunga prin prefix/fuzzy la alt item (ex. Greater Vision Rune != Greater Iron Rune)
     const hit = libPrices.lookupPrice(rec.reward, ctx);
     const totalDiv = hit ? hit.price * (rec.qty || 1) : null;
+    let valueDiv = null;
     if (totalDiv != null && totalDiv > 0) {
       if (totalDiv >= 1) {
         rec.value = roundValue(totalDiv);
@@ -89,12 +91,18 @@ async function fetchJson(url) {
         rec.value = roundValue(totalDiv * rates.exalted);
         rec.valueCur = "exalted";
       }
+      valueDiv = totalDiv;
       updated++;
     } else if (rec.value != null) {
+      // fallback PoE2DB pastrat: il convertim in Divine doar pentru sortare
+      if (rec.valueCur === "divine") valueDiv = rec.value;
+      else if (rec.valueCur === "exalted" && rates.exalted) valueDiv = rec.value / rates.exalted;
+      else if (rec.valueCur === "chaos" && rates.chaos) valueDiv = rec.value / rates.chaos;
       keptStatic++;
     } else {
       noPrice++;
     }
+    rec.valueDiv = valueDiv != null ? Math.round(valueDiv * 1e6) / 1e6 : null;
   }
 
   fs.writeFileSync(OUT_FILE, JSON.stringify(recipes, null, 1) + "\n", "utf8");

@@ -4,6 +4,15 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.4] - 2026-12-18
+
+### Fixed
+- All Combos now sorts rows by normalized Divine value (`valueDiv`) instead of comparing raw numbers across divine, exalted and chaos; unpriced rows stay at the end of each category. Previously e.g. Divine Orb x10 was sorted below cheap currency and Aldur's Saga below 74 exalted items.
+- Rune names in Rune Planner recipe rows are now clickable and open All Combos filtered by that rune, matching the existing hint.
+
+### Changed
+- `npm run update-prices` also writes `valueDiv` and refreshed the static price snapshot from live poe.ninja.
+
 ## [1.5.3] - 2026-12-18
 
 ### Changed

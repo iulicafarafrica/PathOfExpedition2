@@ -156,6 +156,7 @@ const slugify = (name) => name.replace(/\s*Rune$/i, "").trim().toLowerCase().rep
       random: prev ? !!prev.random : /random/i.test(reward),
       value,
       valueCur,
+      valueDiv: null,   // completat de tools/update-prices.js (sortare in All Combos)
     };
   });
   // pastreaza ordinea din fisierul vechi pentru retetele existente; cele noi la final
