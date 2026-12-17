@@ -4,6 +4,15 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.3] - 2026-12-18
+
+### Changed
+- Static fallback prices in `data/recipes.json` are now a snapshot from live poe.ninja (default league Conquerors of Wraeclast) instead of stale PoE2DB values; they are shown in All Combos and used offline by the Rune Planner.
+- Rune Planner price lookups now use exact name matching for rewards and input runes, so a reward missing from poe.ninja (for example Greater Vision Rune) no longer picks a similar item's price (Greater Iron Rune).
+
+### Added
+- `tools/update-prices.js` and `npm run update-prices` refresh the static price snapshot from poe.ninja.
+
 ## [1.5.2] - 2026-12-18
 
 ### Changed

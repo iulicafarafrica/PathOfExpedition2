@@ -11,7 +11,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.98,
+  "value": 2.04,
   "valueCur": "exalted"
  },
  {
@@ -26,7 +26,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.98,
+  "value": 3.8,
   "valueCur": "exalted"
  },
  {
@@ -41,7 +41,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.49,
+  "value": 1.9,
   "valueCur": "exalted"
  },
  {
@@ -56,8 +56,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.3,
-  "valueCur": "chaos"
+  "value": 9.87,
+  "valueCur": "exalted"
  },
  {
   "reward": "Armourer's Scrap",
@@ -71,8 +71,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.652,
-  "valueCur": "chaos"
+  "value": 4.94,
+  "valueCur": "exalted"
  },
  {
   "reward": "Artificer's Orb",
@@ -86,7 +86,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.39,
+  "value": 2.18,
   "valueCur": "exalted"
  },
  {
@@ -101,7 +101,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.19,
+  "value": 1.09,
   "valueCur": "exalted"
  },
  {
@@ -116,7 +116,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.54,
+  "value": 6.99,
   "valueCur": "exalted"
  },
  {
@@ -131,8 +131,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.005,
-  "valueCur": "divine"
+  "value": 1,
+  "valueCur": "exalted"
  },
  {
   "reward": "Gemcutter's Prism",
@@ -146,8 +146,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.555,
-  "valueCur": "chaos"
+  "value": 3.39,
+  "valueCur": "exalted"
  },
  {
   "reward": "Glassblower's Bauble",
@@ -161,7 +161,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.48,
+  "value": 2.8,
   "valueCur": "exalted"
  },
  {
@@ -176,7 +176,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.291,
+  "value": 0.475,
   "valueCur": "exalted"
  },
  {
@@ -191,7 +191,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.146,
+  "value": 0.237,
   "valueCur": "exalted"
  },
  {
@@ -206,7 +206,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.258,
+  "value": 0.389,
   "valueCur": "exalted"
  },
  {
@@ -221,7 +221,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.129,
+  "value": 0.195,
   "valueCur": "exalted"
  },
  {
@@ -236,8 +236,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.204,
-  "valueCur": "chaos"
+  "value": 1.79,
+  "valueCur": "exalted"
  },
  {
   "reward": "Regal Orb",
@@ -251,8 +251,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.102,
-  "valueCur": "chaos"
+  "value": 0.896,
+  "valueCur": "exalted"
  },
  {
   "reward": "Uncut Skill Gem",
@@ -311,7 +311,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.79,
+  "value": 3.84,
   "valueCur": "exalted"
  },
  {
@@ -326,7 +326,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.77,
+  "value": 3.49,
   "valueCur": "exalted"
  },
  {
@@ -341,7 +341,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.02,
+  "value": 6.38,
   "valueCur": "exalted"
  },
  {
@@ -356,7 +356,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.73,
+  "value": 2.71,
   "valueCur": "exalted"
  },
  {
@@ -371,7 +371,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.52,
+  "value": 3.98,
   "valueCur": "exalted"
  },
  {
@@ -401,7 +401,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11.3,
+  "value": 12.7,
   "valueCur": "exalted"
  },
  {
@@ -416,7 +416,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5,
+  "value": 5.12,
   "valueCur": "exalted"
  },
  {
@@ -431,7 +431,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.14,
+  "value": 5.57,
   "valueCur": "exalted"
  },
  {
@@ -461,7 +461,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.619,
+  "value": 1.56,
   "valueCur": "exalted"
  },
  {
@@ -476,7 +476,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.17,
+  "value": 1.87,
   "valueCur": "exalted"
  },
  {
@@ -491,7 +491,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.55,
+  "value": 0.526,
   "valueCur": "exalted"
  },
  {
@@ -506,7 +506,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.81,
+  "value": 5.24,
   "valueCur": "exalted"
  },
  {
@@ -521,7 +521,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.785,
+  "value": 0.326,
   "valueCur": "exalted"
  },
  {
@@ -536,7 +536,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.371,
+  "value": 0.929,
   "valueCur": "exalted"
  },
  {
@@ -551,7 +551,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.86,
+  "value": 4.81,
   "valueCur": "exalted"
  },
  {
@@ -566,7 +566,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.58,
+  "value": 4.09,
   "valueCur": "exalted"
  },
  {
@@ -581,7 +581,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.26,
+  "value": 0.241,
   "valueCur": "exalted"
  },
  {
@@ -596,7 +596,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.39,
+  "value": 2.34,
   "valueCur": "exalted"
  },
  {
@@ -626,7 +626,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.7,
+  "value": 2.86,
   "valueCur": "exalted"
  },
  {
@@ -641,7 +641,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.899,
+  "value": 0.794,
   "valueCur": "exalted"
  },
  {
@@ -656,7 +656,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.51,
+  "value": 1.43,
   "valueCur": "exalted"
  },
  {
@@ -671,7 +671,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.11,
+  "value": 2.67,
   "valueCur": "exalted"
  },
  {
@@ -686,7 +686,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.22,
+  "value": 4.34,
   "valueCur": "exalted"
  },
  {
@@ -701,7 +701,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.565,
+  "value": 0.428,
   "valueCur": "exalted"
  },
  {
@@ -716,7 +716,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.55,
+  "value": 4.86,
   "valueCur": "exalted"
  },
  {
@@ -746,7 +746,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4,
+  "value": 4.67,
   "valueCur": "exalted"
  },
  {
@@ -762,7 +762,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.53,
+  "value": 2.5,
   "valueCur": "exalted"
  },
  {
@@ -778,7 +778,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.63,
+  "value": 2.31,
   "valueCur": "exalted"
  },
  {
@@ -794,7 +794,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.17,
+  "value": 3.21,
   "valueCur": "exalted"
  },
  {
@@ -810,7 +810,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.95,
+  "value": 4.09,
   "valueCur": "exalted"
  },
  {
@@ -826,7 +826,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.47,
+  "value": 5.7,
   "valueCur": "exalted"
  },
  {
@@ -842,8 +842,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.95,
-  "valueCur": "chaos"
+  "value": 14.8,
+  "valueCur": "exalted"
  },
  {
   "reward": "Artificer's Orb",
@@ -858,7 +858,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.58,
+  "value": 3.27,
   "valueCur": "exalted"
  },
  {
@@ -874,7 +874,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.31,
+  "value": 10.5,
   "valueCur": "exalted"
  },
  {
@@ -890,8 +890,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.032,
-  "valueCur": "divine"
+  "value": 10.9,
+  "valueCur": "exalted"
  },
  {
   "reward": "Exalted Orb",
@@ -906,8 +906,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.009,
-  "valueCur": "divine"
+  "value": 2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Glassblower's Bauble",
@@ -922,7 +922,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.96,
+  "value": 5.6,
   "valueCur": "exalted"
  },
  {
@@ -938,7 +938,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.459,
+  "value": 0.758,
   "valueCur": "exalted"
  },
  {
@@ -954,8 +954,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.184,
-  "valueCur": "chaos"
+  "value": 1.59,
+  "valueCur": "exalted"
  },
  {
   "reward": "Lesser Jeweller's Orb",
@@ -970,7 +970,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.13,
+  "value": 0.104,
   "valueCur": "exalted"
  },
  {
@@ -986,8 +986,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.162,
-  "valueCur": "chaos"
+  "value": 1.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Regal Orb",
@@ -1002,8 +1002,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.306,
-  "valueCur": "chaos"
+  "value": 2.69,
+  "valueCur": "exalted"
  },
  {
   "reward": "Thaumaturgic Flux (Level 10)",
@@ -1066,7 +1066,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.08,
+  "value": 3.7,
   "valueCur": "exalted"
  },
  {
@@ -1098,7 +1098,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.18,
+  "value": 6.2,
   "valueCur": "exalted"
  },
  {
@@ -1114,7 +1114,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.979,
+  "value": 0.854,
   "valueCur": "exalted"
  },
  {
@@ -1130,7 +1130,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.2,
+  "value": 1.07,
   "valueCur": "exalted"
  },
  {
@@ -1146,7 +1146,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.73,
+  "value": 2.24,
   "valueCur": "exalted"
  },
  {
@@ -1418,8 +1418,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.11,
-  "valueCur": "chaos"
+  "value": 6.78,
+  "valueCur": "exalted"
  },
  {
   "reward": "Grim Pillars",
@@ -1642,7 +1642,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 12,
+  "value": 12.5,
   "valueCur": "exalted"
  },
  {
@@ -1658,7 +1658,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.06,
+  "value": 2.83,
   "valueCur": "exalted"
  },
  {
@@ -1674,7 +1674,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.56,
+  "value": 2.84,
   "valueCur": "exalted"
  },
  {
@@ -1690,7 +1690,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.92,
+  "value": 30.6,
   "valueCur": "exalted"
  },
  {
@@ -1706,7 +1706,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.21,
+  "value": 1.11,
   "valueCur": "exalted"
  },
  {
@@ -1722,7 +1722,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.31,
+  "value": 1.01,
   "valueCur": "exalted"
  },
  {
@@ -1738,7 +1738,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.571,
+  "value": 0.617,
   "valueCur": "exalted"
  },
  {
@@ -1754,7 +1754,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.88,
+  "value": 7.52,
   "valueCur": "exalted"
  },
  {
@@ -1770,7 +1770,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.653,
+  "value": 0.623,
   "valueCur": "exalted"
  },
  {
@@ -1786,7 +1786,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.48,
+  "value": 1.05,
   "valueCur": "exalted"
  },
  {
@@ -1802,7 +1802,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.75,
+  "value": 2.2,
   "valueCur": "exalted"
  },
  {
@@ -1818,7 +1818,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.55,
+  "value": 3.41,
   "valueCur": "exalted"
  },
  {
@@ -1834,7 +1834,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.274,
+  "value": 0.215,
   "valueCur": "exalted"
  },
  {
@@ -1850,7 +1850,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.55,
+  "value": 1.09,
   "valueCur": "exalted"
  },
  {
@@ -1882,7 +1882,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.7,
+  "value": 3.09,
   "valueCur": "exalted"
  },
  {
@@ -1898,7 +1898,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.967,
+  "value": 1,
   "valueCur": "exalted"
  },
  {
@@ -1914,8 +1914,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1,
-  "valueCur": "chaos"
+  "value": 10.9,
+  "valueCur": "exalted"
  },
  {
   "reward": "Warding Rune of Disintegration",
@@ -1930,7 +1930,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.33,
+  "value": 3.96,
   "valueCur": "exalted"
  },
  {
@@ -1962,7 +1962,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.956,
+  "value": 0.964,
   "valueCur": "exalted"
  },
  {
@@ -1978,7 +1978,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.05,
+  "value": 4.59,
   "valueCur": "exalted"
  },
  {
@@ -2059,7 +2059,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.94,
+  "value": 1.71,
   "valueCur": "exalted"
  },
  {
@@ -2076,8 +2076,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.064,
-  "valueCur": "divine"
+  "value": 21.8,
+  "valueCur": "exalted"
  },
  {
   "reward": "Divine Orb",
@@ -2093,8 +2093,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 31.3,
-  "valueCur": "chaos"
+  "value": 1,
+  "valueCur": "divine"
  },
  {
   "reward": "Exalted Orb",
@@ -2110,8 +2110,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.014,
-  "valueCur": "divine"
+  "value": 3,
+  "valueCur": "exalted"
  },
  {
   "reward": "Gemcutter's Prism",
@@ -2127,8 +2127,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.66,
-  "valueCur": "chaos"
+  "value": 10.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Glassblower's Bauble",
@@ -2144,7 +2144,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.44,
+  "value": 8.4,
   "valueCur": "exalted"
  },
  {
@@ -2161,8 +2161,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.84,
-  "valueCur": "chaos"
+  "value": 31.1,
+  "valueCur": "exalted"
  },
  {
   "reward": "Greater Exalted Orb",
@@ -2178,8 +2178,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.89,
-  "valueCur": "chaos"
+  "value": 13.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Greater Jeweller's Orb",
@@ -2195,7 +2195,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.67,
+  "value": 3.76,
   "valueCur": "exalted"
  },
  {
@@ -2212,7 +2212,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.2,
+  "value": 2.28,
   "valueCur": "exalted"
  },
  {
@@ -2229,8 +2229,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.486,
-  "valueCur": "chaos"
+  "value": 3.6,
+  "valueCur": "exalted"
  },
  {
   "reward": "Animus Exchange",
@@ -2348,7 +2348,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1,
+  "value": 2.57,
   "valueCur": "exalted"
  },
  {
@@ -2365,7 +2365,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.815,
+  "value": 1,
   "valueCur": "exalted"
  },
  {
@@ -2382,7 +2382,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.36,
+  "value": 1,
   "valueCur": "exalted"
  },
  {
@@ -2399,7 +2399,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.94,
+  "value": 1.42,
   "valueCur": "exalted"
  },
  {
@@ -2416,7 +2416,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.73,
+  "value": 1.64,
   "valueCur": "exalted"
  },
  {
@@ -2433,7 +2433,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.75,
+  "value": 3.5,
   "valueCur": "exalted"
  },
  {
@@ -2450,7 +2450,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.731,
+  "value": 0.783,
   "valueCur": "exalted"
  },
  {
@@ -2467,7 +2467,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4,
+  "value": 4.27,
   "valueCur": "exalted"
  },
  {
@@ -2484,7 +2484,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.57,
+  "value": 3.33,
   "valueCur": "exalted"
  },
  {
@@ -2501,7 +2501,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.85,
+  "value": 3.09,
   "valueCur": "exalted"
  },
  {
@@ -2518,7 +2518,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.99,
+  "value": 3.78,
   "valueCur": "exalted"
  },
  {
@@ -2535,7 +2535,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.29,
+  "value": 1.62,
   "valueCur": "exalted"
  },
  {
@@ -2552,7 +2552,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.06,
+  "value": 1.63,
   "valueCur": "exalted"
  },
  {
@@ -2569,7 +2569,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.37,
+  "value": 8.26,
   "valueCur": "exalted"
  },
  {
@@ -2586,7 +2586,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.9,
+  "value": 1,
   "valueCur": "exalted"
  },
  {
@@ -2603,7 +2603,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.51,
+  "value": 2.63,
   "valueCur": "exalted"
  },
  {
@@ -2620,7 +2620,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.8,
+  "value": 2.66,
   "valueCur": "exalted"
  },
  {
@@ -2637,7 +2637,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 19.4,
+  "value": 28.5,
   "valueCur": "exalted"
  },
  {
@@ -2654,7 +2654,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 19.8,
+  "value": 20.4,
   "valueCur": "exalted"
  },
  {
@@ -2671,7 +2671,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 24.3,
+  "value": 40.8,
   "valueCur": "exalted"
  },
  {
@@ -2688,7 +2688,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.28,
+  "value": 5.85,
   "valueCur": "exalted"
  },
  {
@@ -2705,7 +2705,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.58,
+  "value": 2.57,
   "valueCur": "exalted"
  },
  {
@@ -2722,7 +2722,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.82,
+  "value": 3.38,
   "valueCur": "exalted"
  },
  {
@@ -2739,7 +2739,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.943,
+  "value": 0.75,
   "valueCur": "exalted"
  },
  {
@@ -2756,7 +2756,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.92,
+  "value": 5.39,
   "valueCur": "exalted"
  },
  {
@@ -2773,7 +2773,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.29,
+  "value": 3.59,
   "valueCur": "exalted"
  },
  {
@@ -2807,7 +2807,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.48,
+  "value": 4.61,
   "valueCur": "exalted"
  },
  {
@@ -2824,7 +2824,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.76,
+  "value": 2.58,
   "valueCur": "exalted"
  },
  {
@@ -2858,7 +2858,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.962,
+  "value": 1,
   "valueCur": "exalted"
  },
  {
@@ -3165,7 +3165,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.66,
+  "value": 4.2,
   "valueCur": "exalted"
  },
  {
@@ -3183,7 +3183,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.42,
+  "value": 3.05,
   "valueCur": "exalted"
  },
  {
@@ -3219,8 +3219,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.096,
-  "valueCur": "divine"
+  "value": 32.7,
+  "valueCur": "exalted"
  },
  {
   "reward": "Divine Orb",
@@ -3237,8 +3237,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 62.7,
-  "valueCur": "chaos"
+  "value": 2,
+  "valueCur": "divine"
  },
  {
   "reward": "Greater Orb of Augmentation",
@@ -3255,7 +3255,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.38,
+  "value": 2.27,
   "valueCur": "exalted"
  },
  {
@@ -3273,8 +3273,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.552,
-  "valueCur": "chaos"
+  "value": 4.76,
+  "valueCur": "exalted"
  },
  {
   "reward": "Orb of Chance",
@@ -3291,8 +3291,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.136,
-  "valueCur": "divine"
+  "value": 13.5,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Jeweller's Orb",
@@ -3309,8 +3309,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 25.7,
-  "valueCur": "chaos"
+  "value": 205,
+  "valueCur": "exalted"
  },
  {
   "reward": "Thaumaturgic Flux (Level 19)",
@@ -3327,7 +3327,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.54,
+  "value": 1.71,
   "valueCur": "exalted"
  },
  {
@@ -3525,7 +3525,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 18.1,
+  "value": 19.8,
   "valueCur": "exalted"
  },
  {
@@ -3543,7 +3543,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 15.2,
+  "value": 31.3,
   "valueCur": "exalted"
  },
  {
@@ -3579,7 +3579,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 10.1,
+  "value": 7.57,
   "valueCur": "exalted"
  },
  {
@@ -3597,7 +3597,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.83,
+  "value": 2.09,
   "valueCur": "exalted"
  },
  {
@@ -3615,7 +3615,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11.7,
+  "value": 14.3,
   "valueCur": "exalted"
  },
  {
@@ -3633,7 +3633,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.51,
+  "value": 1.67,
   "valueCur": "exalted"
  },
  {
@@ -3651,7 +3651,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.63,
+  "value": 8.37,
   "valueCur": "exalted"
  },
  {
@@ -3669,7 +3669,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.49,
+  "value": 10.3,
   "valueCur": "exalted"
  },
  {
@@ -3687,7 +3687,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.64,
+  "value": 10.7,
   "valueCur": "exalted"
  },
  {
@@ -3705,7 +3705,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.19,
+  "value": 9.53,
   "valueCur": "exalted"
  },
  {
@@ -3723,7 +3723,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.52,
+  "value": 1.44,
   "valueCur": "exalted"
  },
  {
@@ -3741,8 +3741,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.1,
-  "valueCur": "chaos"
+  "value": 91.3,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Orb of Augmentation",
@@ -3759,8 +3759,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.173,
-  "valueCur": "divine"
+  "value": 41.5,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Orb of Transmutation",
@@ -3777,8 +3777,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.56,
-  "valueCur": "chaos"
+  "value": 24.7,
+  "valueCur": "exalted"
  },
  {
   "reward": "Saqawal's Rune of Erosion",
@@ -3795,7 +3795,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.98,
+  "value": 12.2,
   "valueCur": "exalted"
  },
  {
@@ -3813,7 +3813,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.16,
+  "value": 6.7,
   "valueCur": "exalted"
  },
  {
@@ -3831,7 +3831,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 13.1,
+  "value": 16,
   "valueCur": "exalted"
  },
  {
@@ -3849,7 +3849,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.58,
+  "value": 1.19,
   "valueCur": "exalted"
  },
  {
@@ -3867,7 +3867,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.6,
+  "value": 5.62,
   "valueCur": "exalted"
  },
  {
@@ -3885,7 +3885,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.14,
+  "value": 1.16,
   "valueCur": "exalted"
  },
  {
@@ -3903,7 +3903,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.1,
+  "value": 1.63,
   "valueCur": "exalted"
  },
  {
@@ -3921,7 +3921,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 10.4,
+  "value": 7.16,
   "valueCur": "exalted"
  },
  {
@@ -3939,7 +3939,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.46,
+  "value": 9.1,
   "valueCur": "exalted"
  },
  {
@@ -3957,7 +3957,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.42,
+  "value": 1.18,
   "valueCur": "exalted"
  },
  {
@@ -3975,7 +3975,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.4,
+  "value": 1.16,
   "valueCur": "exalted"
  },
  {
@@ -3993,7 +3993,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.65,
+  "value": 2.76,
   "valueCur": "exalted"
  },
  {
@@ -4011,7 +4011,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.34,
+  "value": 1.07,
   "valueCur": "exalted"
  },
  {
@@ -4029,7 +4029,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.45,
+  "value": 1,
   "valueCur": "exalted"
  },
  {
@@ -4066,8 +4066,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.76,
-  "valueCur": "chaos"
+  "value": 38.4,
+  "valueCur": "exalted"
  },
  {
   "reward": "Blazing Flux",
@@ -4085,7 +4085,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 17.4,
+  "value": 18,
   "valueCur": "exalted"
  },
  {
@@ -4104,7 +4104,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 18.3,
+  "value": 24.4,
   "valueCur": "exalted"
  },
  {
@@ -4123,7 +4123,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 15.7,
+  "value": 17.2,
   "valueCur": "exalted"
  },
  {
@@ -4142,8 +4142,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 94,
-  "valueCur": "chaos"
+  "value": 3,
+  "valueCur": "divine"
  },
  {
   "reward": "Greater Chaos Orb",
@@ -4161,8 +4161,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.51,
-  "valueCur": "chaos"
+  "value": 93.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Greater Exalted Orb (Level 20)",
@@ -4199,7 +4199,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.61,
+  "value": 6.84,
   "valueCur": "exalted"
  },
  {
@@ -4256,8 +4256,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.209,
-  "valueCur": "divine"
+  "value": 51.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Orb of Chance",
@@ -4275,8 +4275,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.273,
-  "valueCur": "divine"
+  "value": 27,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Chaos Orb",
@@ -4294,7 +4294,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.13,
+  "value": 1.58,
   "valueCur": "divine"
  },
  {
@@ -4313,8 +4313,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 39.5,
-  "valueCur": "chaos"
+  "value": 1.56,
+  "valueCur": "divine"
  },
  {
   "reward": "Thaumaturgic Flux (Level 20)",
@@ -4332,7 +4332,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 14.2,
+  "value": 17.1,
   "valueCur": "exalted"
  },
  {
@@ -4370,8 +4370,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.94,
-  "valueCur": "chaos"
+  "value": 39.4,
+  "valueCur": "exalted"
  },
  {
   "reward": "Vorana's Saga",
@@ -4579,8 +4579,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 74.1,
-  "valueCur": "chaos"
+  "value": 2.73,
+  "valueCur": "divine"
  },
  {
   "reward": "Uncut Spirit Gem (Level 20)",
@@ -4598,8 +4598,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 45.8,
-  "valueCur": "chaos"
+  "value": 2.19,
+  "valueCur": "divine"
  },
  {
   "reward": "Voltaic Barrier (Level 20)",
@@ -4655,8 +4655,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.49,
-  "valueCur": "chaos"
+  "value": 44,
+  "valueCur": "exalted"
  },
  {
   "reward": "Farrul's Rune of the Chase",
@@ -4674,8 +4674,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6,
-  "valueCur": "chaos"
+  "value": 44.8,
+  "valueCur": "exalted"
  },
  {
   "reward": "Hedgewitch Assandra's Rune of Wisdom",
@@ -4693,8 +4693,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.88,
-  "valueCur": "chaos"
+  "value": 33.6,
+  "valueCur": "exalted"
  },
  {
   "reward": "Celestial Alloy",
@@ -4713,8 +4713,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11.3,
-  "valueCur": "chaos"
+  "value": 61.5,
+  "valueCur": "exalted"
  },
  {
   "reward": "Transcendent Alloy",
@@ -4733,8 +4733,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.68,
-  "valueCur": "chaos"
+  "value": 39.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Aldur's Saga",
@@ -4773,8 +4773,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.319,
-  "valueCur": "divine"
+  "value": 109,
+  "valueCur": "exalted"
  },
  {
   "reward": "Orb of Annulment",
@@ -4793,8 +4793,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.419,
-  "valueCur": "divine"
+  "value": 102,
+  "valueCur": "exalted"
  },
  {
   "reward": "Astrid's Creativity",
@@ -4813,8 +4813,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 22.1,
-  "valueCur": "chaos"
+  "value": 187,
+  "valueCur": "exalted"
  },
  {
   "reward": "Betrayal of Aldur",
@@ -4833,7 +4833,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.2,
+  "value": 4.66,
   "valueCur": "exalted"
  },
  {
@@ -4853,7 +4853,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.26,
+  "value": 2.38,
   "valueCur": "exalted"
  },
  {
@@ -4873,8 +4873,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.34,
-  "valueCur": "chaos"
+  "value": 57.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Ire of Aldur",
@@ -4893,7 +4893,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.97,
+  "value": 2.52,
   "valueCur": "exalted"
  },
  {
@@ -4913,7 +4913,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.22,
+  "value": 6.41,
   "valueCur": "exalted"
  },
  {
@@ -4934,7 +4934,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 23.7,
+  "value": 14.6,
   "valueCur": "exalted"
  },
  {
@@ -4955,8 +4955,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.86,
-  "valueCur": "chaos"
+  "value": 54.9,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Flux",
@@ -4976,7 +4976,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.14,
+  "value": 7.87,
   "valueCur": "divine"
  },
  {
@@ -4997,8 +4997,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.519,
-  "valueCur": "divine"
+  "value": 125,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Orb of Transmutation",
@@ -5018,8 +5018,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.69,
-  "valueCur": "chaos"
+  "value": 74.2,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Regal Orb",
@@ -5039,8 +5039,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11.3,
-  "valueCur": "chaos"
+  "value": 102,
+  "valueCur": "exalted"
  },
  {
   "reward": "Katla's Gloom",
@@ -5060,8 +5060,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.2,
-  "valueCur": "chaos"
+  "value": 50.8,
+  "valueCur": "exalted"
  },
  {
   "reward": "Kolr's Hunt",
@@ -5081,8 +5081,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.26,
-  "valueCur": "chaos"
+  "value": 76,
+  "valueCur": "exalted"
  },
  {
   "reward": "Medved's Tending",
@@ -5102,8 +5102,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.12,
-  "valueCur": "chaos"
+  "value": 8.43,
+  "valueCur": "exalted"
  },
  {
   "reward": "Serle's Triumph",
@@ -5123,8 +5123,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.7,
-  "valueCur": "chaos"
+  "value": 88.5,
+  "valueCur": "exalted"
  },
  {
   "reward": "Thrud's Might",
@@ -5144,7 +5144,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.03,
+  "value": 3.87,
   "valueCur": "exalted"
  },
  {
@@ -5165,7 +5165,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 15.1,
+  "value": 13.3,
   "valueCur": "exalted"
  },
  {
@@ -5186,7 +5186,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 16.9,
+  "value": 30.6,
   "valueCur": "exalted"
  },
  {
@@ -5208,8 +5208,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 313,
-  "valueCur": "chaos"
+  "value": 10,
+  "valueCur": "divine"
  },
  {
   "reward": "Hinekora's Lock",
@@ -5230,7 +5230,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 233,
+  "value": 299,
   "valueCur": "divine"
  },
  {
@@ -5252,7 +5252,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 847,
+  "value": 1095,
   "valueCur": "divine"
  },
  {
@@ -5274,8 +5274,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.628,
-  "valueCur": "divine"
+  "value": 154,
+  "valueCur": "exalted"
  },
  {
   "reward": "Orb of Chance",
@@ -5296,8 +5296,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.409,
-  "valueCur": "divine"
+  "value": 40.5,
+  "valueCur": "exalted"
  },
  {
   "reward": "Perfect Chaos Orb",
@@ -5318,7 +5318,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.38,
+  "value": 4.74,
   "valueCur": "divine"
  },
  {
@@ -5340,8 +5340,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 119,
-  "valueCur": "chaos"
+  "value": 4.68,
+  "valueCur": "divine"
  },
  {
   "reward": "Very Rare Unique item",
@@ -5408,7 +5408,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 43,
+  "value": 38.3,
   "valueCur": "divine"
  },
  {
@@ -5517,8 +5517,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": null,
-  "valueCur": null
+  "value": 7.7,
+  "valueCur": "exalted"
  },
  {
   "reward": "Ancient Rune of Blades",
@@ -5534,8 +5534,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": null,
-  "valueCur": null
+  "value": 2.47,
+  "valueCur": "exalted"
  },
  {
   "reward": "Ancient Rune of Extraction",
@@ -5551,8 +5551,8 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": null,
-  "valueCur": null
+  "value": 3.91,
+  "valueCur": "exalted"
  },
  {
   "reward": "Rune of Liberation",
@@ -5568,7 +5568,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.71,
+  "value": 7.46,
   "valueCur": "exalted"
  },
  {
@@ -5585,7 +5585,7 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.08,
+  "value": 2.47,
   "valueCur": "exalted"
  },
  {

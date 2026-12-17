@@ -14,11 +14,12 @@ anything, and never work around a failing check — fix the cause.**
 | Command | What it does |
 | --- | --- |
 | `npm start` | Run from source. |
-| `npm test` | 91 regression tests (`test/run.js`), no dependencies needed. |
+| `npm test` | 92 regression tests (`test/run.js`), no dependencies needed. |
 | `npm run preflight` | **The gate.** Tests + all invariants (security, packaging, release discipline). Run before you claim anything is done. |
 | `npm run preflight:release` | Strict mode — also requires a clean tree and a tag matching the version. Run before publishing. |
 | `npm run dist` | Builds portable + installer. Runs `predist` → the gate runs automatically; a failing check stops the build. |
 | `npm run build-names` | Regenerates `data/names/*.json` from the official trade API (network). |
+| `npm run update-prices` | Refreshes static fallback prices (`value`/`valueCur` in `data/recipes.json`) from live poe.ninja (network). |
 
 `npm run preflight -- --fast` skips the network audit. Never skip the rest.
 
@@ -114,6 +115,8 @@ data/              runes, recipes, name maps (offline databases)
 scripts/preflight.js  the gate
 test/run.js        regression tests
 tools/build-names.js regenerates data/names
+tools/build-runeshape.js  regenerates data/recipes.json + runes.json from PoE2DB
+tools/update-prices.js    refreshes static prices from live poe.ninja
 AGENTS.md          these rules (loaded automatically in every session)
 docs/AUDIT-CHECKLIST.md  the audit checklist
 ```

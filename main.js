@@ -981,8 +981,9 @@ function bestFuzzyMatch(name) {
 // reteza -> ~1700 cautari/click. Memoizam rezultatul pe nume; cache-ul se invalideaza
 // cand se schimba harta de preturi sau limba jocului (gameLang).
 const priceMemo = new Map();
+const priceExactMemo = new Map();
 const PRICE_MEMO_MAX = 5000;
-function clearPriceMemo() { priceMemo.clear(); }
+function clearPriceMemo() { priceMemo.clear(); priceExactMemo.clear(); }
 function lookupPrice(name) {
   const k = typeof name === "string" ? name : String(name == null ? "" : name);
   if (priceMemo.has(k)) return priceMemo.get(k);
@@ -994,6 +995,22 @@ function lookupPrice(name) {
   });
   if (priceMemo.size > PRICE_MEMO_MAX) priceMemo.clear();
   priceMemo.set(k, r);
+  return r;
+}
+// Planner-ul foloseste nume exacte din date (englezesti): fara prefix/fuzzy,
+// ca sa nu potriveasca o recompensa cunoscuta cu alta similara.
+function lookupPriceExact(name) {
+  const k = typeof name === "string" ? name : String(name == null ? "" : name);
+  if (priceExactMemo.has(k)) return priceExactMemo.get(k);
+  const r = libPrices.lookupPrice(k, {
+    map: priceCache.map,
+    keys: priceCache.keys,
+    keysByLength: priceCache.keysByLength,
+    toEnglish: localizedToEnglish,
+    exactOnly: true,
+  });
+  if (priceExactMemo.size > PRICE_MEMO_MAX) priceExactMemo.clear();
+  priceExactMemo.set(k, r);
   return r;
 }
 
@@ -1569,7 +1586,7 @@ ipcMain.handle("planner-data", () => {
 ipcMain.handle("plan-recipes", (_e, runes) => {
   try {
     const list = Array.isArray(runes) ? runes.filter((x) => typeof x === "string").slice(0, 64) : [];
-    const priceOf = (name) => { const p = lookupPrice(name); return p ? p.price : null; };
+    const priceOf = (name) => { const p = lookupPriceExact(name); return p ? p.price : null; };
     const res = planner.matchRecipes(list, { priceOf });
     const enrich = (a) => a.map((r) => {
       const total = r.priced ? displayPrice(r.value, "auto") : null;

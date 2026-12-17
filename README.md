@@ -22,7 +22,7 @@ Price your Expedition drops while you run. Plan your Runeshape combos. Never alt
 </tr>
 <tr>
 <td width="50%"><img src="screenshot-rune-planner.png" alt="Rune Planner tab"><br><em>Pick your runes and see the exact recipe, what it can extend to and the jackpots to chase.</em></td>
-<td width="50%"><img src="screenshot-all-combos.png" alt="All Combos tab"><br><em>All 324 combinations with category, danger level and live price.</em></td>
+<td width="50%"><img src="screenshot-all-combos.png" alt="All Combos tab"><br><em>All 324 combinations with category, danger level and price snapshot.</em></td>
 </tr>
 <tr>
 <td width="50%"><img src="screenshot-rune-overlay.jpeg" alt="Rune overlay in game"><br><em>The rune overlay next to the Runeshape panel: danger, reward, spread advice and chase progress for every row.</em></td>
@@ -286,6 +286,7 @@ Executables land in `dist/`. `package-lock.json` pins dependencies, so a fresh c
 | `npm test` | Regression tests (`test/run.js`) - parser, planner, name matching, locales and the main-process helpers in `lib/`. Runs in CI on every push. |
 | `npm run preflight` | The quality gate: tests plus every project invariant (strict CSP, URL allowlist, updater integrity, packaging, release discipline). Runs automatically before every build. |
 | `npm run build-names` | Regenerates `data/names/*.json` and `data/names/rev-*.json` from the official PoE2 trade static data (needs network). |
+| `npm run update-prices` | Refreshes the static fallback prices in `data/recipes.json` from live poe.ninja (needs network; used by All Combos and offline Planner). |
 | `npm run dist` | Builds the portable `.exe` and the NSIS installer into `dist/`. |
 
 **VirusTotal (scan of an earlier build):** [view scan](https://www.virustotal.com/gui/file-analysis/ZDdjNmU3ZDU1YWIxYWQ0NDI1Mjc4NGFlMmU5MDJlNjY6MTc5MjI1ODY3NQ==). Every release has a new hash, so feel free to re-scan the file you downloaded.
@@ -324,9 +325,9 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **91 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **92 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
-- **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (324 combinations, patch 1.0.0), loaded once, fully offline
+- **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (324 combinations, patch 1.0.0, static fallback prices from a live poe.ninja snapshot), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
 - **WinRT OCR via PowerShell**: `Windows.Media.Ocr`, `Windows.Graphics.Imaging`, one warm process that restarts with the matching engine when the language changes
 - **Web Audio API** for the alert chime, generated in code
@@ -340,6 +341,15 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.5.3 - 2026-12-18
+
+#### Changed
+- Static fallback prices in `data/recipes.json` are now a snapshot from live poe.ninja (default league Conquerors of Wraeclast) instead of stale PoE2DB values; they are shown in All Combos and used offline by the Rune Planner.
+- Rune Planner price lookups now use exact name matching for rewards and input runes, so a reward missing from poe.ninja (for example Greater Vision Rune) no longer picks a similar item's price (Greater Iron Rune).
+
+#### Added
+- `tools/update-prices.js` and `npm run update-prices` refresh the static price snapshot from poe.ninja.
 
 ### 1.5.2 - 2026-12-18
 

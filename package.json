@@ -1,6 +1,6 @@
 {
   "name": "path-of-expedition",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "private": true,
   "description": "PoE2 Expedition Runeshape price checker",
   "main": "main.js",
@@ -12,7 +12,8 @@
     "preflight:release": "node scripts/preflight.js --release",
     "predist": "node scripts/preflight.js",
     "dist": "electron-builder",
-    "build-names": "node tools/build-names.js"
+    "build-names": "node tools/build-names.js",
+    "update-prices": "node tools/update-prices.js"
   },
   "devDependencies": {
     "electron": "^45.0.0",

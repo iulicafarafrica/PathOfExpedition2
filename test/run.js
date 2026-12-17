@@ -369,6 +369,20 @@ t("prices.lookupPrice: fuzzy (OCR gresit) gaseste matchul", () => {
   assert.ok(r, "ar fi trebuit potrivire fuzzy");
   assert.strictEqual(r.matchedKey, "regal orb");
 });
+t("prices.lookupPrice: exactOnly ignora prefix/fuzzy", () => {
+  const ctx = { ...testCtx, exactOnly: true };
+  const exact = libPrices.lookupPrice("Chaos Orb", ctx);
+  assert.ok(exact && exact.exact === true);
+  assert.strictEqual(libPrices.lookupPrice("Greater Chaos", ctx), null);
+  assert.strictEqual(libPrices.lookupPrice("Regal Orbt", ctx), null);
+  const ironCtx = {
+    map: { "greater iron rune": { name: "Greater Iron Rune", price: 0.03, category: "Runes" } },
+    keys: ["greater iron rune"],
+    keysByLength: { 17: ["greater iron rune"] },
+  };
+  assert.ok(libPrices.lookupPrice("Greater Vision Rune", ironCtx), "fara exactOnly, fuzzy se potriveste");
+  assert.strictEqual(libPrices.lookupPrice("Greater Vision Rune", { ...ironCtx, exactOnly: true }), null);
+});
 t("prices.lookupPrice: nu potriveste ceva fara legatura", () => {
   assert.strictEqual(libPrices.lookupPrice("Divine Orb", testCtx), null);
 });

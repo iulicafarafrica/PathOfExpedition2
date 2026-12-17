@@ -1,6 +1,8 @@
 // Actualizeaza data/recipes.json + data/runes.json din PoE2DB (page Runeshape_Combinations).
 // Rulare manuala: node tools/build-runeshape.js
-// Preturile statice (value/valueCur) se iau din pagina PoE2DB; metadatele runelor existente se pastreaza.
+// Preturile statice (value/valueCur) se iau din pagina PoE2DB ca fallback initial;
+// dupa rulare, ruleaza `npm run update-prices` pentru snapshot-ul live poe.ninja.
+// Metadatele runelor existente se pastreaza.
 "use strict";
 const fs = require("fs");
 const path = require("path");
