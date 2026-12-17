@@ -324,7 +324,7 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **84 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **87 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
 - **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (322 combinations, patch 0.5.5), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
@@ -340,6 +340,12 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.4.1 - 2026-12-18
+
+#### Fixed
+- Item icons load again: poe.ninja now returns absolute assets.poe.ninja URLs; the app accepts both assets.poe.ninja and web.poecdn.com, and the content security policy allows the new host in the main window and both overlays.
+- CSS variables for the switch track, filter chips, input and status colours are now defined in all three themes; removed a dead session reference left after the redesign.
 
 ### 1.4.0 - 2026-12-11
 

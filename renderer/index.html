@@ -2,7 +2,7 @@
 <html data-theme="parchment">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: file: https://web.poecdn.com"
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: file: https://web.poecdn.com https://assets.poe.ninja"
 />
 <title>Path of Expedition</title>
 <style>
@@ -24,6 +24,10 @@
     --line: #8a6f47;
     --gold: #8a6a1f;
     --green: #2f6b34;
+    --green-bg: #dff0d8;
+    --red-bg: #f6ded9;
+    --amber: #9a5a00;
+    --amber-bg: #f7e8c8;
     --btn: #c2ad82;
     --btn-hi: #d6c69c;
     --btn-top: #d8c89e;
@@ -78,6 +82,10 @@
     --line: #6f5c3d;
     --gold: #e0b85a;
     --green: #7fd08a;
+    --green-bg: rgba(70,140,80,.20);
+    --red-bg: rgba(160,60,60,.22);
+    --amber: #ffb85c;
+    --amber-bg: rgba(170,110,20,.20);
     --btn: #2a241b;
     --btn-hi: #4a4030;
     --btn-top: #3d3527;
@@ -130,6 +138,10 @@
     --line: #a09a8c;
     --gold: #8a6a1f;
     --green: #2f6b34;
+    --green-bg: #e2f2dc;
+    --red-bg: #f8e3de;
+    --amber: #9a5a00;
+    --amber-bg: #f9ecd2;
     --btn: #e9e7e0;
     --btn-hi: #f6f5f1;
     --btn-top: #ffffff;
@@ -259,7 +271,7 @@
   .status-strip.warn { border-color:var(--amber); background:var(--amber-bg); }
   .status-strip .dot { width:8px; height:8px; border-radius:50%; background:var(--green); flex:0 0 auto; }
   .status-strip.warn .dot { background:var(--amber); }
-  .status { flex:1; font-size:13px; color:var(--ink-2); text-align:left; font-style:normal; font-weight:600; }
+  .status { flex:1; font-size:13px; color:var(--ink-soft); text-align:left; font-style:normal; font-weight:600; }
   .status-meta { font-size:11.5px; color:var(--ink-soft); white-space:nowrap; font-variant-numeric:tabular-nums; }
   .list {
     background:var(--surface);
@@ -429,7 +441,7 @@
   .pill-status {
     display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700;
     padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2);
-    color:var(--ink-2); white-space:nowrap;
+    color:var(--ink-soft); white-space:nowrap;
   }
   .pill-status .dot { width:8px; height:8px; border-radius:50%; background:var(--green); flex:0 0 auto; }
   .pill-status.warn .dot { background:var(--amber); }

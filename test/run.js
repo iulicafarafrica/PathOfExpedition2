@@ -692,6 +692,23 @@ t("main.js: interfata principala e scalata pentru lizibilitate", () => {
   assert.match(src, /setZoomFactor\(UI_ZOOM\)/);
 });
 
+// ---------- icon URL (poe.ninja: cale relativa sau assets.poe.ninja absolut) ----------
+t("prices.iconUrl: cale relativa merge pe web.poecdn.com", () => {
+  assert.strictEqual(libPrices.iconUrl("/gen/image/Wraeclast/Currency/ChaosOrb.png"), "https://web.poecdn.com/gen/image/Wraeclast/Currency/ChaosOrb.png");
+  assert.strictEqual(libPrices.iconUrl("gen/image/x.webp"), "https://web.poecdn.com/gen/image/x.webp");
+});
+t("prices.iconUrl: URL absolut assets.poe.ninja acceptat ca atare", () => {
+  assert.strictEqual(libPrices.iconUrl("https://assets.poe.ninja/poe2/items/soulcore/dexrune.webp"), "https://assets.poe.ninja/poe2/items/soulcore/dexrune.webp");
+  assert.strictEqual(libPrices.iconUrl("https://web.poecdn.com/gen/image/x.png"), "https://web.poecdn.com/gen/image/x.png");
+});
+t("prices.iconUrl: alte domenii sau caractere dubioase sunt refuzate", () => {
+  assert.strictEqual(libPrices.iconUrl("https://evil.example.com/x.png"), null);
+  assert.strictEqual(libPrices.iconUrl("http://assets.poe.ninja/x.webp"), null);
+  assert.strictEqual(libPrices.iconUrl("https://assets.poe.ninja/x.webp\" onload=\"alert(1)"), null);
+  assert.strictEqual(libPrices.iconUrl(""), null);
+  assert.strictEqual(libPrices.iconUrl(null), null);
+});
+
 // ---------- report ----------
 Promise.all(pending).then(() => {
   console.log(`\n[test] ${passed} trecute, ${failed} esuate`);

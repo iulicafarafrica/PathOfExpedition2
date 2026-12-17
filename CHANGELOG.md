@@ -4,6 +4,12 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.4.1] - 2026-12-18
+
+### Fixed
+- Item icons load again: poe.ninja now returns absolute assets.poe.ninja URLs; the app accepts both assets.poe.ninja and web.poecdn.com, and the content security policy allows the new host in the main window and both overlays.
+- CSS variables for the switch track, filter chips, input and status colours are now defined in all three themes; removed a dead session reference left after the redesign.
+
 ## [1.4.0] - 2026-12-11
 
 ### Added

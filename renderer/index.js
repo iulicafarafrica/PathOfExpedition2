@@ -13,7 +13,6 @@ const minChipsEl = document.getElementById("minChips");
 const alertMinSel = document.getElementById("alertMinSel");
 const sessTotalEl = document.getElementById("sessTotal");
 const sessRateEl = document.getElementById("sessRate");
-const sessStatsEl = document.getElementById("sessStats");
 const sessDropsEl = document.getElementById("sessDrops");
 const sessBestEl = document.getElementById("sessBest");
 const sessTimeEl = document.getElementById("sessTime");
@@ -112,8 +111,6 @@ function renderSession(s) {
   sessRateEl.textContent = (s.count > 0 && s.durationMs >= 60000)
     ? T("session.rate", { n: s.perHour.toFixed(1) })
     : "—";
-  const best = s.best ? T("session.best", { name: s.best.name, n: fmtDiv(s.best.value) }) : "—";
-  if (sessStatsEl) sessStatsEl.textContent = T("session.stats", { count: s.count || 0, best });
   if (sessDropsEl) sessDropsEl.textContent = String(s.count || 0);
   if (sessBestEl) sessBestEl.textContent = s.best ? fmtDiv(s.best.value) + " div" : "—";
   if (sessTimeEl) sessTimeEl.textContent = fmtDuration(s.durationMs);

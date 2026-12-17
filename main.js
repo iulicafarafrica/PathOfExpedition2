@@ -916,7 +916,7 @@ async function fetchPrices(league) {
         const divine = (line.primaryValue || 0) * (divPerPrimary || 1);
         // iconita itemului: poe.ninja da doar calea relativa (/gen/image/...), iar
         // fisierele reale stau pe CDN-ul official (verificat live: web.poecdn.com -> 200)
-        const icon = it.image ? "https://web.poecdn.com" + it.image : null;
+        const icon = libPrices.iconUrl(it.image);
         out.push({ id: line.id, name: it.name, price: divine, category: it.category, trend: sparkTrend(line.sparkline), trendPct: sparkPct(line.sparkline), trendData: sparkData(line.sparkline), icon });
       }
       if (out.length) log("fetchPrices:", type, "->", out.length, "items (primary=" + primary + ")");
