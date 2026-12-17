@@ -4,6 +4,16 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.0] - 2026-12-18
+
+### Added
+- Run session timer now starts at the first counted drop and measures only active time while the Expedition panel is detected; it pauses when the panel disappears. Old empty sessions are migrated to an unstarted timer.
+- Automatic run handling: if the panel is missing for at least 2 minutes, the next drop archives the previous run and starts a new one; changing league archives the current run as well.
+- Session metadata now separates drops (rows), items (sum of stack quantities) and unpriced drops; the panel-total tile is labelled Current panel to avoid confusion with the run total.
+
+### Changed
+- Session history stores active duration, units and unpriced drops; Divine/hour is calculated from active time instead of wall-clock time.
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed

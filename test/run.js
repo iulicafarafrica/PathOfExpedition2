@@ -574,7 +574,7 @@ t("session.addRows: stack duplicat numara doar aparitiile suplimentare", () => {
   assert.strictEqual(r.state.count, 2);
 });
 t("session.summary: divine/ora cu prag de un minut", () => {
-  const s = { ...libSession.fresh(0), startedAt: 0, totalDivine: 2, count: 2 };
+  const s = { ...libSession.fresh(0), startedAt: 0, activeMs: 30000, totalDivine: 2, count: 2 };
   const sum = libSession.summary(s, 30000);   // 30s -> folosim 60s
   assert.ok(Math.abs(sum.perHour - 120) < 1e-9);
 });
@@ -587,7 +587,7 @@ t("session.reset: salveaza runul in istoric si porneste altul", () => {
   assert.strictEqual(r.state.totalDivine, 0);
   assert.strictEqual(r.state.history.length, 1);
   assert.strictEqual(r.state.history[0].count, 1);
-  assert.strictEqual(r.state.startedAt, 5000);
+  assert.strictEqual(r.state.startedAt, 0);
 });
 t("session.reset: istoricul pastreaza ultimele 10 runuri", () => {
   let s = libSession.fresh(0);
@@ -604,7 +604,43 @@ t("session.sanitize: date corupte nu arunca si pastreaza istoricul valid", () =>
   assert.strictEqual(s.count, 0);
   assert.deepStrictEqual(s.seen, { a: 2 });
   assert.strictEqual(s.history.length, 1);
-  assert.strictEqual(s.startedAt, 42);
+  assert.strictEqual(s.startedAt, 0);
+});
+t("session: cronometrul porneste la primul drop si numara doar timpul activ", () => {
+  let s = libSession.fresh(1000);
+  assert.strictEqual(s.startedAt, 0);
+  s = libSession.addRows(s, [{ name: "Divine Orb", totalDivine: 1 }], 2000).state;
+  assert.strictEqual(s.startedAt, 2000);
+  assert.strictEqual(s.activeMs, 0);
+  s = libSession.addRows(s, [{ name: "Divine Orb", totalDivine: 1 }], 5000).state; // panou detectat, acelasi rand
+  assert.strictEqual(s.activeMs, 3000);
+  s = libSession.panelMissing(s, 8000).state;
+  s = libSession.addRows(s, [{ name: "Divine Orb", totalDivine: 1 }], 12000).state; // pauza de 4s nu se pune
+  assert.strictEqual(s.activeMs, 3000);
+  s = libSession.addRows(s, [{ name: "Divine Orb", totalDivine: 1 }], 15000).state;
+  assert.strictEqual(s.activeMs, 6000);
+});
+t("session: panoul lipsit >= RUN_GAP_MS arhiveaza runul si porneste altul", () => {
+  let s = libSession.fresh(0);
+  s = libSession.addRows(s, [{ name: "Divine Orb", totalDivine: 1, qty: 2 }], 1000).state;
+  s = libSession.panelMissing(s, 2000).state;
+  const at = 2000 + libSession.RUN_GAP_MS + 1;
+  const r = libSession.addRows(s, [{ name: "Exalted Orb", totalDivine: 0.2 }], at);
+  assert.strictEqual(r.autoReset, true);
+  assert.strictEqual(r.state.history.length, 1);
+  assert.strictEqual(r.state.history[0].count, 1);
+  assert.strictEqual(r.state.count, 1);
+  assert.strictEqual(r.state.startedAt, at);
+});
+t("session: drops, unitati si iteme fara pret sunt numarate separat", () => {
+  const r = libSession.addRows(libSession.fresh(0), [
+    { name: "Regal Orb", totalDivine: 0.5, qty: 5, matchedName: "Regal Orb" },
+    { name: "Mystery Rune", qty: 1 },
+  ], 1000);
+  assert.strictEqual(r.state.count, 2);
+  assert.strictEqual(r.state.units, 6);
+  assert.strictEqual(r.state.unknownCount, 1);
+  assert.ok(Math.abs(r.state.totalDivine - 0.5) < 1e-9);
 });
 
 // ---------- overlaystyle (setari overlay validate) ----------

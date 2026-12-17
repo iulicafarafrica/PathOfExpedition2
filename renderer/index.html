@@ -390,6 +390,7 @@
   .sess-rate { display:block; font-size:12.5px; font-weight:bold; color:var(--green); font-variant-numeric:tabular-nums; }
   .sess-reset { margin-left:auto; padding:6px 10px; font-size:11.5px; min-height:32px; }
   .sess-actions { display:flex; gap:8px; }
+  .sess-meta { font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
   .sess-actions .btn { flex:1; justify-content:center; min-height:38px; }
   .sess-hist-wrap summary { display:none; }
   .sess-hist-title {
@@ -729,6 +730,7 @@
       <div class="tile"><span class="tile-k" data-i18n="session.runTime">Run time</span><span class="tile-v" id="sessTime">0m</span></div>
       <div class="tile"><span class="tile-k" data-i18n="session.panelTotal">Panel total</span><span class="tile-v" id="sessPanel">0 div</span></div>
     </div>
+    <div class="sess-meta" id="sessMeta">0 drops · 0 items · 0 unpriced</div>
     <div class="sess-actions">
       <button id="sessReset" class="btn" data-i18n="session.reset">Reset run</button>
       <button id="sessHistoryBtn" class="btn ghost" type="button" aria-expanded="true" data-i18n="session.historyBtn">History</button>

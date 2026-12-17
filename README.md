@@ -324,7 +324,7 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **87 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **90 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
 - **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (322 combinations, patch 0.5.5), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
@@ -340,6 +340,16 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.5.0 - 2026-12-18
+
+#### Added
+- Run session timer now starts at the first counted drop and measures only active time while the Expedition panel is detected; it pauses when the panel disappears. Old empty sessions are migrated to an unstarted timer.
+- Automatic run handling: if the panel is missing for at least 2 minutes, the next drop archives the previous run and starts a new one; changing league archives the current run as well.
+- Session metadata now separates drops (rows), items (sum of stack quantities) and unpriced drops; the panel-total tile is labelled Current panel to avoid confusion with the run total.
+
+#### Changed
+- Session history stores active duration, units and unpriced drops; Divine/hour is calculated from active time instead of wall-clock time.
 
 ### 1.4.1 - 2026-12-18
 

@@ -1324,6 +1324,7 @@ async function doScan(force) {
     // (ex. suntem in market) -> golim, ca sa nu arat itemi din alte ecrane.
     if (!panelDetected(lines)) {
       log("doScan: panel anchor MISSING (not on Runeshaping) -> clearing");
+      session = libSession.panelMissing(session, Date.now()).state;
       lastRows = [];
       lastScanHash = langChanged ? null : pHash;
       lastScanLang = gameLang;
@@ -1353,7 +1354,7 @@ async function doScan(force) {
     // care raman pe ecran nu se numara de doua ori).
     const sess = libSession.addRows(session, rows, Date.now());
     session = sess.state;
-    if (sess.added > 0) saveSession();
+    if (sess.added > 0 || sess.autoReset) saveSession();
     // ALERTA SONORA: item nou (fata de scanul anterior) cu valoare >= pragul ales.
     // Comparăm setul de nume scumpe ca sa sunăm o singura data per item nou.
     const alertMin = Number(config.alertMin) || 1;
@@ -1712,9 +1713,18 @@ ipcMain.handle("open-debug", () => {
 });
 ipcMain.handle("set-league", async (_e, league) => {
   if (!availableLeagues.includes(league)) return config.league;
+  const prevLeague = config.league;
   config.league = league;
   saveConfig();
   log("set-league:", league);
+  // schimbarea ligii incheie runul curent (altfel s-ar amesteca doua economii)
+  if (prevLeague !== league && ((session.count || 0) > 0 || (session.totalDivine || 0) > 0)) {
+    const res = libSession.reset(session, Date.now());
+    session = res.state;
+    saveSession();
+    if (win && !win.isDestroyed()) win.webContents.send("session", libSession.summary(session, Date.now()));
+    log("session: league changed -> previous run saved to history");
+  }
   // re-incarca preturile pentru noua liga
   try { await fetchPrices(league); } catch {}
   // re-scaneaza imediat (daca regiunea e deja setata) ca sa afiseze noile preturi

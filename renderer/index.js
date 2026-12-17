@@ -16,6 +16,7 @@ const sessRateEl = document.getElementById("sessRate");
 const sessDropsEl = document.getElementById("sessDrops");
 const sessBestEl = document.getElementById("sessBest");
 const sessTimeEl = document.getElementById("sessTime");
+const sessMetaEl = document.getElementById("sessMeta");
 const sessHistoryEl = document.getElementById("sessHistory");
 let overlayOn = false;
 let soundOn = false;
@@ -114,6 +115,7 @@ function renderSession(s) {
   if (sessDropsEl) sessDropsEl.textContent = String(s.count || 0);
   if (sessBestEl) sessBestEl.textContent = s.best ? fmtDiv(s.best.value) + " div" : "—";
   if (sessTimeEl) sessTimeEl.textContent = fmtDuration(s.durationMs);
+  if (sessMetaEl) sessMetaEl.textContent = T("session.meta", { count: s.count || 0, items: s.units || 0, unpriced: s.unknownCount || 0 });
   const hist = Array.isArray(s.history) ? s.history : [];
   if (!hist.length) {
     sessHistoryEl.innerHTML = `<div class="empty">${esc(T("session.empty"))}</div>`;
