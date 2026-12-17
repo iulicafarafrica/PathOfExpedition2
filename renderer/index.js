@@ -225,6 +225,7 @@ async function boot() {
   setOvlBtn(!!cfg.overlay);
   setSndBtn(!!cfg.soundAlert);
   setNmBtn(!cfg.hideNames);
+  setRuneOvlBtn(!!cfg.runeOverlay);
   alertMin = cfg.alertMin || 1;
   alertMinSel.value = String(alertMin);
   minDiv = cfg.minDivine || 0;
@@ -565,6 +566,9 @@ function showTab(which) {
     btn.classList.toggle("active", k === which);
     btn.setAttribute("aria-selected", String(k === which));
   }
+  // Planner/combos: datele si randarea se fac abia cand tabul e deschis (start mai rapid)
+  if (which === "planner") renderPlannerTab();
+  else if (which === "combos") renderCombosTab();
 }
 document.getElementById("tabBtnPrices").onclick = () => showTab("prices");
 document.getElementById("tabBtnPlanner").onclick = () => showTab("planner");
@@ -594,17 +598,33 @@ function dgrHtml(d) { return `<span class="dgr d${d.max}" title="${esc(T("planne
 function selectedList() { const out = []; for (const [n, c] of runeCounts) for (let i = 0; i < c; i++) out.push(n); return out; }
 function bumpRune(name, delta) { const c = (runeCounts.get(name) || 0) + delta; if (c <= 0) runeCounts.delete(name); else runeCounts.set(name, c); }
 
-async function initPlanner() {
-  const d = await window.api.plannerData();
-  if (!d || !d.ok) { plStatusEl.textContent = T("planner.unavailable"); return; }
-  plannerRunes = d.runes;
-  plannerChase = d.chase || [];
-  allRecipes = d.recipes || [];
+let plannerLoaded = false;
+let plannerLoading = null;
+function ensurePlannerData() {
+  if (plannerLoaded) return Promise.resolve(true);
+  if (plannerLoading) return plannerLoading;
+  plannerLoading = (async () => {
+    const d = await window.api.plannerData();
+    if (!d || !d.ok) { plStatusEl.textContent = T("planner.unavailable"); return false; }
+    plannerRunes = d.runes;
+    plannerChase = d.chase || [];
+    allRecipes = d.recipes || [];
+    plannerLoaded = true;
+    return true;
+  })().catch(() => false);
+  return plannerLoading;
+}
+async function renderPlannerTab() {
+  if (!(await ensurePlannerData())) return;
   renderChips();
   renderChase();
+  updatePlan();
+  // template-urile de rune se incarca abia cand planner-ul e folosit
+  if (!RuneReader.ready()) RuneReader.init(plannerRunes).catch(() => {});
+}
+async function renderCombosTab() {
+  if (!(await ensurePlannerData())) return;
   renderCombos();
-  RuneReader.init(plannerRunes).catch(() => {});
-  window.api.getConfig().then((c) => { if (c) setRuneOvlBtn(!!c.runeOverlay); }).catch(() => {});
 }
 function renderChips() {
   const sorted = plannerRunes.slice().sort((a, b) =>
@@ -692,6 +712,7 @@ document.getElementById("setRuneRegion").onclick = async () => {
   plStatusEl.textContent = T("planner.runeRegionSaved");
 };
 document.getElementById("rdRunes").onclick = async () => {
+  if (!(await ensurePlannerData())) return;
   if (!RuneReader.ready()) { plStatusEl.textContent = T("planner.loadingTemplates"); await RuneReader.init(plannerRunes); }
   plStatusEl.textContent = T("planner.readingRunes");
   const r = await window.api.captureRunes();
@@ -789,7 +810,7 @@ function relang() {
   setPricesTime(lastPricesAt, lastPricesStale, lastPricesEmpty);
   render(curRows, null);
   if (lastSession) renderSession(lastSession);
-  renderChips(); renderChase(); updatePlan(); renderCombos();
+  if (plannerLoaded) { renderChips(); renderChase(); updatePlan(); renderCombos(); }
   if (guideEnabled) renderGuide();
   statusEl.textContent = T(hasRegion ? "status.regionSet" : "status.chooseRegion");
   checkUpdateNow(true);
@@ -799,7 +820,6 @@ async function start() {
   await I18N.init();
   I18N.apply(document);
   await boot();
-  await initPlanner();
   relang();
   I18N.live(() => relang());
 }

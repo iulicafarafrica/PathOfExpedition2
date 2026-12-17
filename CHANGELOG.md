@@ -4,6 +4,11 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.1] - 2026-12-18
+
+### Changed
+- Faster startup: Rune Planner and All Combos data/rendering are now lazy-loaded on first tab open, and rune template images load only when the planner is used. Temporary-file cleanup and the startup config save run after the window is created.
+
 ## [1.5.0] - 2026-12-18
 
 ### Added

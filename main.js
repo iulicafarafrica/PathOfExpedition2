@@ -1941,8 +1941,6 @@ app.on("web-contents-created", (_e, contents) => {
 });
 
 if (isSingleInstance) app.whenReady().then(() => {
-  // curatenie %TEMP%: PNG-uri lasate in urma de un crash (audit E3)
-  sweepTempFiles();
   // overlay-urile NU pornesc automat la lansare: la fiecare start incep OPRITE
   // (si salvam starea), ca sa nu apara peste joc fara sa fie cerute explicit.
   config.overlay = false;
@@ -1952,8 +1950,10 @@ if (isSingleInstance) app.whenReady().then(() => {
     const c = detectClientLang();
     if (c) { config.lang = c; log("client: limba UI din configul jocului =", c); }
   }
-  saveConfig();
   createWindow();
+  // lucruri necritice lasate dupa crearea ferestrei ca prima pictare sa vina mai repede
+  setTimeout(() => saveConfig(), 0);
+  setTimeout(() => sweepTempFiles(), 1500);   // curatenie %TEMP%: PNG-uri din crash-uri (audit E3)
   // lista de ligi: din poe.ninja, cu fallback local; nu blocheaza pornirea
   refreshLeagues().catch(() => {});
   // limba jocului (numele localizate + motorul OCR) trebuie rezolvata INAINTE de
