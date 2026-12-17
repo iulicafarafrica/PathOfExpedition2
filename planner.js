@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-// Rune Planner: datele de runesmithing (exportate din joc / ExileDB / poe2ref)
+// Rune Planner: datele de runesmithing (exportate din joc / PoE2DB - vezi tools/build-runeshape.js)
 // + logica de reverse-lookup (ce rețete poti face cu runele date).
 // Modul PUR (fara Electron): testabil direct cu `node planner.js`.
 

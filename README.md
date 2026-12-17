@@ -22,7 +22,7 @@ Price your Expedition drops while you run. Plan your Runeshape combos. Never alt
 </tr>
 <tr>
 <td width="50%"><img src="screenshot-rune-planner.png" alt="Rune Planner tab"><br><em>Pick your runes and see the exact recipe, what it can extend to and the jackpots to chase.</em></td>
-<td width="50%"><img src="screenshot-all-combos.png" alt="All Combos tab"><br><em>All 322 combinations with category, danger level and live price.</em></td>
+<td width="50%"><img src="screenshot-all-combos.png" alt="All Combos tab"><br><em>All 324 combinations with category, danger level and live price.</em></td>
 </tr>
 <tr>
 <td width="50%"><img src="screenshot-rune-overlay.jpeg" alt="Rune overlay in game"><br><em>The rune overlay next to the Runeshape panel: danger, reward, spread advice and chase progress for every row.</em></td>
@@ -50,7 +50,7 @@ A small Windows app that **reads the Expedition reward panel from your screen** 
 
 Works with **non-English game clients** and is translated into **10 UI languages**. The app detects the language your game runs in and opens in it automatically.
 
-It also ships with the full Runeshape rune database (**33 runes, 322 combinations**): a **Rune Planner** that does the combo math for you, and a second overlay that reads your runes and tells you what to keep and what to chase.
+It also ships with the full Runeshape rune database (**33 runes, 324 combinations**): a **Rune Planner** that does the combo math for you, and a second overlay that reads your runes and tells you what to keep and what to chase.
 
 | Local & private | Zero input lag | Free & open source |
 | :---: | :---: | :---: |
@@ -169,7 +169,7 @@ Turn **Overlay** on and prices are drawn over the game, lined up with each rewar
 
 ## Rune Planner
 
-The app bundles an offline database of **all 33 runes** (tier, monster danger, spread behavior) and **all 322 Runeshape combinations**.
+The app bundles an offline database of **all 33 runes** (tier, monster danger, spread behavior) and **all 324 Runeshape combinations**.
 
 **Rune Planner tab.** Pick the runes you're looking at (click the chips, or **Read from screen** to detect them automatically):
 
@@ -180,9 +180,9 @@ The app bundles an offline database of **all 33 runes** (tier, monster danger, s
 | **Spread advice** | Only gold-bordered runes propagate to later Remnants. It tells you which to carry forward (*Spread: Power, Opulent*) and which to avoid (*Don't carry forward: Life*). |
 | **Chase** | Jackpots and boons worth going for (**Mirror of Kalandra, 10× Divine Orb, the four Boons**), with a live check on whether you're already **on track**. |
 
-**All Combos tab.** The full 322-combination database, searchable by rune or reward, with filters:
+**All Combos tab.** The full 324-combination database, searchable by rune or reward, with filters:
 
-`Alloys (14)` · `Currency (93)` · `Gems (61)` · `Runes (131)` · `Uniques (23)`
+`Alloys (14)` · `Currency (93)` · `Gems (59)` · `Runes (134)` · `Uniques (24)`
 
 Click a rune name in the planner to jump straight to its combinations.
 
@@ -324,9 +324,9 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **90 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **91 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
-- **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (322 combinations, patch 0.5.5), loaded once, fully offline
+- **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (324 combinations, patch 1.0.0), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
 - **WinRT OCR via PowerShell**: `Windows.Media.Ocr`, `Windows.Graphics.Imaging`, one warm process that restarts with the matching engine when the language changes
 - **Web Audio API** for the alert chime, generated in code
@@ -340,6 +340,12 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.5.2 - 2026-12-18
+
+#### Changed
+- Rune Planner database updated to Path of Exile 2 1.0.0 from PoE2DB: 324 Runeshape combinations. Added Ancient Rune of Blades, Ancient Rune of Extraction and Ancient Rune of Mechanism, renamed Rune of Acrobatics to Rune of Liberation, added Unique Sword and updated Swift Alloy; removed Refutation and Refutation (Level 20). Static fallback prices and rune combo counts refreshed.
+- Added `tools/build-runeshape.js` to regenerate recipes and rune data from the PoE2DB Runeshape page.
 
 ### 1.5.1 - 2026-12-18
 

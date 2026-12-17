@@ -14,7 +14,7 @@ anything, and never work around a failing check — fix the cause.**
 | Command | What it does |
 | --- | --- |
 | `npm start` | Run from source. |
-| `npm test` | 90 regression tests (`test/run.js`), no dependencies needed. |
+| `npm test` | 91 regression tests (`test/run.js`), no dependencies needed. |
 | `npm run preflight` | **The gate.** Tests + all invariants (security, packaging, release discipline). Run before you claim anything is done. |
 | `npm run preflight:release` | Strict mode — also requires a clean tree and a tag matching the version. Run before publishing. |
 | `npm run dist` | Builds portable + installer. Runs `predist` → the gate runs automatically; a failing check stops the build. |
@@ -108,7 +108,7 @@ renderer/          index.html+index.js (main UI), overlay, runeoverlay, debug, s
 renderer/guide.js  Guide content, 10 locales + loot tables (community-sourced)
 renderer/locales.js  all UI strings, 10 languages
 rows.js            OCR lines → item rows
-planner.js         runes → 322 Runeshape recipes
+planner.js         runes → 324 Runeshape recipes
 names.js           localized item names (OCR language ↔ English)
 data/              runes, recipes, name maps (offline databases)
 scripts/preflight.js  the gate

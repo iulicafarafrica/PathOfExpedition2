@@ -69,6 +69,15 @@ t("planner.listRunes: lista nu e goala", () => {
   const r = planner.listRunes();
   assert.ok(Array.isArray(r) && r.length > 0);
 });
+t("planner: baza de date 1.0 are 33 rune si 324 retete", () => {
+  const runes = planner.listRunes();
+  const rec = planner.listRecipes();
+  assert.strictEqual(runes.length, 33);
+  assert.strictEqual(rec.length, 324);
+  assert.ok(rec.some((r) => r.reward === "Rune of Liberation"));
+  assert.ok(rec.some((r) => r.reward === "Ancient Rune of Blades"));
+  assert.ok(!rec.some((r) => /^Refutation/.test(r.reward)));
+});
 t("planner.listRecipes: lista nu e goala", () => {
   const r = planner.listRecipes();
   assert.ok(Array.isArray(r) && r.length > 0);

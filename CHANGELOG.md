@@ -4,6 +4,12 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.2] - 2026-12-18
+
+### Changed
+- Rune Planner database updated to Path of Exile 2 1.0.0 from PoE2DB: 324 Runeshape combinations. Added Ancient Rune of Blades, Ancient Rune of Extraction and Ancient Rune of Mechanism, renamed Rune of Acrobatics to Rune of Liberation, added Unique Sword and updated Swift Alloy; removed Refutation and Refutation (Level 20). Static fallback prices and rune combo counts refreshed.
+- Added `tools/build-runeshape.js` to regenerate recipes and rune data from the PoE2DB Runeshape page.
+
 ## [1.5.1] - 2026-12-18
 
 ### Changed

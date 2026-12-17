@@ -4,7 +4,7 @@
     "slug": "earth",
     "sprite": "data/runes/rune-earth.webp",
     "rare": true,
-    "combos": 45,
+    "combos": 46,
     "effects": [
       "Conjures Earthly Spires"
     ],
@@ -52,7 +52,7 @@
     "slug": "ward",
     "sprite": "data/runes/rune-ward.webp",
     "rare": true,
-    "combos": 77,
+    "combos": 76,
     "effects": [
       "Protected by Runic Ward"
     ],
@@ -85,7 +85,7 @@
     "slug": "death",
     "sprite": "data/runes/rune-death.webp",
     "rare": true,
-    "combos": 28,
+    "combos": 27,
     "effects": [
       "Slain Monsters may merge into stronger Monsters"
     ],
@@ -200,7 +200,7 @@
     "slug": "fire",
     "sprite": "data/runes/rune-fire.webp",
     "rare": false,
-    "combos": 32,
+    "combos": 34,
     "effects": [
       "Extra Fire Damage"
     ],
@@ -217,7 +217,7 @@
     "slug": "lightning",
     "sprite": "data/runes/rune-lightning.webp",
     "rare": false,
-    "combos": 33,
+    "combos": 34,
     "effects": [
       "Extra Lightning Damage"
     ],
@@ -285,7 +285,7 @@
     "slug": "arcane",
     "sprite": "data/runes/rune-arcane.webp",
     "rare": false,
-    "combos": 48,
+    "combos": 49,
     "effects": [
       "Extra Energy Shield",
       "Trigger a Stunning nova when Energy Shield is depleted"
@@ -371,7 +371,7 @@
     "slug": "stone",
     "sprite": "data/runes/rune-stone.webp",
     "rare": false,
-    "combos": 50,
+    "combos": 49,
     "effects": [
       "Armoured",
       "Increased Stun Threshold",
@@ -427,7 +427,7 @@
     "slug": "toxic",
     "sprite": "data/runes/rune-toxic.webp",
     "rare": false,
-    "combos": 27,
+    "combos": 28,
     "effects": [
       "Chance to Poison on Hit",
       "Chance for Toxic Volatiles on death",
@@ -447,7 +447,7 @@
     "slug": "gasp",
     "sprite": "data/runes/rune-gasp.webp",
     "rare": false,
-    "combos": 37,
+    "combos": 39,
     "effects": [
       "Extra Fire Damage",
       "All Damage can Ignite",
@@ -467,7 +467,7 @@
     "slug": "bloodletting",
     "sprite": "data/runes/rune-bloodletting.webp",
     "rare": false,
-    "combos": 29,
+    "combos": 31,
     "effects": [
       "Life Leech",
       "Cannot have Life Leeched from",
@@ -486,7 +486,7 @@
     "slug": "celestial",
     "sprite": "data/runes/rune-celestial.webp",
     "rare": false,
-    "combos": 53,
+    "combos": 54,
     "effects": [
       "Chance for a Fire Explosion on Death",
       "Chance for a Cold Explosion on Death",
@@ -504,7 +504,7 @@
     "slug": "cyclonic",
     "sprite": "data/runes/rune-cyclonic.webp",
     "rare": false,
-    "combos": 50,
+    "combos": 51,
     "effects": [
       "Chance to inflict Exposure on Hit",
       "Armour Break on Hit",
@@ -522,7 +522,7 @@
     "slug": "prismatic",
     "sprite": "data/runes/rune-prismatic.webp",
     "rare": false,
-    "combos": 50,
+    "combos": 48,
     "effects": [
       "Always Shock",
       "All Damage can Shock",
