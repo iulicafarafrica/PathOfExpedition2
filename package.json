@@ -1,6 +1,6 @@
 {
   "name": "path-of-expedition",
-  "version": "1.5.6",
+  "version": "1.5.7",
   "private": true,
   "description": "PoE2 Expedition Runeshape price checker",
   "main": "main.js",

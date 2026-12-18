@@ -342,6 +342,11 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 
 ## Changelog
 
+### 1.5.7 - 2026-12-18
+
+#### Fixed
+- When the Runeshape panel is closed, the in-game price overlay now clears within a second. After a scan that no longer finds the panel, the app immediately re-checks (~300ms) instead of waiting for the next 3-second poll and the second scan, while still keeping the overlay through a single failed OCR capture during scrolling.
+
 ### 1.5.6 - 2026-12-18
 
 #### Fixed

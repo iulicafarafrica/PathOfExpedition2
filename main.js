@@ -496,6 +496,7 @@ async function captureRunesFast() {
 }
 let lastRows = [];
 let panelMissCount = 0;      // miss-uri consecutive de ancorare (hysteresis la scroll)
+let panelConfirmTimer = null; // re-scan rapid dupa un miss (ca overlay-ul sa dispara repede la inchidere)
 let scanning = false;        // guard: nu suprapunem doua scan-uri (poll + buton)
 let lastScanHash = null;     // hash-ul ultimei capturi OCR-uite (skip daca ecranul n-a schimbat)
 let lastScanLang = "";       // limba jocului la ultimul scan (cache-ul de imagine depinde de ea)
@@ -1385,6 +1386,7 @@ async function doScan(force) {
         lastScanHash = null;
         lastScanLang = gameLang;
         lastScanPricesAt = priceCache.fetchedAt;
+        schedulePanelConfirm();   // reverifica in ~300ms: daca panoul chiar s-a inchis, sterge repede
         return { rows: lastRows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), unchanged: true };
       }
       panelMissCount = 0;
@@ -1445,6 +1447,17 @@ async function doScan(force) {
 }
 
 // ---------- polling ----------
+// Dupa un miss de ancorare (posibil scroll), reverificam imediat (~300ms) in loc sa
+// asteptam urmatorul poll de 3s: daca panoul chiar s-a inchis, overlay-ul dispare
+// in <1s; daca a fost doar o captura OCR ratata la scroll, panoul revine si ramane.
+function schedulePanelConfirm() {
+  if (panelConfirmTimer) return;
+  panelConfirmTimer = setTimeout(() => {
+    panelConfirmTimer = null;
+    runScan(false).catch(() => {});
+  }, 300);
+  if (panelConfirmTimer.unref) panelConfirmTimer.unref();
+}
 // Un singur punct de intrare pt scan: nu suprapune scan-uri si nu re-trimite
 // catre UI cand rezultatul e neschimbat (mai putin IPC + mai putine re-render-uri).
 async function runScan(force) {
