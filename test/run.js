@@ -356,6 +356,12 @@ const testBuckets = {};
 for (const k of testKeys) (testBuckets[k.length] = testBuckets[k.length] || []).push(k);
 const testCtx = { map: testMap, keys: testKeys, keysByLength: testBuckets };
 
+t("prices.NINJA_TYPES: include Ritual pentru saga-uri", () => {
+  assert.ok(Array.isArray(libPrices.NINJA_TYPES));
+  assert.ok(libPrices.NINJA_TYPES.includes("Ritual"));
+  assert.ok(libPrices.NINJA_TYPES.includes("Currency"));
+  assert.ok(libPrices.NINJA_TYPES.includes("Runes"));
+});
 t("prices.lookupPrice: potrivire exacta", () => {
   const r = libPrices.lookupPrice("Chaos Orb", testCtx);
   assert.ok(r);
@@ -736,6 +742,14 @@ t("leagues.normalize: fara duplicate si cu ligile vechi pastrate", () => {
   for (const name of ["Conquerors of Wraeclast", "HC Conquerors of Wraeclast", "Standard", "Forbidden Rites", "Runes of Aldur"]) {
     assert.ok(list.includes(name), "lipseste " + name);
   }
+});
+
+t("leagues.priceFallbackLeague: ligile fara economie (Standard) folosesc liga curenta", () => {
+  assert.strictEqual(libLeagues.priceFallbackLeague("Standard", 9), libLeagues.DEFAULT_LEAGUE);
+  assert.strictEqual(libLeagues.priceFallbackLeague("Hardcore", 0), libLeagues.DEFAULT_LEAGUE);
+  assert.strictEqual(libLeagues.priceFallbackLeague("Conquerors of Wraeclast", 313), "Conquerors of Wraeclast");
+  assert.strictEqual(libLeagues.priceFallbackLeague("Early Access", 143), "Early Access");
+  assert.strictEqual(libLeagues.priceFallbackLeague("HC Forbidden Rites", 44), "HC Forbidden Rites");
 });
 
 // ---------- ordinea de initializare in main.js ----------

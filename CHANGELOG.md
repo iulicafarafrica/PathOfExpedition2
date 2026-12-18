@@ -4,6 +4,19 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.5] - 2026-12-18
+
+### Fixed
+- **Expedition sagas now have live prices.** `Medved's`, `Olroth's`, `Uhtred's` and `Vorana's Saga` were showing no price because poe.ninja serves them under the `Ritual` category, not under `Expedition` (which only holds the Fluxes and the Expedition Logbook). `Ritual` is now fetched as well (6 requests per refresh instead of 5); the static price snapshot and All Combos were refreshed with `npm run update-prices`, which now includes `Ritual` too.
+- **Correct poe.ninja links for the current league and category.** Clicking an item row now opens the right page for `Conquerors of Wraeclast`, `HC Conquerors of Wraeclast` and `Hardcore` (the league slugs were missing), and `Ritual` maps to the website's `/omens/` section where the sagas live.
+- **Standard and other leagues without a poe.ninja economy.** Standard only has 5 Currency + 4 UncutGems and no Runes or Sagas on poe.ninja, so prices appeared blank. When all category requests succeed but return fewer than 20 items (e.g. Standard, Hardcore), the app now uses the prices from `Conquerors of Wraeclast` instead of showing blank prices. Real network errors still show "prices unavailable".
+
+### Changed
+- `NINJA_TYPES` lives in `lib/prices.js` and is shared by `main.js` and `tools/update-prices.js`, so the app and the static price snapshot always fetch the same poe.ninja categories.
+
+### Credits
+- Thanks to [@JaySchenk](https://github.com/JaySchenk) ([PR #1](https://github.com/iulicafarafrica/PathOfExpedition2/pull/1)) for identifying that poe.ninja files the Expedition sagas under `Ritual` and that the `Conquerors of Wraeclast` / `HC Conquerors of Wraeclast` / `Hardcore` league slugs and the `/omens/` page path were missing.
+
 ## [1.5.4] - 2026-12-18
 
 ### Fixed

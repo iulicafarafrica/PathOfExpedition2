@@ -91,7 +91,7 @@ Your region and league are saved. If you move the game window, re-select the reg
 
 | | |
 | --- | --- |
-| **Live poe.ninja prices** | Currency, Runes, Expedition, Verisium and Uncut Gems, normalized per 1 Divine and shown in your league's currency (exalted on HC, divine on softcore). |
+| **Live poe.ninja prices** | Currency, Runes, Expedition, Verisium, Uncut Gems and Omens/Sagas, normalized per 1 Divine and shown in your league's currency (exalted on HC, divine on softcore). |
 | **Stack totals** | `5x` shows the whole stack, with the unit price in parentheses. |
 | **Value tiers** | **gold** = 10+ Divine, **green** = 1+ Divine. Everything else stays readable. |
 | **Price trend** | ▲ green / ▼ red arrow for the last 7 days, so you know if it's a good time to sell. |
@@ -325,7 +325,7 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **93 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **95 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
 - **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (324 combinations, patch 1.0.0, static fallback prices from a live poe.ninja snapshot), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
@@ -341,6 +341,19 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.5.5 - 2026-12-18
+
+#### Fixed
+- **Expedition sagas now have live prices.** `Medved's`, `Olroth's`, `Uhtred's` and `Vorana's Saga` were showing no price because poe.ninja serves them under the `Ritual` category, not under `Expedition` (which only holds the Fluxes and the Expedition Logbook). `Ritual` is now fetched as well (6 requests per refresh instead of 5); the static price snapshot and All Combos were refreshed with `npm run update-prices`, which now includes `Ritual` too.
+- **Correct poe.ninja links for the current league and category.** Clicking an item row now opens the right page for `Conquerors of Wraeclast`, `HC Conquerors of Wraeclast` and `Hardcore` (the league slugs were missing), and `Ritual` maps to the website's `/omens/` section where the sagas live.
+- **Standard and other leagues without a poe.ninja economy.** Standard only has 5 Currency + 4 UncutGems and no Runes or Sagas on poe.ninja, so prices appeared blank. When all category requests succeed but return fewer than 20 items (e.g. Standard, Hardcore), the app now uses the prices from `Conquerors of Wraeclast` instead of showing blank prices. Real network errors still show "prices unavailable".
+
+#### Changed
+- `NINJA_TYPES` lives in `lib/prices.js` and is shared by `main.js` and `tools/update-prices.js`, so the app and the static price snapshot always fetch the same poe.ninja categories.
+
+#### Credits
+- Thanks to [@JaySchenk](https://github.com/JaySchenk) ([PR #1](https://github.com/iulicafarafrica/PathOfExpedition2/pull/1)) for identifying that poe.ninja files the Expedition sagas under `Ritual` and that the `Conquerors of Wraeclast` / `HC Conquerors of Wraeclast` / `Hardcore` league slugs and the `/omens/` page path were missing.
 
 ### 1.5.4 - 2026-12-18
 

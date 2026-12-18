@@ -663,8 +663,9 @@ const NINJA_HEADERS = {
 };
 // Categoriile care apar efectiv ca recompense in panoul Runeshape/Expedition.
 // Restul categoriilor din poe.ninja nu apar niciodata in panou si doar
-// maresc suprafata de potriviri fuzzy gresite.
-const NINJA_TYPES = ["Currency", "Runes", "Expedition", "Verisium", "UncutGems"];
+// maresc suprafata de potriviri fuzzy gresite. "Ritual" e necesar pentru saga-uri
+// (poe.ninja le serveste acolo, nu la Expedition). Lista sta in lib/prices.js.
+const NINJA_TYPES = libPrices.NINJA_TYPES;
 // Ligile oferite in dropdown: index-state-ul poe.ninja + fallback local.
 // Sirul e folosit VERBATIM ca parametru "league" al API-ului poe.ninja, asa ca
 // "HC X" e varianta Hardcore a ligii "X".
@@ -885,15 +886,18 @@ async function refreshLeagues() {
     log("leagues: refresh failed", e.message);
   }
 }
-async function fetchPrices(league) {
-  log("fetchPrices: START league=", league);
+// O singura runda de requesturi poe.ninja pentru o liga. Intoarce mapa + cate
+// raspunsuri au fost OK (ca sa distingem liga fara date de o eroare de retea).
+async function fetchLeaguePriceMap(league) {
   const headers = NINJA_HEADERS;
+  let okCount = 0;
   const tasks = NINJA_TYPES.map(async (type) => {
     const url = `${NINJA_BASE}/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`;
     try {
       const r = await fetchT(url, { headers }, 20000);
-      if (!r.ok) { log("fetchPrices:", type, "HTTP", r.status); return []; }
+      if (!r.ok) { log("fetchPrices:", league, type, "HTTP", r.status); return []; }
       const j = await r.json();
+      okCount++;
       // moneda primara a ligii + rate-urile. rates[x] = cate x = 1 unitate primara.
       // (pe softcore primary=divine; pe hardcore primary=exalted si rates are "divine")
       const primary = (j && j.core && j.core.primary) || "divine";
@@ -912,8 +916,10 @@ async function fetchPrices(league) {
       for (const line of j.lines || []) {
         const it = byId[line.id];
         if (!it || !it.name) continue;
-        // pretul in Divine: primaryValue e in moneda primara -> convertim
-        const divine = (line.primaryValue || 0) * (divPerPrimary || 1);
+        // pretul in Divine: primaryValue e in moneda primara -> convertim.
+        // Fara curs divine in liga (ex. Standard) nu putem normaliza corect.
+        if (divPerPrimary <= 0) continue;
+        const divine = (line.primaryValue || 0) * divPerPrimary;
         // iconita itemului: poe.ninja da doar calea relativa (/gen/image/...), iar
         // fisierele reale stau pe CDN-ul official (verificat live: web.poecdn.com -> 200)
         const icon = libPrices.iconUrl(it.image);
@@ -922,7 +928,7 @@ async function fetchPrices(league) {
       if (out.length) log("fetchPrices:", type, "->", out.length, "items (primary=" + primary + ")");
       return out;
     } catch (e) {
-      log("fetchPrices:", type, "ERROR", e.message);
+      log("fetchPrices:", league, type, "ERROR", e.message);
       return [];
     }
   });
@@ -939,6 +945,24 @@ async function fetchPrices(league) {
   for (const k of Object.keys(map)) {
     (keysByLength[k.length] = keysByLength[k.length] || []).push(k);
   }
+  return { map, keysByLength, okCount };
+}
+async function fetchPrices(league) {
+  log("fetchPrices: START league=", league);
+  let { map, keysByLength, okCount } = await fetchLeaguePriceMap(league);
+  let sourceLeague = league;
+  // Ligile fara economie pe poe.ninja (ex. Standard: ~9 iteme, zero rune/saga)
+  // preiau preturile din liga curenta, ca aplicatia sa fie utilizabila si acolo.
+  const fallback = libLeagues.priceFallbackLeague(league, Object.keys(map).length);
+  if (fallback !== league && okCount === NINJA_TYPES.length) {
+    const fb = await fetchLeaguePriceMap(fallback);
+    if (Object.keys(fb.map).length > Object.keys(map).length) {
+      log("fetchPrices:", league, "are doar", Object.keys(map).length, "iteme -> folosesc preturile din", fallback, "(" + Object.keys(fb.map).length + " iteme)");
+      map = fb.map;
+      keysByLength = fb.keysByLength;
+      sourceLeague = fallback;
+    }
+  }
   if (Object.keys(map).length === 0) {
     // poe.ninja / retea indisponibila: recadere la ultimul snapshot local (aceeasi liga)
     if (loadPricesSnapshot(league)) { notifyPrices(); return priceCache.map; }
@@ -951,10 +975,10 @@ async function fetchPrices(league) {
     return map;
   }
   pricesStale = false;
-  priceCache = { map, keys: Object.keys(map), keysByLength, fetchedAt: Date.now() };
+  priceCache = { map, keys: Object.keys(map), keysByLength, fetchedAt: Date.now(), sourceLeague };
   clearPriceMemo();
   savePricesSnapshot();
-  log("fetchPrices: DONE total", Object.keys(map).length, "items");
+  log("fetchPrices: DONE total", Object.keys(map).length, "items" + (sourceLeague !== league ? " (sursa: " + sourceLeague + ")" : ""));
   notifyPrices();
   return map;
 }
@@ -1660,15 +1684,19 @@ ipcMain.handle("open-external", (_e, url) => {
 // pagina itemului pe poe.ninja (volum, istoric de preț):
 // /poe2/economy/{league}/{category}/{name-slug} — structura verificata din sitemap-ul lor.
 const LEAGUE_SLUGS = {
+  "Conquerors of Wraeclast": "conquerorsofwraeclast",
+  "HC Conquerors of Wraeclast": "conquerorsofwraeclasthc",
   "Forbidden Rites": "forbiddenrites",
   "HC Forbidden Rites": "forbiddenriteshc",
   "Runes of Aldur": "runesofaldur",
   "HC Runes of Aldur": "runesofaldurhc",
+  "Hardcore": "hardcore",
   "Standard": "standard",
 };
-const CATEGORY_SLUGS = { Currency: "currency", Runes: "runes", UncutGems: "uncut-gems", Verisium: "verisium", Expedition: "expedition" };
+// Ritual se cheama "omens" pe site (saga-urile stau acolo, sub /omens/)
+const CATEGORY_SLUGS = { Currency: "currency", Runes: "runes", UncutGems: "uncut-gems", Verisium: "verisium", Expedition: "expedition", Ritual: "omens" };
 // "Jeweller's Orb" -> "jewellers-orb": apostroful se scoate (NU devine cratima).
-// Verificat pe toti cei 277 de itemi din API (toate categoriile); slug-ul e
+// Verificat pe itemii din API (toate categoriile); slug-ul e
 // identic in orice liga, se schimba doar segmentul de liga din URL.
 function nameSlug(s) { return libText.nameSlug(s); }
 function poeNinjaItemUrl(league, category, name) {

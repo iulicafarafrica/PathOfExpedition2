@@ -12,7 +12,7 @@ const libLeagues = require("../lib/leagues");
 
 const OUT_FILE = path.join(__dirname, "..", "data", "recipes.json");
 const NINJA_BASE = "https://poe.ninja/poe2/api/economy";
-const NINJA_TYPES = ["Currency", "Runes", "Expedition", "Verisium", "UncutGems"];
+const NINJA_TYPES = libPrices.NINJA_TYPES;
 const UA = "PathOfExpedition/update-prices (desktop app; contact: local)";
 const HEADERS = {
   "User-Agent": UA,

@@ -11,9 +11,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.94,
+  "value": 2.52,
   "valueCur": "exalted",
-  "valueDiv": 0.007873
+  "valueDiv": 0.0101
  },
  {
   "reward": "Arcanist's Etcher",
@@ -27,9 +27,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.89,
+  "value": 3.62,
   "valueCur": "exalted",
-  "valueDiv": 0.015836
+  "valueDiv": 0.014552
  },
  {
   "reward": "Arcanist's Etcher",
@@ -43,9 +43,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.95,
+  "value": 1.81,
   "valueCur": "exalted",
-  "valueDiv": 0.007918
+  "valueDiv": 0.007276
  },
  {
   "reward": "Armourer's Scrap",
@@ -59,9 +59,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.88,
+  "value": 9.36,
   "valueCur": "exalted",
-  "valueDiv": 0.04016
+  "valueDiv": 0.037564
  },
  {
   "reward": "Armourer's Scrap",
@@ -75,9 +75,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.94,
+  "value": 4.68,
   "valueCur": "exalted",
-  "valueDiv": 0.02008
+  "valueDiv": 0.018782
  },
  {
   "reward": "Artificer's Orb",
@@ -91,9 +91,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.07,
+  "value": 2.12,
   "valueCur": "exalted",
-  "valueDiv": 0.008438
+  "valueDiv": 0.008516
  },
  {
   "reward": "Artificer's Orb",
@@ -107,9 +107,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.04,
+  "value": 1.06,
   "valueCur": "exalted",
-  "valueDiv": 0.004219
+  "valueDiv": 0.004258
  },
  {
   "reward": "Blacksmith's Whetstone",
@@ -123,9 +123,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.22,
+  "value": 7.49,
   "valueCur": "exalted",
-  "valueDiv": 0.029368
+  "valueDiv": 0.030076
  },
  {
   "reward": "Exalted Orb",
@@ -141,7 +141,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004015
  },
  {
   "reward": "Gemcutter's Prism",
@@ -155,9 +155,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.41,
+  "value": 3.34,
   "valueCur": "exalted",
-  "valueDiv": 0.01385
+  "valueDiv": 0.0134
  },
  {
   "reward": "Glassblower's Bauble",
@@ -171,9 +171,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.86,
+  "value": 2.63,
   "valueCur": "exalted",
-  "valueDiv": 0.01163
+  "valueDiv": 0.01055
  },
  {
   "reward": "Orb of Augmentation",
@@ -187,9 +187,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.477,
+  "value": 0.447,
   "valueCur": "exalted",
-  "valueDiv": 0.001941
+  "valueDiv": 0.001794
  },
  {
   "reward": "Orb of Augmentation",
@@ -203,9 +203,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.239,
+  "value": 0.223,
   "valueCur": "exalted",
-  "valueDiv": 0.000971
+  "valueDiv": 0.000897
  },
  {
   "reward": "Orb of Transmutation",
@@ -219,9 +219,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.363,
+  "value": 0.349,
   "valueCur": "exalted",
-  "valueDiv": 0.001476
+  "valueDiv": 0.001403
  },
  {
   "reward": "Orb of Transmutation",
@@ -235,9 +235,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.182,
+  "value": 0.175,
   "valueCur": "exalted",
-  "valueDiv": 0.000738
+  "valueDiv": 0.000702
  },
  {
   "reward": "Regal Orb",
@@ -253,7 +253,7 @@
   "random": false,
   "value": 1.81,
   "valueCur": "exalted",
-  "valueDiv": 0.007364
+  "valueDiv": 0.00726
  },
  {
   "reward": "Regal Orb",
@@ -267,9 +267,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.905,
+  "value": 0.904,
   "valueCur": "exalted",
-  "valueDiv": 0.003682
+  "valueDiv": 0.00363
  },
  {
   "reward": "Uncut Skill Gem",
@@ -331,9 +331,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.8,
+  "value": 4.8,
   "valueCur": "exalted",
-  "valueDiv": 0.01546
+  "valueDiv": 0.01928
  },
  {
   "reward": "Blacksmith's Whetstone",
@@ -347,9 +347,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.61,
+  "value": 3.75,
   "valueCur": "exalted",
-  "valueDiv": 0.014684
+  "valueDiv": 0.015038
  },
  {
   "reward": "Body Rune",
@@ -363,9 +363,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.61,
+  "value": 6.09,
   "valueCur": "exalted",
-  "valueDiv": 0.02689
+  "valueDiv": 0.02445
  },
  {
   "reward": "Desert Rune",
@@ -379,9 +379,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.94,
+  "value": 3.46,
   "valueCur": "exalted",
-  "valueDiv": 0.01194
+  "valueDiv": 0.01387
  },
  {
   "reward": "Glacial Rune",
@@ -395,9 +395,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.93,
+  "value": 4.01,
   "valueCur": "exalted",
-  "valueDiv": 0.01597
+  "valueDiv": 0.01609
  },
  {
   "reward": "Inspiration Rune",
@@ -411,9 +411,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.964,
+  "value": 1.13,
   "valueCur": "exalted",
-  "valueDiv": 0.003921
+  "valueDiv": 0.004528
  },
  {
   "reward": "Iron Rune",
@@ -427,9 +427,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 12.5,
+  "value": 12.8,
   "valueCur": "exalted",
-  "valueDiv": 0.05101
+  "valueDiv": 0.05138
  },
  {
   "reward": "Lesser Adept Rune",
@@ -443,9 +443,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.12,
+  "value": 3.9,
   "valueCur": "exalted",
-  "valueDiv": 0.02082
+  "valueDiv": 0.01565
  },
  {
   "reward": "Lesser Body Rune",
@@ -459,9 +459,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.3,
+  "value": 5.12,
   "valueCur": "exalted",
-  "valueDiv": 0.02156
+  "valueDiv": 0.02057
  },
  {
   "reward": "Lesser Charging Rune",
@@ -491,9 +491,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.51,
+  "value": 0.93,
   "valueCur": "exalted",
-  "valueDiv": 0.006161
+  "valueDiv": 0.003735
  },
  {
   "reward": "Lesser Glacial Rune",
@@ -507,9 +507,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.94,
+  "value": 2.08,
   "valueCur": "exalted",
-  "valueDiv": 0.007906
+  "valueDiv": 0.008349
  },
  {
   "reward": "Lesser Inspiration Rune",
@@ -523,9 +523,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.571,
+  "value": 0.536,
   "valueCur": "exalted",
-  "valueDiv": 0.002324
+  "valueDiv": 0.002151
  },
  {
   "reward": "Lesser Iron Rune",
@@ -539,9 +539,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.27,
+  "value": 5.14,
   "valueCur": "exalted",
-  "valueDiv": 0.02145
+  "valueDiv": 0.02064
  },
  {
   "reward": "Lesser Mind Rune",
@@ -557,7 +557,7 @@
   "random": false,
   "value": 0.303,
   "valueCur": "exalted",
-  "valueDiv": 0.001232
+  "valueDiv": 0.001215
  },
  {
   "reward": "Lesser Rebirth Rune",
@@ -571,9 +571,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.933,
+  "value": 0.9,
   "valueCur": "exalted",
-  "valueDiv": 0.003796
+  "valueDiv": 0.003614
  },
  {
   "reward": "Lesser Resolve Rune",
@@ -587,9 +587,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.45,
+  "value": 2.93,
   "valueCur": "exalted",
-  "valueDiv": 0.01808
+  "valueDiv": 0.01178
  },
  {
   "reward": "Lesser Robust Rune",
@@ -603,9 +603,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.07,
+  "value": 3.51,
   "valueCur": "exalted",
-  "valueDiv": 0.01656
+  "valueDiv": 0.01411
  },
  {
   "reward": "Lesser Stone Rune",
@@ -619,9 +619,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.235,
+  "value": 0.25,
   "valueCur": "exalted",
-  "valueDiv": 0.000957
+  "valueDiv": 0.001004
  },
  {
   "reward": "Lesser Storm Rune",
@@ -635,9 +635,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.23,
+  "value": 2.1,
   "valueCur": "exalted",
-  "valueDiv": 0.009087
+  "valueDiv": 0.008417
  },
  {
   "reward": "Lesser Vision Rune",
@@ -667,9 +667,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.2,
+  "value": 3,
   "valueCur": "exalted",
-  "valueDiv": 0.01301
+  "valueDiv": 0.01205
  },
  {
   "reward": "Mind Rune",
@@ -683,9 +683,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.964,
+  "value": 0.953,
   "valueCur": "exalted",
-  "valueDiv": 0.003919
+  "valueDiv": 0.003824
  },
  {
   "reward": "Rebirth Rune",
@@ -699,9 +699,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.47,
+  "value": 1.26,
   "valueCur": "exalted",
-  "valueDiv": 0.005964
+  "valueDiv": 0.005072
  },
  {
   "reward": "Resolve Rune",
@@ -715,9 +715,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.7,
+  "value": 2.64,
   "valueCur": "exalted",
-  "valueDiv": 0.01097
+  "valueDiv": 0.01059
  },
  {
   "reward": "Robust Rune",
@@ -731,9 +731,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.41,
+  "value": 3.81,
   "valueCur": "exalted",
-  "valueDiv": 0.01794
+  "valueDiv": 0.01531
  },
  {
   "reward": "Stone Rune",
@@ -747,9 +747,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.429,
+  "value": 0.364,
   "valueCur": "exalted",
-  "valueDiv": 0.001743
+  "valueDiv": 0.00146
  },
  {
   "reward": "Storm Rune",
@@ -763,9 +763,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.92,
+  "value": 4.98,
   "valueCur": "exalted",
-  "valueDiv": 0.02
+  "valueDiv": 0.01998
  },
  {
   "reward": "Vision Rune",
@@ -781,7 +781,7 @@
   "random": false,
   "value": 23.6,
   "valueCur": "exalted",
-  "valueDiv": 0.095974
+  "valueDiv": 0.094741
  },
  {
   "reward": "Ward Rune",
@@ -795,9 +795,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.64,
+  "value": 3.54,
   "valueCur": "exalted",
-  "valueDiv": 0.01888
+  "valueDiv": 0.01421
  },
  {
   "reward": "Adaptive Alloy",
@@ -812,9 +812,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.28,
+  "value": 1.97,
   "valueCur": "exalted",
-  "valueDiv": 0.009277
+  "valueDiv": 0.007898
  },
  {
   "reward": "Expansive Alloy",
@@ -829,9 +829,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.17,
+  "value": 2.68,
   "valueCur": "exalted",
-  "valueDiv": 0.008837
+  "valueDiv": 0.01074
  },
  {
   "reward": "Protective Alloy",
@@ -846,9 +846,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.17,
+  "value": 3.1,
   "valueCur": "exalted",
-  "valueDiv": 0.01291
+  "valueDiv": 0.01245
  },
  {
   "reward": "Runic Alloy",
@@ -863,9 +863,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.87,
+  "value": 5.03,
   "valueCur": "exalted",
-  "valueDiv": 0.015746
+  "valueDiv": 0.0202
  },
  {
   "reward": "Arcanist's Etcher",
@@ -880,9 +880,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.84,
+  "value": 5.44,
   "valueCur": "exalted",
-  "valueDiv": 0.023754
+  "valueDiv": 0.021828
  },
  {
   "reward": "Armourer's Scrap",
@@ -897,9 +897,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 14.8,
+  "value": 14,
   "valueCur": "exalted",
-  "valueDiv": 0.06024
+  "valueDiv": 0.056346
  },
  {
   "reward": "Artificer's Orb",
@@ -914,9 +914,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.11,
+  "value": 3.18,
   "valueCur": "exalted",
-  "valueDiv": 0.012657
+  "valueDiv": 0.012774
  },
  {
   "reward": "Blacksmith's Whetstone",
@@ -931,9 +931,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 10.8,
+  "value": 11.2,
   "valueCur": "exalted",
-  "valueDiv": 0.044052
+  "valueDiv": 0.045114
  },
  {
   "reward": "Chaos Orb",
@@ -948,9 +948,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11,
+  "value": 11.4,
   "valueCur": "exalted",
-  "valueDiv": 0.04491
+  "valueDiv": 0.04576
  },
  {
   "reward": "Exalted Orb",
@@ -967,7 +967,7 @@
   "random": false,
   "value": 2,
   "valueCur": "exalted",
-  "valueDiv": 0.008134
+  "valueDiv": 0.00803
  },
  {
   "reward": "Glassblower's Bauble",
@@ -982,9 +982,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.72,
+  "value": 5.26,
   "valueCur": "exalted",
-  "valueDiv": 0.02326
+  "valueDiv": 0.0211
  },
  {
   "reward": "Greater Orb of Augmentation",
@@ -999,9 +999,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.771,
+  "value": 0.78,
   "valueCur": "exalted",
-  "valueDiv": 0.003135
+  "valueDiv": 0.003133
  },
  {
   "reward": "Greater Orb of Transmutation",
@@ -1016,9 +1016,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.59,
+  "value": 1.54,
   "valueCur": "exalted",
-  "valueDiv": 0.006482
+  "valueDiv": 0.006175
  },
  {
   "reward": "Lesser Jeweller's Orb",
@@ -1033,9 +1033,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.104,
+  "value": 0.11,
   "valueCur": "exalted",
-  "valueDiv": 0.000421
+  "valueDiv": 0.00044
  },
  {
   "reward": "Orb of Alchemy",
@@ -1050,9 +1050,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.23,
+  "value": 1.18,
   "valueCur": "exalted",
-  "valueDiv": 0.005002
+  "valueDiv": 0.004736
  },
  {
   "reward": "Regal Orb",
@@ -1067,9 +1067,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.72,
+  "value": 2.71,
   "valueCur": "exalted",
-  "valueDiv": 0.011046
+  "valueDiv": 0.01089
  },
  {
   "reward": "Thaumaturgic Flux (Level 10)",
@@ -1103,7 +1103,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004014
  },
  {
   "reward": "Thaumaturgic Flux (Level 12)",
@@ -1135,9 +1135,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.7,
+  "value": 5.14,
   "valueCur": "exalted",
-  "valueDiv": 0.01505
+  "valueDiv": 0.02063
  },
  {
   "reward": "Thaumaturgic Flux (Level 14)",
@@ -1169,9 +1169,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.2,
+  "value": 6.27,
   "valueCur": "exalted",
-  "valueDiv": 0.02521
+  "valueDiv": 0.02518
  },
  {
   "reward": "Thaumaturgic Flux (Level 16)",
@@ -1186,9 +1186,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.854,
+  "value": 0.866,
   "valueCur": "exalted",
-  "valueDiv": 0.003472
+  "valueDiv": 0.003477
  },
  {
   "reward": "Thaumaturgic Flux (Level 17)",
@@ -1203,9 +1203,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.07,
+  "value": 1.06,
   "valueCur": "exalted",
-  "valueDiv": 0.004344
+  "valueDiv": 0.004275
  },
  {
   "reward": "Thaumaturgic Flux (Level 18)",
@@ -1220,9 +1220,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.23,
+  "value": 1.96,
   "valueCur": "exalted",
-  "valueDiv": 0.009085
+  "valueDiv": 0.007861
  },
  {
   "reward": "Thaumaturgic Flux (Level 5)",
@@ -1509,9 +1509,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.81,
+  "value": 6.68,
   "valueCur": "exalted",
-  "valueDiv": 0.0277
+  "valueDiv": 0.0268
  },
  {
   "reward": "Grim Pillars",
@@ -1747,9 +1747,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 12.5,
+  "value": 12.8,
   "valueCur": "exalted",
-  "valueDiv": 0.05083
+  "valueDiv": 0.05119
  },
  {
   "reward": "Greater Adept Rune",
@@ -1764,9 +1764,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.01,
+  "value": 3.17,
   "valueCur": "exalted",
-  "valueDiv": 0.01223
+  "valueDiv": 0.01272
  },
  {
   "reward": "Greater Body Rune",
@@ -1781,9 +1781,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.85,
+  "value": 3.08,
   "valueCur": "exalted",
-  "valueDiv": 0.01157
+  "valueDiv": 0.01236
  },
  {
   "reward": "Greater Charging Rune",
@@ -1798,9 +1798,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 29.6,
+  "value": 1.09,
   "valueCur": "exalted",
-  "valueDiv": 0.1204
+  "valueDiv": 0.004364
  },
  {
   "reward": "Greater Desert Rune",
@@ -1815,9 +1815,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.14,
+  "value": 1.12,
   "valueCur": "exalted",
-  "valueDiv": 0.004623
+  "valueDiv": 0.00449
  },
  {
   "reward": "Greater Glacial Rune",
@@ -1832,9 +1832,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.994,
+  "value": 1.03,
   "valueCur": "exalted",
-  "valueDiv": 0.004044
+  "valueDiv": 0.004127
  },
  {
   "reward": "Greater Inspiration Rune",
@@ -1849,9 +1849,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.608,
+  "value": 0.57,
   "valueCur": "exalted",
-  "valueDiv": 0.002471
+  "valueDiv": 0.002287
  },
  {
   "reward": "Greater Iron Rune",
@@ -1866,9 +1866,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.25,
+  "value": 7.22,
   "valueCur": "exalted",
-  "valueDiv": 0.02947
+  "valueDiv": 0.029
  },
  {
   "reward": "Greater Mind Rune",
@@ -1883,9 +1883,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.634,
+  "value": 0.622,
   "valueCur": "exalted",
-  "valueDiv": 0.00258
+  "valueDiv": 0.002497
  },
  {
   "reward": "Greater Rebirth Rune",
@@ -1900,9 +1900,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1,
+  "value": 1.23,
   "valueCur": "exalted",
-  "valueDiv": 0.00408
+  "valueDiv": 0.004932
  },
  {
   "reward": "Greater Resolve Rune",
@@ -1917,9 +1917,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.31,
+  "value": 2.42,
   "valueCur": "exalted",
-  "valueDiv": 0.009379
+  "valueDiv": 0.009695
  },
  {
   "reward": "Greater Robust Rune",
@@ -1934,9 +1934,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.42,
+  "value": 3.37,
   "valueCur": "exalted",
-  "valueDiv": 0.01392
+  "valueDiv": 0.01353
  },
  {
   "reward": "Greater Stone Rune",
@@ -1951,9 +1951,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.203,
+  "value": 0.216,
   "valueCur": "exalted",
-  "valueDiv": 0.000825
+  "valueDiv": 0.000869
  },
  {
   "reward": "Greater Storm Rune",
@@ -1970,7 +1970,7 @@
   "random": false,
   "value": 1.1,
   "valueCur": "exalted",
-  "valueDiv": 0.004485
+  "valueDiv": 0.004433
  },
  {
   "reward": "Greater Vision Rune",
@@ -1987,7 +1987,7 @@
   "random": false,
   "value": 16.7,
   "valueCur": "chaos",
-  "valueDiv": 0.750225
+  "valueDiv": 0.764302
  },
  {
   "reward": "Greater Ward Rune",
@@ -2002,9 +2002,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.19,
+  "value": 3.52,
   "valueCur": "exalted",
-  "valueDiv": 0.01297
+  "valueDiv": 0.01412
  },
  {
   "reward": "Warding Rune of Courage",
@@ -2021,7 +2021,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004015
  },
  {
   "reward": "Warding Rune of Desperation",
@@ -2036,9 +2036,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11,
+  "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.04491
+  "valueDiv": 0.004015
  },
  {
   "reward": "Warding Rune of Disintegration",
@@ -2053,9 +2053,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.29,
+  "value": 6.31,
   "valueCur": "exalted",
-  "valueDiv": 0.01746
+  "valueDiv": 0.02532
  },
  {
   "reward": "Warding Rune of Nourishment",
@@ -2070,9 +2070,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.96,
+  "value": 3.42,
   "valueCur": "exalted",
-  "valueDiv": 0.02019
+  "valueDiv": 0.01374
  },
  {
   "reward": "Warding Rune of Protection",
@@ -2087,9 +2087,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.96,
+  "value": 0.966,
   "valueCur": "exalted",
-  "valueDiv": 0.003904
+  "valueDiv": 0.003879
  },
  {
   "reward": "Warding Rune of Reinforcement",
@@ -2104,9 +2104,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.25,
+  "value": 4.51,
   "valueCur": "exalted",
-  "valueDiv": 0.01727
+  "valueDiv": 0.01809
  },
  {
   "reward": "Unique Body Armour",
@@ -2190,9 +2190,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.61,
+  "value": 1.42,
   "valueCur": "exalted",
-  "valueDiv": 0.006558
+  "valueDiv": 0.005704
  },
  {
   "reward": "Chaos Orb",
@@ -2208,9 +2208,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 22.1,
+  "value": 22.8,
   "valueCur": "exalted",
-  "valueDiv": 0.08982
+  "valueDiv": 0.09152
  },
  {
   "reward": "Divine Orb",
@@ -2246,7 +2246,7 @@
   "random": false,
   "value": 3,
   "valueCur": "exalted",
-  "valueDiv": 0.012201
+  "valueDiv": 0.012045
  },
  {
   "reward": "Gemcutter's Prism",
@@ -2262,9 +2262,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 10.2,
+  "value": 10,
   "valueCur": "exalted",
-  "valueDiv": 0.04155
+  "valueDiv": 0.0402
  },
  {
   "reward": "Glassblower's Bauble",
@@ -2280,9 +2280,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.58,
+  "value": 7.88,
   "valueCur": "exalted",
-  "valueDiv": 0.03489
+  "valueDiv": 0.03165
  },
  {
   "reward": "Greater Chaos Orb",
@@ -2298,9 +2298,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 31.5,
+  "value": 32.4,
   "valueCur": "exalted",
-  "valueDiv": 0.1279
+  "valueDiv": 0.1302
  },
  {
   "reward": "Greater Exalted Orb",
@@ -2316,9 +2316,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 13.5,
+  "value": 14.8,
   "valueCur": "exalted",
-  "valueDiv": 0.05489
+  "valueDiv": 0.05951
  },
  {
   "reward": "Greater Jeweller's Orb",
@@ -2334,9 +2334,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.81,
+  "value": 3.86,
   "valueCur": "exalted",
-  "valueDiv": 0.0155
+  "valueDiv": 0.01549
  },
  {
   "reward": "Greater Regal Orb",
@@ -2352,9 +2352,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.38,
+  "value": 2.68,
   "valueCur": "exalted",
-  "valueDiv": 0.009685
+  "valueDiv": 0.01077
  },
  {
   "reward": "Orb of Alchemy",
@@ -2370,9 +2370,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.69,
+  "value": 3.54,
   "valueCur": "exalted",
-  "valueDiv": 0.015006
+  "valueDiv": 0.014208
  },
  {
   "reward": "Animus Exchange",
@@ -2496,9 +2496,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.57,
+  "value": 2,
   "valueCur": "exalted",
-  "valueDiv": 0.01046
+  "valueDiv": 0.00803
  },
  {
   "reward": "Ancient Rune of Control",
@@ -2514,9 +2514,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1,
+  "value": 0.913,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.003666
  },
  {
   "reward": "Ancient Rune of Decay",
@@ -2532,9 +2532,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1,
+  "value": 1.17,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004684
  },
  {
   "reward": "Ancient Rune of Detonation",
@@ -2550,9 +2550,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.27,
+  "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.005151
+  "valueDiv": 0.004015
  },
  {
   "reward": "Ancient Rune of Discovery",
@@ -2568,9 +2568,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.7,
+  "value": 2,
   "valueCur": "exalted",
-  "valueDiv": 0.006913
+  "valueDiv": 0.00803
  },
  {
   "reward": "Ancient Rune of Dueling",
@@ -2586,9 +2586,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.37,
+  "value": 3.44,
   "valueCur": "exalted",
-  "valueDiv": 0.01369
+  "valueDiv": 0.01382
  },
  {
   "reward": "Ancient Rune of Prowess",
@@ -2604,9 +2604,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.79,
+  "value": 0.765,
   "valueCur": "exalted",
-  "valueDiv": 0.003211
+  "valueDiv": 0.00307
  },
  {
   "reward": "Ancient Rune of Retaliation",
@@ -2622,9 +2622,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.17,
+  "value": 6.07,
   "valueCur": "exalted",
-  "valueDiv": 0.02103
+  "valueDiv": 0.02437
  },
  {
   "reward": "Ancient Rune of Shattering",
@@ -2640,9 +2640,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.29,
+  "value": 3.38,
   "valueCur": "exalted",
-  "valueDiv": 0.01339
+  "valueDiv": 0.01355
  },
  {
   "reward": "Ancient Rune of Splinters",
@@ -2658,9 +2658,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.95,
+  "value": 3.75,
   "valueCur": "exalted",
-  "valueDiv": 0.01199
+  "valueDiv": 0.01504
  },
  {
   "reward": "Ancient Rune of the Horde",
@@ -2676,9 +2676,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.51,
+  "value": 3.36,
   "valueCur": "exalted",
-  "valueDiv": 0.01427
+  "valueDiv": 0.01347
  },
  {
   "reward": "Ancient Rune of the Titan",
@@ -2694,9 +2694,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.62,
+  "value": 1.5,
   "valueCur": "exalted",
-  "valueDiv": 0.006569
+  "valueDiv": 0.006023
  },
  {
   "reward": "Ancient Rune of Witchcraft",
@@ -2712,9 +2712,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.52,
+  "value": 1.74,
   "valueCur": "exalted",
-  "valueDiv": 0.006192
+  "valueDiv": 0.006967
  },
  {
   "reward": "Rune of Accumulation",
@@ -2730,9 +2730,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.24,
+  "value": 7.54,
   "valueCur": "exalted",
-  "valueDiv": 0.0335
+  "valueDiv": 0.03025
  },
  {
   "reward": "Rune of Confrontation",
@@ -2750,7 +2750,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004015
  },
  {
   "reward": "Rune of Consistency",
@@ -2766,9 +2766,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.49,
+  "value": 2.21,
   "valueCur": "exalted",
-  "valueDiv": 0.01011
+  "valueDiv": 0.008867
  },
  {
   "reward": "Rune of Culmination",
@@ -2784,9 +2784,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.96,
+  "value": 3.7,
   "valueCur": "exalted",
-  "valueDiv": 0.01203
+  "valueDiv": 0.01484
  },
  {
   "reward": "Rune of Foundations",
@@ -2802,9 +2802,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 22.4,
+  "value": 16.9,
   "valueCur": "exalted",
-  "valueDiv": 0.09114
+  "valueDiv": 0.06792
  },
  {
   "reward": "Rune of Reach",
@@ -2820,9 +2820,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 20.1,
+  "value": 18,
   "valueCur": "exalted",
-  "valueDiv": 0.08179
+  "valueDiv": 0.07242
  },
  {
   "reward": "Rune of Renown",
@@ -2838,9 +2838,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 42.6,
+  "value": 46.1,
   "valueCur": "exalted",
-  "valueDiv": 0.1733
+  "valueDiv": 0.1849
  },
  {
   "reward": "Rune of the Blossom",
@@ -2856,9 +2856,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.83,
+  "value": 6.07,
   "valueCur": "exalted",
-  "valueDiv": 0.0237
+  "valueDiv": 0.02438
  },
  {
   "reward": "Rune of the Hunt",
@@ -2874,9 +2874,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.64,
+  "value": 2.72,
   "valueCur": "exalted",
-  "valueDiv": 0.01074
+  "valueDiv": 0.01092
  },
  {
   "reward": "Rune of the Prism",
@@ -2892,9 +2892,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.47,
+  "value": 3.82,
   "valueCur": "exalted",
-  "valueDiv": 0.01411
+  "valueDiv": 0.01532
  },
  {
   "reward": "Rune of Vital Flame",
@@ -2910,9 +2910,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.6,
+  "value": 4.88,
   "valueCur": "exalted",
-  "valueDiv": 0.00244
+  "valueDiv": 0.01961
  },
  {
   "reward": "Rune of Vitality",
@@ -2928,9 +2928,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.92,
+  "value": 5.13,
   "valueCur": "exalted",
-  "valueDiv": 0.02
+  "valueDiv": 0.02059
  },
  {
   "reward": "Warding Rune of Annihilation",
@@ -2946,9 +2946,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.43,
+  "value": 4.73,
   "valueCur": "exalted",
-  "valueDiv": 0.01803
+  "valueDiv": 0.01897
  },
  {
   "reward": "Warding Rune of Glancing",
@@ -2966,7 +2966,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004015
  },
  {
   "reward": "Warding Rune of Heart",
@@ -2982,9 +2982,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.35,
+  "value": 4.4,
   "valueCur": "exalted",
-  "valueDiv": 0.01769
+  "valueDiv": 0.01765
  },
  {
   "reward": "Warding Rune of Salvaging",
@@ -3000,9 +3000,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.36,
+  "value": 3.75,
   "valueCur": "exalted",
-  "valueDiv": 0.01365
+  "valueDiv": 0.01506
  },
  {
   "reward": "Warding Rune of Stability",
@@ -3020,7 +3020,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004015
  },
  {
   "reward": "Warding Rune of Symbiosis",
@@ -3036,9 +3036,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 0.929,
+  "value": 0.833,
   "valueCur": "exalted",
-  "valueDiv": 0.003776
+  "valueDiv": 0.003346
  },
  {
   "reward": "Unique Amulet",
@@ -3361,9 +3361,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.44,
+  "value": 4.82,
   "valueCur": "exalted",
-  "valueDiv": 0.01804
+  "valueDiv": 0.01933
  },
  {
   "reward": "Prismatic Alloy",
@@ -3380,9 +3380,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.23,
+  "value": 3.09,
   "valueCur": "exalted",
-  "valueDiv": 0.01312
+  "valueDiv": 0.01242
  },
  {
   "reward": "5x Random Currency",
@@ -3418,9 +3418,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 33.1,
+  "value": 34.2,
   "valueCur": "exalted",
-  "valueDiv": 0.13473
+  "valueDiv": 0.13728
  },
  {
   "reward": "Divine Orb",
@@ -3456,9 +3456,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.31,
+  "value": 2.34,
   "valueCur": "exalted",
-  "valueDiv": 0.009405
+  "valueDiv": 0.009399
  },
  {
   "reward": "Greater Orb of Transmutation",
@@ -3475,9 +3475,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.78,
+  "value": 4.61,
   "valueCur": "exalted",
-  "valueDiv": 0.019446
+  "valueDiv": 0.018525
  },
  {
   "reward": "Orb of Chance",
@@ -3494,9 +3494,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 13.7,
+  "value": 13.4,
   "valueCur": "exalted",
-  "valueDiv": 0.05583
+  "valueDiv": 0.05382
  },
  {
   "reward": "Perfect Jeweller's Orb",
@@ -3513,9 +3513,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 203,
+  "value": 196,
   "valueCur": "exalted",
-  "valueDiv": 0.8272
+  "valueDiv": 0.7859
  },
  {
   "reward": "Thaumaturgic Flux (Level 19)",
@@ -3532,9 +3532,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.7,
+  "value": 1.77,
   "valueCur": "exalted",
-  "valueDiv": 0.006929
+  "valueDiv": 0.007098
  },
  {
   "reward": "Bitter Dead (Level 20)",
@@ -3741,9 +3741,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 19.8,
+  "value": 33,
   "valueCur": "exalted",
-  "valueDiv": 0.08032
+  "valueDiv": 0.1326
  },
  {
   "reward": "Uncut Spirit Gem (Level 19)",
@@ -3760,9 +3760,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 31.2,
+  "value": 33.9,
   "valueCur": "exalted",
-  "valueDiv": 0.127
+  "valueDiv": 0.1359
  },
  {
   "reward": "Verisium Manifestations (Level 20)",
@@ -3798,9 +3798,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.53,
+  "value": 7.12,
   "valueCur": "exalted",
-  "valueDiv": 0.03064
+  "valueDiv": 0.02858
  },
  {
   "reward": "Craiceann's Rune of Recovery",
@@ -3817,9 +3817,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.9,
+  "value": 1.45,
   "valueCur": "exalted",
-  "valueDiv": 0.007733
+  "valueDiv": 0.005818
  },
  {
   "reward": "Craiceann's Rune of Warding",
@@ -3836,9 +3836,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 13.8,
+  "value": 13.2,
   "valueCur": "exalted",
-  "valueDiv": 0.05603
+  "valueDiv": 0.05301
  },
  {
   "reward": "Farrul's Rune of Grace",
@@ -3855,9 +3855,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.69,
+  "value": 1.78,
   "valueCur": "exalted",
-  "valueDiv": 0.006869
+  "valueDiv": 0.007133
  },
  {
   "reward": "Farrul's Rune of the Hunt",
@@ -3874,9 +3874,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.34,
+  "value": 8.64,
   "valueCur": "exalted",
-  "valueDiv": 0.03391
+  "valueDiv": 0.03469
  },
  {
   "reward": "Fenumus' Rune of Agony",
@@ -3893,9 +3893,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11,
+  "value": 11.8,
   "valueCur": "exalted",
-  "valueDiv": 0.04474
+  "valueDiv": 0.04752
  },
  {
   "reward": "Fenumus' Rune of Draining",
@@ -3912,9 +3912,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 11.5,
+  "value": 11.3,
   "valueCur": "exalted",
-  "valueDiv": 0.0466
+  "valueDiv": 0.04555
  },
  {
   "reward": "Fenumus' Rune of Spinning",
@@ -3931,9 +3931,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 10,
+  "value": 10.7,
   "valueCur": "exalted",
-  "valueDiv": 0.0408
+  "valueDiv": 0.04301
  },
  {
   "reward": "Lady Hestra's Rune of Winter",
@@ -3950,9 +3950,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.47,
+  "value": 1.46,
   "valueCur": "exalted",
-  "valueDiv": 0.005985
+  "valueDiv": 0.005879
  },
  {
   "reward": "Masterwork Rune",
@@ -3969,9 +3969,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 93,
+  "value": 96.9,
   "valueCur": "exalted",
-  "valueDiv": 0.3782
+  "valueDiv": 0.3889
  },
  {
   "reward": "Perfect Orb of Augmentation",
@@ -3988,9 +3988,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 40.3,
+  "value": 43.3,
   "valueCur": "exalted",
-  "valueDiv": 0.1639
+  "valueDiv": 0.1739
  },
  {
   "reward": "Perfect Orb of Transmutation",
@@ -4007,9 +4007,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 25.2,
+  "value": 26.3,
   "valueCur": "exalted",
-  "valueDiv": 0.1025
+  "valueDiv": 0.1057
  },
  {
   "reward": "Saqawal's Rune of Erosion",
@@ -4026,9 +4026,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 12.3,
+  "value": 11.2,
   "valueCur": "exalted",
-  "valueDiv": 0.04983
+  "valueDiv": 0.04511
  },
  {
   "reward": "Saqawal's Rune of Memory",
@@ -4045,9 +4045,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.07,
+  "value": 4.73,
   "valueCur": "exalted",
-  "valueDiv": 0.02467
+  "valueDiv": 0.019
  },
  {
   "reward": "Saqawal's Rune of the Sky",
@@ -4064,9 +4064,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 15.6,
+  "value": 14.9,
   "valueCur": "exalted",
-  "valueDiv": 0.06338
+  "valueDiv": 0.05963
  },
  {
   "reward": "Thane Girt's Rune of Wildness",
@@ -4083,9 +4083,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.17,
+  "value": 1.02,
   "valueCur": "exalted",
-  "valueDiv": 0.004744
+  "valueDiv": 0.00408
  },
  {
   "reward": "Thane Grannell's Rune of Mastery",
@@ -4102,9 +4102,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 5.74,
+  "value": 5.89,
   "valueCur": "exalted",
-  "valueDiv": 0.02335
+  "valueDiv": 0.02363
  },
  {
   "reward": "Thane Leld's Rune of Spring",
@@ -4121,9 +4121,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.41,
+  "value": 1.65,
   "valueCur": "exalted",
-  "valueDiv": 0.005754
+  "valueDiv": 0.006623
  },
  {
   "reward": "Thane Myrk's Rune of Summer",
@@ -4140,9 +4140,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.53,
+  "value": 1.49,
   "valueCur": "exalted",
-  "valueDiv": 0.006228
+  "valueDiv": 0.005971
  },
  {
   "reward": "The Greatwolf's Rune of Claws",
@@ -4159,9 +4159,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.52,
+  "value": 7.71,
   "valueCur": "exalted",
-  "valueDiv": 0.03059
+  "valueDiv": 0.03094
  },
  {
   "reward": "The Greatwolf's Rune of Willpower",
@@ -4178,9 +4178,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 9.23,
+  "value": 9.57,
   "valueCur": "exalted",
-  "valueDiv": 0.03754
+  "valueDiv": 0.0384
  },
  {
   "reward": "Warding Rune of Armature",
@@ -4197,9 +4197,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.21,
+  "value": 1.63,
   "valueCur": "exalted",
-  "valueDiv": 0.004901
+  "valueDiv": 0.006543
  },
  {
   "reward": "Warding Rune of Bodyguards",
@@ -4216,9 +4216,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.17,
+  "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004768
+  "valueDiv": 0.004015
  },
  {
   "reward": "Warding Rune of Equinox",
@@ -4235,9 +4235,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.66,
+  "value": 2.91,
   "valueCur": "exalted",
-  "valueDiv": 0.01082
+  "valueDiv": 0.01168
  },
  {
   "reward": "Warding Rune of Hollowing",
@@ -4254,9 +4254,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.07,
+  "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004357
+  "valueDiv": 0.004015
  },
  {
   "reward": "Warding Rune of Obsession",
@@ -4275,7 +4275,7 @@
   "random": false,
   "value": 1,
   "valueCur": "exalted",
-  "valueDiv": 0.004067
+  "valueDiv": 0.004015
  },
  {
   "reward": "Rare Unique Item",
@@ -4312,9 +4312,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 42.4,
+  "value": 45.9,
   "valueCur": "exalted",
-  "valueDiv": 0.1726
+  "valueDiv": 0.1843
  },
  {
   "reward": "Blazing Flux",
@@ -4332,9 +4332,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 17.9,
+  "value": 18,
   "valueCur": "exalted",
-  "valueDiv": 0.07294
+  "valueDiv": 0.07216
  },
  {
   "reward": "Chilling Flux",
@@ -4352,9 +4352,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 24.4,
+  "value": 25,
   "valueCur": "exalted",
-  "valueDiv": 0.09911
+  "valueDiv": 0.1003
  },
  {
   "reward": "Crackling Flux",
@@ -4372,9 +4372,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 17.1,
+  "value": 16,
   "valueCur": "exalted",
-  "valueDiv": 0.06969
+  "valueDiv": 0.06414
  },
  {
   "reward": "Divine Orb",
@@ -4412,9 +4412,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 94.4,
+  "value": 97.3,
   "valueCur": "exalted",
-  "valueDiv": 0.3837
+  "valueDiv": 0.3906
  },
  {
   "reward": "Greater Exalted Orb (Level 20)",
@@ -4434,7 +4434,7 @@
   "random": false,
   "value": 5.68,
   "valueCur": "chaos",
-  "valueDiv": 0.255166
+  "valueDiv": 0.259954
  },
  {
   "reward": "Greater Regal Orb",
@@ -4452,9 +4452,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.14,
+  "value": 8.05,
   "valueCur": "exalted",
-  "valueDiv": 0.029055
+  "valueDiv": 0.03231
  },
  {
   "reward": "Medved's Saga",
@@ -4472,9 +4472,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 14.8,
+  "value": 26.9,
   "valueCur": "exalted",
-  "valueDiv": 0.060187
+  "valueDiv": 0.108
  },
  {
   "reward": "Olroth's Saga",
@@ -4492,9 +4492,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.69,
-  "valueCur": "chaos",
-  "valueDiv": 0.210692
+  "value": 49.8,
+  "valueCur": "exalted",
+  "valueDiv": 0.1998
  },
  {
   "reward": "Orb of Annulment",
@@ -4512,9 +4512,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 50.4,
+  "value": 49.6,
   "valueCur": "exalted",
-  "valueDiv": 0.2051
+  "valueDiv": 0.1991
  },
  {
   "reward": "Orb of Chance",
@@ -4532,9 +4532,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 27.5,
+  "value": 26.8,
   "valueCur": "exalted",
-  "valueDiv": 0.11166
+  "valueDiv": 0.10764
  },
  {
   "reward": "Perfect Chaos Orb",
@@ -4552,9 +4552,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.62,
+  "value": 1.68,
   "valueCur": "divine",
-  "valueDiv": 1.62
+  "valueDiv": 1.68
  },
  {
   "reward": "Perfect Exalted Orb",
@@ -4572,9 +4572,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1.58,
+  "value": 1.59,
   "valueCur": "divine",
-  "valueDiv": 1.58
+  "valueDiv": 1.59
  },
  {
   "reward": "Thaumaturgic Flux (Level 20)",
@@ -4592,9 +4592,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 17,
+  "value": 16.3,
   "valueCur": "exalted",
-  "valueDiv": 0.06929
+  "valueDiv": 0.06549
  },
  {
   "reward": "Uhtred's Saga",
@@ -4612,9 +4612,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.98,
-  "valueCur": "chaos",
-  "valueDiv": 0.313567
+  "value": 124,
+  "valueCur": "exalted",
+  "valueDiv": 0.4981
  },
  {
   "reward": "Void Flux",
@@ -4632,9 +4632,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 39.4,
+  "value": 37.4,
   "valueCur": "exalted",
-  "valueDiv": 0.1602
+  "valueDiv": 0.15
  },
  {
   "reward": "Vorana's Saga",
@@ -4652,9 +4652,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 19.2,
+  "value": 26.3,
   "valueCur": "exalted",
-  "valueDiv": 0.078081
+  "valueDiv": 0.1056
  },
  {
   "reward": "Animus Exchange (Level 20)",
@@ -4852,9 +4852,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.73,
+  "value": 2.95,
   "valueCur": "divine",
-  "valueDiv": 2.73
+  "valueDiv": 2.95
  },
  {
   "reward": "Uncut Spirit Gem (Level 20)",
@@ -4872,9 +4872,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.19,
+  "value": 2.41,
   "valueCur": "divine",
-  "valueDiv": 2.19
+  "valueDiv": 2.41
  },
  {
   "reward": "Voltaic Barrier (Level 20)",
@@ -4932,9 +4932,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 44.4,
+  "value": 45.8,
   "valueCur": "exalted",
-  "valueDiv": 0.1806
+  "valueDiv": 0.184
  },
  {
   "reward": "Farrul's Rune of the Chase",
@@ -4952,9 +4952,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 46.5,
+  "value": 49,
   "valueCur": "exalted",
-  "valueDiv": 0.1891
+  "valueDiv": 0.1969
  },
  {
   "reward": "Hedgewitch Assandra's Rune of Wisdom",
@@ -4972,9 +4972,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 35.9,
+  "value": 39.2,
   "valueCur": "exalted",
-  "valueDiv": 0.1461
+  "valueDiv": 0.1574
  },
  {
   "reward": "Celestial Alloy",
@@ -4993,9 +4993,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 65,
+  "value": 69,
   "valueCur": "exalted",
-  "valueDiv": 0.2644
+  "valueDiv": 0.2768
  },
  {
   "reward": "Transcendent Alloy",
@@ -5014,9 +5014,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 40.6,
+  "value": 43.4,
   "valueCur": "exalted",
-  "valueDiv": 0.1652
+  "valueDiv": 0.1742
  },
  {
   "reward": "Aldur's Saga",
@@ -5056,9 +5056,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 110,
+  "value": 114,
   "valueCur": "exalted",
-  "valueDiv": 0.4491
+  "valueDiv": 0.4576
  },
  {
   "reward": "Orb of Annulment",
@@ -5077,9 +5077,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 101,
+  "value": 99.2,
   "valueCur": "exalted",
-  "valueDiv": 0.4102
+  "valueDiv": 0.3982
  },
  {
   "reward": "Astrid's Creativity",
@@ -5098,9 +5098,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 196,
+  "value": 208,
   "valueCur": "exalted",
-  "valueDiv": 0.7966
+  "valueDiv": 0.8352
  },
  {
   "reward": "Betrayal of Aldur",
@@ -5119,9 +5119,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.29,
+  "value": 4.68,
   "valueCur": "exalted",
-  "valueDiv": 0.01744
+  "valueDiv": 0.01877
  },
  {
   "reward": "Breath of Aldur",
@@ -5140,9 +5140,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.18,
+  "value": 2.55,
   "valueCur": "exalted",
-  "valueDiv": 0.008853
+  "valueDiv": 0.01024
  },
  {
   "reward": "Cadigan's Epiphany",
@@ -5161,9 +5161,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 59.4,
+  "value": 66,
   "valueCur": "exalted",
-  "valueDiv": 0.2417
+  "valueDiv": 0.265
  },
  {
   "reward": "Ire of Aldur",
@@ -5182,9 +5182,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.81,
+  "value": 2.51,
   "valueCur": "exalted",
-  "valueDiv": 0.01141
+  "valueDiv": 0.01006
  },
  {
   "reward": "Passion of Aldur",
@@ -5203,9 +5203,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 6.36,
+  "value": 5.4,
   "valueCur": "exalted",
-  "valueDiv": 0.02586
+  "valueDiv": 0.02166
  },
  {
   "reward": "The Runebinder's Alloy",
@@ -5225,9 +5225,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 14.6,
+  "value": 15.4,
   "valueCur": "exalted",
-  "valueDiv": 0.05922
+  "valueDiv": 0.06195
  },
  {
   "reward": "The Runefather's Alloy",
@@ -5247,9 +5247,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 59.3,
+  "value": 63.6,
   "valueCur": "exalted",
-  "valueDiv": 0.2411
+  "valueDiv": 0.2552
  },
  {
   "reward": "Perfect Flux",
@@ -5269,9 +5269,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.87,
+  "value": 7.98,
   "valueCur": "divine",
-  "valueDiv": 7.87
+  "valueDiv": 7.98
  },
  {
   "reward": "Perfect Orb of Augmentation",
@@ -5291,9 +5291,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 121,
+  "value": 130,
   "valueCur": "exalted",
-  "valueDiv": 0.4917
+  "valueDiv": 0.5217
  },
  {
   "reward": "Perfect Orb of Transmutation",
@@ -5313,9 +5313,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 75.6,
+  "value": 79,
   "valueCur": "exalted",
-  "valueDiv": 0.3075
+  "valueDiv": 0.3171
  },
  {
   "reward": "Perfect Regal Orb",
@@ -5335,9 +5335,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 101,
+  "value": 94.5,
   "valueCur": "exalted",
-  "valueDiv": 0.4116
+  "valueDiv": 0.3792
  },
  {
   "reward": "Katla's Gloom",
@@ -5357,9 +5357,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 52.7,
+  "value": 59.3,
   "valueCur": "exalted",
-  "valueDiv": 0.2143
+  "valueDiv": 0.2381
  },
  {
   "reward": "Kolr's Hunt",
@@ -5379,9 +5379,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 78.3,
+  "value": 82.1,
   "valueCur": "exalted",
-  "valueDiv": 0.3184
+  "valueDiv": 0.3297
  },
  {
   "reward": "Medved's Tending",
@@ -5401,9 +5401,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.65,
+  "value": 7.93,
   "valueCur": "exalted",
-  "valueDiv": 0.03112
+  "valueDiv": 0.03183
  },
  {
   "reward": "Serle's Triumph",
@@ -5423,9 +5423,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 79.9,
+  "value": 66.7,
   "valueCur": "exalted",
-  "valueDiv": 0.3251
+  "valueDiv": 0.2676
  },
  {
   "reward": "Thrud's Might",
@@ -5445,9 +5445,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.48,
+  "value": 3.6,
   "valueCur": "exalted",
-  "valueDiv": 0.01417
+  "valueDiv": 0.01445
  },
  {
   "reward": "Uhtred's Sidereus",
@@ -5467,9 +5467,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 14.6,
+  "value": 15.2,
   "valueCur": "exalted",
-  "valueDiv": 0.05939
+  "valueDiv": 0.06097
  },
  {
   "reward": "Vorana's Carnage",
@@ -5489,9 +5489,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 33.1,
+  "value": 11,
   "valueCur": "exalted",
-  "valueDiv": 0.1347
+  "valueDiv": 0.0441
  },
  {
   "reward": "Divine Orb",
@@ -5535,9 +5535,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 307,
+  "value": 314,
   "valueCur": "divine",
-  "valueDiv": 307.1
+  "valueDiv": 314.1
  },
  {
   "reward": "Mirror of Kalandra",
@@ -5558,9 +5558,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 1088,
+  "value": 1094,
   "valueCur": "divine",
-  "valueDiv": 1088
+  "valueDiv": 1094
  },
  {
   "reward": "Orb of Annulment",
@@ -5581,9 +5581,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 151,
+  "value": 149,
   "valueCur": "exalted",
-  "valueDiv": 0.6153
+  "valueDiv": 0.5973
  },
  {
   "reward": "Orb of Chance",
@@ -5604,9 +5604,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 41.2,
+  "value": 40.2,
   "valueCur": "exalted",
-  "valueDiv": 0.16749
+  "valueDiv": 0.16146
  },
  {
   "reward": "Perfect Chaos Orb",
@@ -5627,9 +5627,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.86,
+  "value": 5.04,
   "valueCur": "divine",
-  "valueDiv": 4.86
+  "valueDiv": 5.04
  },
  {
   "reward": "Perfect Exalted Orb",
@@ -5650,9 +5650,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 4.74,
+  "value": 4.77,
   "valueCur": "divine",
-  "valueDiv": 4.74
+  "valueDiv": 4.77
  },
  {
   "reward": "Very Rare Unique item",
@@ -5721,9 +5721,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 37.7,
+  "value": 36.6,
   "valueCur": "divine",
-  "valueDiv": 37.72
+  "valueDiv": 36.63
  },
  {
   "reward": "Medved's Boon",
@@ -5835,9 +5835,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 8.77,
+  "value": 8.18,
   "valueCur": "exalted",
-  "valueDiv": 0.03567
+  "valueDiv": 0.03285
  },
  {
   "reward": "Ancient Rune of Blades",
@@ -5853,9 +5853,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.47,
+  "value": 2.77,
   "valueCur": "exalted",
-  "valueDiv": 0.01003
+  "valueDiv": 0.01112
  },
  {
   "reward": "Ancient Rune of Extraction",
@@ -5871,9 +5871,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 3.84,
+  "value": 4.3,
   "valueCur": "exalted",
-  "valueDiv": 0.01561
+  "valueDiv": 0.01728
  },
  {
   "reward": "Rune of Liberation",
@@ -5889,9 +5889,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 7.7,
+  "value": 8.2,
   "valueCur": "exalted",
-  "valueDiv": 0.03132
+  "valueDiv": 0.03293
  },
  {
   "reward": "Swift Alloy",
@@ -5907,9 +5907,9 @@
   "icon": null,
   "unlock": null,
   "random": false,
-  "value": 2.54,
+  "value": 2.59,
   "valueCur": "exalted",
-  "valueDiv": 0.01033
+  "valueDiv": 0.01038
  },
  {
   "reward": "Unique Sword",
