@@ -4,7 +4,7 @@ const fs = require("fs");
 const os = require("os");
 const { spawn } = require("child_process");
 const crypto = require("crypto");
-const { parseLines, parseRow, panelDetected } = require("./rows");
+const { parseLines, parseRow, normalizeName, panelDetected } = require("./rows");
 const planner = require("./planner");
 const { GAME_LANGS, countLocalized, resolveLocalized, parseClientLang } = require("./names");
 // functii pure, testate in test/run.js (vezi lib/)
@@ -495,6 +495,7 @@ async function captureRunesFast() {
   };
 }
 let lastRows = [];
+let panelMissCount = 0;      // miss-uri consecutive de ancorare (hysteresis la scroll)
 let scanning = false;        // guard: nu suprapunem doua scan-uri (poll + buton)
 let lastScanHash = null;     // hash-ul ultimei capturi OCR-uite (skip daca ecranul n-a schimbat)
 let lastScanLang = "";       // limba jocului la ultimul scan (cache-ul de imagine depinde de ea)
@@ -1296,6 +1297,16 @@ function priceRow(r) {
   r.dispTotal = t ? t.text : null;
   return p;
 }
+// Numele normalizate ale recompenselor Runeshape (din recipes.json), folosite ca
+// al doilea gate de panou: cand lista e derulata si titlul a iesit din regiune,
+// randurile de item cunoscute dovedesc totusi ca suntem pe panou.
+let knownRewards = null;
+function knownRewardSet() {
+  if (knownRewards) return knownRewards;
+  try { knownRewards = new Set((planner.listRecipes() || []).map((r) => normalizeName(r.reward))); }
+  catch { knownRewards = new Set(); }
+  return knownRewards;
+}
 function repriceLastRows() {
   for (const r of lastRows) {
     priceRow(r);
@@ -1361,9 +1372,22 @@ async function doScan(force) {
         langChanged = true;   // urmatorul scan reface OCR-ul cu motorul limbii detectate
       }
     }
-    // GATE de panou: fara ancorul "Runeshape Combinations" nu suntem pe panou
-    // (ex. suntem in market) -> golim, ca sa nu arat itemi din alte ecrane.
-    if (!panelDetected(lines)) {
+    // GATE de panou: titlul "Runeshape Combinations" SAU minim 2 randuri cunoscute
+    // din recipes.json (cand lista e derulata si titlul iese din regiune). Fara
+    // ele nu suntem pe panou (ex. market) -> golim, ca sa nu arat itemi straini.
+    if (!panelDetected(lines, knownRewardSet(), localizedToEnglish)) {
+      // Scroll-ul poate produce o singura captura OCR slaba (miscare) sau poate
+      // scoate titlul din regiune: pastram ultimul overlay un scan inainte sa
+      // golim, ca sa nu "dispara" preturile la fiecare derulare.
+      if (lastRows.length && panelMissCount < 1) {
+        panelMissCount++;
+        log("doScan: panel anchor missing (retrying before clearing)");
+        lastScanHash = null;
+        lastScanLang = gameLang;
+        lastScanPricesAt = priceCache.fetchedAt;
+        return { rows: lastRows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), unchanged: true };
+      }
+      panelMissCount = 0;
       log("doScan: panel anchor MISSING (not on Runeshaping) -> clearing");
       session = libSession.panelMissing(session, Date.now()).state;
       lastRows = [];
@@ -1372,6 +1396,7 @@ async function doScan(force) {
       lastScanPricesAt = priceCache.fetchedAt;
       return { rows: [], at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), panelMissing: true };
     }
+    panelMissCount = 0;
     const rows = parseLines(lines);
     // FILTRU CHAT: pastram doar randuri cu cantitate explicita (Nx) SAU item cunoscut in API.
     // Chat-ul din joc (peste panou) nu are nici "Nx", nici nu e un item -> e respins.
@@ -1486,10 +1511,18 @@ function sendOverlay(r) {
   if (sig === lastOverlaySig) return;
   lastOverlaySig = sig;
   // inaltimea ferestrei urmeaza intinderea randurilor (nu tot panoulul -> mai putin lag);
-  // +110 DIP jos = loc pt legenda (sageti + grafic) fara sa acopere ultima bara
+  // +110 DIP jos = loc pt legenda (sageti + grafic) fara sa acopere ultima bara.
+  // Limita nu e fix 1200: pe 4K (100% scaling) sau cu o regiune inalta, randurile
+  // de jos ar fi taiate - o limitam la spatiul disponibil pe display sub regiune.
   const ys = (payload.rows || []).map((x) => x.y || 0);
-  const h = Math.min(1200, Math.max(140, Math.round((ys.length ? Math.max(...ys) : 0) / k) + 110));
   const b = overlayBounds();
+  let maxH = 1200;
+  if (b) {
+    const disp = screen.getDisplayNearestPoint({ x: b.x + 10, y: b.y + 10 });
+    const wa = (disp && (disp.workArea || disp.bounds)) || null;
+    if (wa) maxH = Math.max(300, Math.round(wa.y + wa.height - b.y));
+  }
+  const h = Math.min(maxH, Math.max(140, Math.round((ys.length ? Math.max(...ys) : 0) / k) + 110));
   if (b && Math.abs(overlayWin.getBounds().height - h) > 12) overlayWin.setBounds({ ...b, height: h });
   overlayWin.webContents.send("scan", { ...payload, scale: k, minDivine: config.minDivine, hideNames: !!config.hideNames });
 }

@@ -227,6 +227,19 @@ t("rows.panelDetected: titlu SAU 2 randuri cu cantitate", () => {
   assert.equal(rows.panelDetected([]), false);
 });
 
+t("rows.panelDetected: titlul iesit la scroll + 2 recompense cunoscute (si traducere)", () => {
+  const known = new Set(["skill level 20 skyfall", "support healing runes", "greater exalted orb", "warding rune"]);
+  // titlul nu mai e in regiune (lista derulata), dar randurile sunt recompense cunoscute
+  assert.equal(rows.panelDetected(["Skill Level 20: Skyfall", "Support: Healing Runes"], known), true);
+  // un singur rand cunoscut nu e suficient
+  assert.equal(rows.panelDetected(["Skill Level 20: Skyfall", "some random text"], known), false);
+  // fara lista de recompense cunoscute, aceleasi randuri nu trec gate-ul
+  assert.equal(rows.panelDetected(["Skill Level 20: Skyfall", "Support: Healing Runes"]), false);
+  // nume localizate -> traduse inainte de potrivire
+  const tr = (s) => (s === "größere umwandlungssphäre" ? "Greater Exalted Orb" : s === "schutzrune" ? "Warding Rune" : s);
+  assert.equal(rows.panelDetected(["Größere Umwandlungssphäre", "Schutzrune"], known, tr), true);
+});
+
 t("rows.parseLines: fara titlu OCR, primul rand de item ramane", () => {
   const out = rows.parseLines([
     { text: "Größere Umwandlungssphäre", y: 108 },

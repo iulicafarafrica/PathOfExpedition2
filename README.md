@@ -325,7 +325,7 @@ Code signing for releases is in progress and will remove most of these flags.
 - **No runtime dependencies**: the shipped app is Electron + this repo's own code - no third-party packages at runtime
 - **Strict CSP**: `script-src 'self'` in every renderer (no `unsafe-inline`), all external links behind a host allowlist
 - **Performance**: native GPU crop for the screen region, memoised price lookups, cached name maps, buffered async logging
-- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **95 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
+- **Quality**: the main-process logic lives in small pure modules (`lib/`) covered by **96 regression tests**, plus a pre-build gate that refuses to package if an invariant breaks - all running in CI on every push
 - **Rune detection**: pure image template matching (33 bundled rune sprites), no OCR
 - **Bundled database**: `data/runes.json` (33 runes) + `data/recipes.json` (324 combinations, patch 1.0.0, static fallback prices from a live poe.ninja snapshot), loaded once, fully offline
 - **Localized names**: `data/names/<lang>.json` (official trade names, localized → English) and `data/names/rev-<lang>.json` (English → localized, for display), generated from the official trade static data; the game language is read from `poe2_production_Config.ini`, so no manual setup
@@ -341,6 +341,12 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 ---
 
 ## Changelog
+
+### 1.5.6 - 2026-12-18
+
+#### Fixed
+- In-game price overlay no longer disappears when the Runeshape reward list is scrolled. The panel gate now also accepts known Runeshape rewards from `data/recipes.json` (translated from the game language) when the "Runeshape Combinations" title has scrolled out of the captured region, and the last known rows are kept for one scan before clearing, so a failed OCR capture during scrolling no longer wipes the overlay.
+- Overlay window height is no longer capped at 1200 DIP: it is limited by the display space available below the selected region, so lower rows are not cut off on 4K displays or tall regions.
 
 ### 1.5.5 - 2026-12-18
 

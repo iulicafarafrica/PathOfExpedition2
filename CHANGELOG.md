@@ -4,6 +4,12 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.5.6] - 2026-12-18
+
+### Fixed
+- In-game price overlay no longer disappears when the Runeshape reward list is scrolled. The panel gate now also accepts known Runeshape rewards from `data/recipes.json` (translated from the game language) when the "Runeshape Combinations" title has scrolled out of the captured region, and the last known rows are kept for one scan before clearing, so a failed OCR capture during scrolling no longer wipes the overlay.
+- Overlay window height is no longer capped at 1200 DIP: it is limited by the display space available below the selected region, so lower rows are not cut off on 4K displays or tall regions.
+
 ## [1.5.5] - 2026-12-18
 
 ### Fixed

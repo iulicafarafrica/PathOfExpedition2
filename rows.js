@@ -70,19 +70,26 @@ function parseRow(rawLine) {
 }
 
 // Gate de panou: titlul panoului (in orice limba) SAU minim 2 randuri cu cantitate
-// explicita ("3x ..."). Al doilea criteriu acopera cazul in care titlul e ilizibil
-// (lipseste pachetul OCR al limbii jocului), dar randurile de item se pot citi.
-function panelDetected(lines) {
+// explicita ("3x ...") SAU minim 2 randuri care sunt recompense cunoscute din
+// recipes.json (dupa traducere). Al doilea/treilea criteriu acopera cazul in care
+// titlul e ilizibil sau a iesit din regiune la scroll (lista derulata in jos).
+// known = Set de nume normalizate (englezesti); translate = optional, localizat -> englez.
+function panelDetected(lines, known, translate) {
   const arr = (lines || [])
     .map((l) => (typeof l === "string" ? { text: l, y: 0 } : l))
     .filter((l) => l.text && l.text.trim());
   if (arr.some((l) => PANEL_ANCHOR.test(l.text))) return true;
-  let explicit = 0;
+  let evidence = 0;
   for (const l of arr) {
     const r = parseRow(l.text);
-    if (r && r.explicit) explicit++;
+    if (!r) continue;
+    if (r.explicit) { evidence++; continue; }
+    if (known && typeof known.has === "function" && known.size) {
+      const en = typeof translate === "function" ? translate(r.name) : r.name;
+      if (known.has(normalizeName(en))) evidence++;
+    }
   }
-  return explicit >= 2;
+  return evidence >= 2;
 }
 
 function parseLines(lines) {
@@ -119,3 +126,4 @@ if (require.main === module) {
 }
 
 module.exports = { parseLines, parseRow, normalizeName, extractMultiplier, panelDetected, PANEL_ANCHOR };
+// (normalizeName e exportat pentru main.js: cheile recompenselor cunoscute din recipes.json)
