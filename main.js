@@ -4,7 +4,7 @@ const fs = require("fs");
 const os = require("os");
 const { spawn } = require("child_process");
 const crypto = require("crypto");
-const { parseLines, parseRow, normalizeName, panelDetected } = require("./rows");
+const { parseLines, parseRow, normalizeName, panelDetected, PANEL_ANCHOR } = require("./rows");
 const planner = require("./planner");
 const { GAME_LANGS, countLocalized, resolveLocalized, parseClientLang } = require("./names");
 // functii pure, testate in test/run.js (vezi lib/)
@@ -16,6 +16,7 @@ const libSession = require("./lib/session");
 const libOverlayStyle = require("./lib/overlaystyle");
 const libTheme = require("./lib/theme");
 const libLeagues = require("./lib/leagues");
+const libRegion = require("./lib/region");
 const { computeCropRect, intersect } = require("./lib/capture");
 
 // iconita din taskbar: in dev electron.exe are iconita Electron daca fereastra nu are
@@ -182,17 +183,22 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
     $lines = @()
     foreach ($ln in $result.Lines) {
       # BoundingRect la Lines e NULL; folosim Words pentru Y
-      $ys = @(); $xs = @()
+      $ys = @(); $xs = @(); $xes = @(); $yes = @()
       foreach ($w in $ln.Words) {
-        if ($w.BoundingRect) { $ys += $w.BoundingRect.Y; $xs += $w.BoundingRect.X }
+        if ($w.BoundingRect) {
+          $ys += $w.BoundingRect.Y; $xs += $w.BoundingRect.X
+          $xes += ($w.BoundingRect.X + $w.BoundingRect.Width); $yes += ($w.BoundingRect.Y + $w.BoundingRect.Height)
+        }
       }
       $minY = if ($ys.Count -gt 0) { [math]::Round(($ys | Measure-Object -Minimum).Minimum, 1) } else { 0 }
       $minX = if ($xs.Count -gt 0) { [math]::Round(($xs | Measure-Object -Minimum).Minimum, 1) } else { 0 }
+      $maxY = if ($yes.Count -gt 0) { [math]::Round(($yes | Measure-Object -Maximum).Maximum, 1) } else { $minY }
+      $maxX = if ($xes.Count -gt 0) { [math]::Round(($xes | Measure-Object -Maximum).Maximum, 1) } else { $minX }
       # sanitizeaza textul: elimina control chars care rupe JSON-ul
       # IMPORTANT: backslash-urile din regex-uri sunt dublate intentional;
       # acest string e un template literal JS, altfel ar fi interpretat de JS.
       $cleanText = ($ln.Text -replace "[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]", " ") -replace "\\s+", " "
-      $lines += [ordered]@{ text = $cleanText; y = $minY; x = $minX }
+      $lines += [ordered]@{ text = $cleanText; y = $minY; x = $minX; y2 = $maxY; x2 = $maxX }
     }
     $resp = [ordered]@{ ok = $true; engine = $used; lines = $lines }
   } catch {
@@ -1417,6 +1423,8 @@ async function doScan(force) {
     lastScanHash = langChanged ? null : pHash;   // null -> scanul urmator reface OCR-ul
     lastScanLang = gameLang;
     lastScanPricesAt = priceCache.fetchedAt;
+    const gap = libRegion.findRowGaps(kept, lastCaptureK);
+    if (gap.warning) log("doScan: row gap warning (posibil rand sarit de OCR):", gap.gaps);
     log("doScan: rows=", rows.length, "(filtered", filtered + ")", JSON.stringify(rows.map((r) => r.qty + "x" + r.name)));
     // SESIUNE: doar itemele noi fata de scanul anterior intra in total (itemele
     // care raman pe ecran nu se numara de doua ori).
@@ -1440,7 +1448,7 @@ async function doScan(force) {
       log("alert: new items >= " + alertMin + " div:", newHigh);
       if (win && !win.isDestroyed()) win.webContents.send("alert", { count: newHigh, min: alertMin });
     }
-    return { rows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty() };
+    return { rows, at: Date.now(), pricesAt: priceCache.fetchedAt, pricesStale, pricesEmpty: pricesEmpty(), rowWarning: gap.warning };
   } catch (e) {
     return { rows: [], error: String(e) };
   }
@@ -1460,6 +1468,17 @@ function schedulePanelConfirm() {
 }
 // Un singur punct de intrare pt scan: nu suprapune scan-uri si nu re-trimite
 // catre UI cand rezultatul e neschimbat (mai putin IPC + mai putine re-render-uri).
+let lastRowsSig = "";
+let followupTimer = null;
+function scheduleFollowupScan() {
+  if (followupTimer) return;
+  if (!config.overlay) return;
+  followupTimer = setTimeout(() => {
+    followupTimer = null;
+    runScan(false).catch(() => {});
+  }, 700);
+  if (followupTimer.unref) followupTimer.unref();
+}
 async function runScan(force) {
   if (scanning) return { rows: lastRows, at: Date.now(), busy: true };
   scanning = true;
@@ -1467,6 +1486,13 @@ async function runScan(force) {
     const r = await doScan(force === true);
     r.session = libSession.summary(session, Date.now());
     if (!r.unchanged) broadcast(r);
+    // Scroll rapid: cand randurile se schimba (alt y / alte nume), mai facem un
+    // scan dupa ~700ms ca preturile sa urmeze lista fara sa asteptam poll-ul de 3s.
+    const sig = JSON.stringify((r.rows || []).map((x) => [x.name, x.y, x.qty]));
+    if (sig !== lastRowsSig) {
+      lastRowsSig = sig;
+      if (config.overlay && r.rows && r.rows.length && !r.error) scheduleFollowupScan();
+    }
     return r;
   } finally {
     scanning = false;
@@ -1519,7 +1545,7 @@ function sendOverlay(r) {
   // PERFORMANTA: daca ce s-ar afisa e identic cu ultimul frame, nu mai trimitem
   // IPC si nu mai re-randam overlay-ul (malloc inutil). k intra in semnatura pt ca
   // pozitionarea barelor depinde de scale.
-  const sig = JSON.stringify([k, !!payload.pricesStale, config.minDivine, !!config.hideNames,
+  const sig = JSON.stringify([k, !!payload.pricesStale, config.minDivine, !!config.hideNames, !!payload.rowWarning,
     (payload.rows || []).map((x) => [x.displayName || x.name, x.y, x.dispUnit, x.dispTotal, x.trend, x.trendPct, x.tier, x.icon])]);
   if (sig === lastOverlaySig) return;
   lastOverlaySig = sig;
@@ -1839,6 +1865,105 @@ ipcMain.handle("scan-now", async () => {
   const r = await runScan(true);   // fortat: utilizatorul a cerut un scan nou
   return r;   // broadcast() a trimis deja rezultatul catre ambele ferestre
 });
+// ---------- test regiune (preview captura + diagnostic OCR) ----------
+function normalizeOcrLines(result) {
+  return (result.lines || [])
+    .map((l) => ({ text: (l.text || "").trim(), x: Number(l.x) || 0, y: Number(l.y) || 0, x2: Number(l.x2) || 0, y2: Number(l.y2) || 0 }))
+    .filter((l) => l.text.length > 0);
+}
+ipcMain.handle("test-region", async () => {
+  if (!config.region) return { ok: false, errorKey: "err.noRegion" };
+  if (scanning) return { ok: false, error: "busy" };
+  scanning = true;
+  try {
+    const region = config.region;
+    const shot = await captureRegion(region);
+    if (!shot.width || !shot.height) return { ok: false, error: "empty capture" };
+    const k = shot.width / region.width;
+    const img = nativeImage.createFromBitmap(Buffer.from(shot.data), { width: shot.width, height: shot.height });
+    const png = img.toPNG();
+    const tmp = path.join(os.tmpdir(), `xpc-test-${Date.now()}-${crypto.randomBytes(3).toString("hex")}.png`).replace(/\//g, "\\");
+    fs.writeFileSync(tmp, png);
+    const result = await ocrRecognize(tmp);
+    try { fs.unlinkSync(tmp); } catch {}
+    if (!result.ok) return { ok: false, error: result.error || "OCR error" };
+    const lines = normalizeOcrLines(result);
+    const all = parseLines(lines).map((r) => { priceRow(r); return r; });
+    const badGap = libRegion.findRowGaps(all, k);
+    return {
+      ok: true,
+      dataUrl: "data:image/png;base64," + png.toString("base64"),
+      width: shot.width, height: shot.height, scale: k,
+      lines: lines.map((l) => ({ text: l.text, y: Math.round(l.y), x: Math.round(l.x) })),
+      rows: all.map((r) => ({ qty: r.qty || 1, name: r.matchedName || r.name, rawName: r.name, y: Math.round(r.y || 0), explicit: !!r.explicit, disp: r.display ? r.display.text : null })),
+      panelDetected: panelDetected(lines, knownRewardSet(), localizedToEnglish),
+      titleFound: lines.some((l) => PANEL_ANCHOR.test(l.text)),
+      gapWarning: badGap.warning,
+    };
+  } catch (e) {
+    log("test-region:", e.message);
+    return { ok: false, error: String(e) };
+  } finally {
+    scanning = false;
+  }
+});
+// ---------- auto-detect regiune (OCR full-screen -> bounds panou Runeshape) ----------
+ipcMain.handle("detect-region", async () => {
+  if (scanning) return { ok: false, error: "busy" };
+  scanning = true;
+  let tmp = "";
+  try {
+    const displays = screen.getAllDisplays();
+    let disp = config.region ? displays.find((d) => d.id === config.region.displayId) : null;
+    if (!disp) { try { disp = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()); } catch {} }
+    if (!disp) disp = screen.getPrimaryDisplay();
+    const sf = disp.scaleFactor || 1;
+    const sources = await desktopCapturer.getSources({
+      types: ["screen"],
+      thumbnailSize: { width: Math.round(disp.bounds.width * sf), height: Math.round(disp.bounds.height * sf) },
+      fetchWindowIcons: false,
+    });
+    const src = sources.find((s) => s.display_id === String(disp.id)) || sources[0];
+    if (!src || src.thumbnail.isEmpty()) return { ok: false, errorKey: "prices.autoRegionFailed" };
+    const size = src.thumbnail.getSize();
+    tmp = path.join(os.tmpdir(), `xpc-detect-${Date.now()}-${crypto.randomBytes(3).toString("hex")}.png`).replace(/\//g, "\\");
+    fs.writeFileSync(tmp, src.thumbnail.toPNG());
+    const result = await ocrRecognize(tmp);
+    try { fs.unlinkSync(tmp); tmp = ""; } catch {}
+    if (!result.ok) return { ok: false, errorKey: "prices.autoRegionFailed", error: result.error || "OCR error" };
+    const lines = normalizeOcrLines(result);
+    const det = libRegion.detectRegionFromLines(lines, {
+      display: { x: disp.bounds.x, y: disp.bounds.y, width: disp.bounds.width, height: disp.bounds.height },
+      scale: size.width / disp.bounds.width,
+      known: knownRewardSet(),
+      translate: localizedToEnglish,
+    });
+    if (!det.ok) {
+      log("detect-region: failed", det.error);
+      return { ok: false, errorKey: det.error === "noAnchor" ? "prices.autoRegionNoPanel" : "prices.autoRegionFailed" };
+    }
+    const reg = { ...det.region, displayId: disp.id };
+    log("detect-region: region", JSON.stringify(reg), "rows", det.rows, "title", det.title);
+    config.region = reg;
+    saveConfig();
+    lastScanHash = null;
+    lastOverlaySig = "";
+    lastRowsSig = "";
+    panelMissCount = 0;
+    if (overlayWin && !overlayWin.isDestroyed()) {
+      const b = overlayBounds();
+      if (b) { overlayWin.setBounds(b); overlayWin.showInactive(); }
+    }
+    startPoll();
+    return { ok: true, region: reg, rows: det.rows, title: det.title };
+  } catch (e) {
+    log("detect-region:", e.message);
+    return { ok: false, errorKey: "prices.autoRegionFailed", error: String(e) };
+  } finally {
+    if (tmp) { try { fs.unlinkSync(tmp); } catch {} }
+    scanning = false;
+  }
+});
 // pornire/oprire overlay in joc (butonul "Overlay" din fereastra principala);
 // primeste doar boolean, nimic altceva
 ipcMain.handle("toggle-overlay", (_e, on) => toggleOverlay(on === true));
@@ -2077,6 +2202,8 @@ app.on("will-quit", () => {
   try { flushLog(); } catch {}
   try { flushSession(); } catch {}
   try { stopPoll(); } catch {}
+  try { if (followupTimer) clearTimeout(followupTimer); } catch {}
+  try { if (panelConfirmTimer) clearTimeout(panelConfirmTimer); } catch {}
   try { if (ocrProc && !ocrProc.killed) ocrProc.kill(); } catch {}
   try { stopFgProc(); } catch {}
 });

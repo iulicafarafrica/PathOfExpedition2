@@ -2,6 +2,7 @@
 // folosi o CSP fara 'unsafe-inline').
 const chipsEl = document.getElementById("chips");
 const legendEl = document.getElementById("legend");
+const rowWarnEl = document.getElementById("rowWarn");
 
 function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -69,6 +70,8 @@ function render(data) {
   }).join("");
   // legenda doar cand exista randuri (nu peste un overlay gol)
   legendEl.hidden = rows.length === 0;
+  // avertisment discret daca OCR-ul pare sa fi sarit un rand (gap in Y)
+  if (rowWarnEl) rowWarnEl.hidden = !(rows.length && data && data.rowWarning);
 }
 
 // overlay pur informativ: fereastra e mereu click-through, fara forward,

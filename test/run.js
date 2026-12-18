@@ -250,6 +250,50 @@ t("rows.parseLines: fara titlu OCR, primul rand de item ramane", () => {
   assert.equal(out[0].name, "größere umwandlungssphäre");
 });
 
+// ---------- fixture-uri OCR (scroll / panou inchis / rand lipsa / 4K) ----------
+const nodeFs = require("node:fs");
+const nodePath = require("node:path");
+const ocrFx = JSON.parse(nodeFs.readFileSync(nodePath.join(__dirname, "fixtures", "ocr-cases.json"), "utf8"));
+const libRegion = require("../lib/region");
+const recipeRewards = JSON.parse(nodeFs.readFileSync(nodePath.join(__dirname, "..", "data", "recipes.json"), "utf8"));
+const knownRewardKeys = new Set(recipeRewards.map((r) => rows.normalizeName(r.reward)));
+t("ocr fixtures: scroll fara titlu trece gate-ul cu recompense cunoscute; panoul inchis nu", () => {
+  const scroll = rows.parseLines(ocrFx.scroll.lines);
+  assert.equal(scroll.length, 9);
+  assert.equal(rows.panelDetected(ocrFx.scroll.lines), false, "fara titlu si fara cunostinte nu e panou");
+  assert.equal(rows.panelDetected(ocrFx.scroll.lines, knownRewardKeys), true, "scroll cu recompense cunoscute e panou");
+  assert.equal(rows.panelDetected(ocrFx.closed.lines, knownRewardKeys), false, "HUD/mapa nu e panou");
+});
+t("ocr fixtures: findRowGaps detecteaza randul lipsa la 1080p si 4K", () => {
+  const rows1080 = rows.parseLines(ocrFx.missingRow.lines);
+  assert.equal(rows1080.length, 4);
+  assert.equal(libRegion.findRowGaps(rows1080, 1).warning, true);
+  const rows4k = rows1080.map((r) => ({ ...r, y: r.y * 2 }));
+  assert.equal(libRegion.findRowGaps(rows4k, 2).warning, true);
+  const scrollRows = rows.parseLines(ocrFx.scroll.lines);
+  assert.equal(libRegion.findRowGaps(scrollRows, 1).warning, false);
+  const scroll4k = scrollRows.map((r) => ({ ...r, y: r.y * 2 }));
+  assert.equal(libRegion.findRowGaps(scroll4k, 2).warning, false);
+});
+t("ocr fixtures: auto-detect regiune identica la 1080p si 4K (DIP), eroare fara panou", () => {
+  const d1080 = libRegion.detectRegionFromLines(ocrFx.autoDetect1080.lines, {
+    display: ocrFx.autoDetect1080.display, scale: ocrFx.autoDetect1080.scale, known: knownRewardKeys,
+  });
+  const d4k = libRegion.detectRegionFromLines(ocrFx.autoDetect4k.lines, {
+    display: ocrFx.autoDetect4k.display, scale: ocrFx.autoDetect4k.scale, known: knownRewardKeys,
+  });
+  assert.equal(d1080.ok, true);
+  assert.equal(d4k.ok, true);
+  assert.deepStrictEqual(d1080.region, { x: 0, y: 82, width: 737, height: 236 });
+  assert.deepStrictEqual(d4k.region, d1080.region, "4K cu scale 2 da aceeasi regiune DIP");
+  assert.equal(d1080.rows, 3);
+  const miss = libRegion.detectRegionFromLines(ocrFx.closed.lines, {
+    display: ocrFx.autoDetect1080.display, scale: 1, known: knownRewardKeys,
+  });
+  assert.equal(miss.ok, false);
+  assert.equal(miss.error, "noAnchor");
+});
+
 t("names.countLocalized: detecteaza limba dupa randurile OCR", () => {
   const dir = require("node:path").join(__dirname, "..", "data", "names");
   const de = JSON.parse(require("node:fs").readFileSync(require("node:path").join(dir, "de.json"), "utf8"));

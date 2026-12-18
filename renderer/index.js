@@ -255,6 +255,58 @@ document.getElementById("sel").onclick = async () => {
   await window.api.selectRegion();
   statusEl.textContent = T("status.regionSaved");
 };
+// ---------- Test region (preview captura + OCR) & Auto-detect ----------
+const regionModal = document.getElementById("regionModal");
+const rmBody = document.getElementById("rmBody");
+function closeRegionModal() { if (regionModal) regionModal.hidden = true; }
+if (regionModal) {
+  document.getElementById("rmClose").onclick = closeRegionModal;
+  regionModal.addEventListener("click", (e) => { if (e.target === regionModal) closeRegionModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !regionModal.hidden) closeRegionModal(); });
+}
+function openRegionPreview(r) {
+  if (!rmBody) return;
+  const panelOk = !!r.panelDetected;
+  const lines = Array.isArray(r.lines) ? r.lines : [];
+  const rows = Array.isArray(r.rows) ? r.rows : [];
+  const badge = `<span class="rm-badge ${panelOk ? "ok" : "bad"}">${esc(T(panelOk ? "prices.testPanelOk" : "prices.testPanelNo"))}</span>`;
+  const gap = r.gapWarning ? ` <span class="rm-badge warn">${esc(T("prices.testGapWarn"))}</span>` : "";
+  const stats = `<div class="rm-stats">${esc(T("prices.testStats", { lines: lines.length, rows: rows.length }))} ${badge}${gap}</div>`;
+  const hint = `<p class="rm-hint">${esc(T(panelOk ? "prices.testHintOk" : "prices.testHintBad"))}</p>`;
+  const img = `<div class="rm-imgwrap"><img class="rm-img" src="${esc(r.dataUrl)}" alt=""></div>`;
+  const rowsHtml = rows.length
+    ? `<h3>${esc(T("prices.testRows"))}</h3><div class="rm-rows">${rows.map((x) => `<div class="rm-row"><span class="rm-y">${esc(x.y)}</span><span class="rm-name">${esc((x.qty || 1) + "x " + x.name)}</span><span class="rm-res${x.disp ? "" : " muted"}">${esc(x.disp || T("prices.testNoPrice"))}</span></div>`).join("")}</div>`
+    : "";
+  const linesHtml = lines.length
+    ? `<details class="rm-lines"><summary>${esc(T("prices.testLines"))} (${lines.length})</summary><div class="rm-rows">${lines.map((l) => `<div class="rm-row"><span class="rm-y">${esc(l.y)}</span><span class="rm-name">${esc(l.text)}</span></div>`).join("")}</div></details>`
+    : `<p class="rm-hint">${esc(T("prices.testNoLines"))}</p>`;
+  rmBody.innerHTML = `${stats}${hint}${img}${rowsHtml}${linesHtml}`;
+  regionModal.hidden = false;
+}
+const testRegionBtn = document.getElementById("testRegion");
+if (testRegionBtn) testRegionBtn.onclick = async () => {
+  statusEl.textContent = T("prices.testing");
+  const r = await window.api.testRegion();
+  if (!r || !r.ok) {
+    statusEl.textContent = T(r && r.error === "busy" ? "prices.autoBusy" : ((r && r.errorKey) || "prices.testFailed"));
+    return;
+  }
+  openRegionPreview(r);
+  statusEl.textContent = T(hasRegion ? "status.regionSet" : "status.chooseRegion");
+};
+const detRegionBtn = document.getElementById("detRegion");
+if (detRegionBtn) detRegionBtn.onclick = async () => {
+  statusEl.textContent = T("prices.autoDetecting");
+  const r = await window.api.detectRegion();
+  if (!r || !r.ok) {
+    statusEl.textContent = T(r && r.error === "busy" ? "prices.autoBusy" : ((r && r.errorKey) || "prices.autoRegionFailed"));
+    return;
+  }
+  hasRegion = true;
+  statusEl.textContent = T("prices.autoDetected", { rows: r.rows || 0 });
+  const scan = await window.api.scanNow();
+  if (scan) render(scan.rows, scan.error, scan.panelMissing, scan.errorKey);
+};
 ovlBtn.onclick = async () => {
   const r = await window.api.toggleOverlay(!overlayOn);
   if (r.ok) {

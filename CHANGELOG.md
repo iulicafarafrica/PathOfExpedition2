@@ -4,6 +4,18 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.6.0] - 2026-12-18
+
+### Added
+- **Test region** button in Prices: captures the selected region and shows a preview with the image, raw OCR lines, parsed items and their prices, whether the Runeshape panel was recognised, and a warning when a gap between rows suggests OCR skipped one.
+- **Auto-detect** button in Prices: reads the screen with OCR, finds the Runeshape panel title and reward rows, and sets the capture region automatically. The maths is done in display-independent coordinates, so 1080p and 4K (any scaling) yield the same region.
+- OCR fixture tests (`test/fixtures/ocr-cases.json`) for scrolled lists, closed panel, missing row and 4K scaling (99 tests total).
+
+### Changed
+- The in-game overlay shows a small warning when a gap between detected rows suggests OCR skipped a row.
+- Faster price updates while scrolling with the overlay on: when the detected rows change, an extra scan runs after ~700 ms instead of waiting for the 3-second poll.
+- New region-test, auto-detect and row-warning texts are localised in all 10 UI languages.
+
 ## [1.5.7] - 2026-12-18
 
 ### Fixed

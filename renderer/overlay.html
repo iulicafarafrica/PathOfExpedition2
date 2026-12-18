@@ -76,10 +76,20 @@
   #legend .down { color: #ff9090; }
   #legend .pump { color: #ffb347; font-weight: bold; }
   #legend svg { flex-shrink: 0; }
+  #rowWarn {
+    position: absolute; left: 0; bottom: 60px; z-index: 6;
+    font-family: var(--ui-font, "Segoe UI", Tahoma, sans-serif);
+    font-size: 11px; white-space: nowrap; color: #ffd27a;
+    background: rgba(6, 5, 4, .92); border: 1px solid rgba(240, 200, 90, .65);
+    border-radius: 5px; padding: 2px 8px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .95);
+  }
+  #rowWarn[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div id="chips"></div>
+<div id="rowWarn" hidden data-i18n="ovl.rowWarning">Possible missing row — check Test region</div>
 <div id="legend" hidden>
   <div class="lg"><b class="up">▲</b> <span data-i18n="ovl.legendUp">price up (7 days)</span></div>
   <div class="lg"><b class="down">▼</b> <span data-i18n="ovl.legendDown">price down (7 days)</span></div>

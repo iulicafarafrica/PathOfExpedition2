@@ -22,6 +22,8 @@ contextBridge.exposeInMainWorld("api", {
   setLang: (l) => ipcRenderer.invoke("set-lang", l),
   setGameLang: (l) => ipcRenderer.invoke("set-game-lang", l),
   selectRegion: () => ipcRenderer.invoke("select-region"),
+  testRegion: () => ipcRenderer.invoke("test-region"),
+  detectRegion: () => ipcRenderer.invoke("detect-region"),
   refreshPrices: () => ipcRenderer.invoke("refresh-prices"),
   // Rune Planner
   plannerData: () => ipcRenderer.invoke("planner-data"),
