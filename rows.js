@@ -22,6 +22,13 @@ function extractMultiplier(s) {
   // trailing "xN" / "XN" / "хN" / "×N"
   m = raw.match(/\s+[xXх×]\s*([0-9]{1,3})$/u);
   if (m) return { qty: Math.min(parseInt(m[1], 10), 999), explicit: true, rest: raw.slice(0, m.index) };
+  // "10x" cu OCR-confusie in token (O/o->0, I/l/i->1): "IOX"/"1OX"/"l0x" = 10x.
+  // Trebuie dupa x/X/× ca sa nu inghitim nume care incep cu o litera ("IX" ramane 1x).
+  m = raw.match(/^\s*([0-9OoIli]{1,3})\s*[xXх×](?!\d)\s+(\S.*)$/u);
+  if (m) {
+    const qty = parseInt(m[1].replace(/[Oo]/g, "0").replace(/[Ili]/g, "1"), 10);
+    if (qty >= 1) return { qty: Math.min(qty, 999), explicit: true, rest: m[2] };
+  }
   // cazul "1" misread ca litera (I, l, i, O, 0): un token scurt la inceput, optional urmat de x/X
   m = raw.match(/^\s*[1IiLlOo0]{1,2}\s*[xXх×]?\s+(\S.*)$/u);
   if (m) return { qty: 1, explicit: true, rest: m[1] };

@@ -42,6 +42,14 @@ t("rows.extractMultiplier: '1' misread (IX)", () => {
   assert.strictEqual(m.qty, 1);
   assert.strictEqual(m.explicit, true);
 });
+t("rows.extractMultiplier: '10x' cu OCR-confusie (IOX/1OX/l0x)", () => {
+  for (const s of ["IOX Chaos Orb", "1OX Chaos Orb", "l0x Chaos Orb", "1Ox Chaos Orb"]) {
+    const m = rows.extractMultiplier(s);
+    assert.strictEqual(m.qty, 10);
+    assert.strictEqual(m.explicit, true);
+    assert.strictEqual(m.rest.trim(), "Chaos Orb");
+  }
+});
 t("rows.extractMultiplier: fara multiplicator", () => {
   assert.strictEqual(rows.extractMultiplier("Greater Chaos Orb").explicit, false);
 });
