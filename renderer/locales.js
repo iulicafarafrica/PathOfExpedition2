@@ -141,7 +141,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Update failed: {error}",
     "status.alertMany": "Alert: {n} new items worth {min} Divine or more.",
     "status.alertOne": "Alert: new item worth {min} Divine or more.",
-    "banner.update": "⬆ Update available: v{latest} (you have v{current}) — click to open release",
+    "banner.update": "v{latest} is out — you have v{current}",
 
     "list.overlayOn": "Prices are shown in the in-game overlay.",
     "list.panelMissing": "Runeshaping panel not detected — open Runeshape Combinations in game.",
@@ -371,7 +371,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Update mislukt: {error}",
     "status.alertMany": "Melding: {n} nieuwe items van {min} Divine of meer.",
     "status.alertOne": "Melding: nieuw item van {min} Divine of meer.",
-    "banner.update": "⬆ Update beschikbaar: v{latest} (je hebt v{current}) — klik om de release te openen",
+    "banner.update": "v{latest} is uit — je hebt v{current}",
 
     "list.overlayOn": "Prijzen worden in de in-game overlay getoond.",
     "list.panelMissing": "Runeshaping-paneel niet gevonden — open Runeshape Combinations in het spel.",
@@ -601,7 +601,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Update fehlgeschlagen: {error}",
     "status.alertMany": "Alarm: {n} neue Items ab {min} Divine.",
     "status.alertOne": "Alarm: neues Item ab {min} Divine.",
-    "banner.update": "⬆ Update verfügbar: v{latest} (du hast v{current}) — klicken zum Öffnen",
+    "banner.update": "v{latest} ist da — du hast v{current}",
 
     "list.overlayOn": "Preise werden im In-Game-Overlay angezeigt.",
     "list.panelMissing": "Runenform-Panel nicht erkannt — öffne die Runenform-Kombinationen im Spiel.",
@@ -831,7 +831,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Échec de la mise à jour : {error}",
     "status.alertMany": "Alerte : {n} nouveaux objets de {min} Divine ou plus.",
     "status.alertOne": "Alerte : nouvel objet de {min} Divine ou plus.",
-    "banner.update": "⬆ Mise à jour disponible : v{latest} (vous avez v{current}) — cliquez pour ouvrir",
+    "banner.update": "v{latest} est disponible — vous avez v{current}",
 
     "list.overlayOn": "Les prix sont affichés dans l'overlay en jeu.",
     "list.panelMissing": "Panneau des runes non détecté — ouvrez les combinaisons de runes en jeu.",
@@ -1061,7 +1061,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Falló la actualización: {error}",
     "status.alertMany": "Alerta: {n} objetos nuevos de {min} Divine o más.",
     "status.alertOne": "Alerta: objeto nuevo de {min} Divine o más.",
-    "banner.update": "⬆ Actualización disponible: v{latest} (tienes v{current}) — clic para abrir",
+    "banner.update": "v{latest} ya está disponible — tienes v{current}",
 
     "list.overlayOn": "Los precios se muestran en el overlay del juego.",
     "list.panelMissing": "Panel de runas no detectado — abre las combinaciones de runas en el juego.",
@@ -1291,7 +1291,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Falha na atualização: {error}",
     "status.alertMany": "Alerta: {n} itens novos de {min} Divine ou mais.",
     "status.alertOne": "Alerta: item novo de {min} Divine ou mais.",
-    "banner.update": "⬆ Atualização disponível: v{latest} (você tem v{current}) — clique para abrir",
+    "banner.update": "v{latest} está disponível — você tem v{current}",
 
     "list.overlayOn": "Os preços são mostrados no overlay do jogo.",
     "list.panelMissing": "Painel de runas não detectado — abra as combinações de runas no jogo.",
@@ -1521,7 +1521,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "Обновление не удалось: {error}",
     "status.alertMany": "Оповещение: {n} новых предметов от {min} Divine.",
     "status.alertOne": "Оповещение: новый предмет от {min} Divine.",
-    "banner.update": "⬆ Доступно обновление: v{latest} (у вас v{current}) — нажмите, чтобы открыть",
+    "banner.update": "v{latest} уже вышло — у вас v{current}",
 
     "list.overlayOn": "Цены показываются в игровом оверлее.",
     "list.panelMissing": "Панель рун не найдена — откройте комбинации рун в игре.",
@@ -1751,7 +1751,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "アップデート失敗: {error}",
     "status.alertMany": "アラート: {min} Divine 以上の新規アイテムが {n} 個。",
     "status.alertOne": "アラート: {min} Divine 以上の新規アイテム。",
-    "banner.update": "⬆ アップデートあり: v{latest}（現在 v{current}）— クリックで開く",
+    "banner.update": "v{latest} が利用可能 — 現在 v{current}",
 
     "list.overlayOn": "価格はゲーム内オーバーレイに表示されます。",
     "list.panelMissing": "ルーンパネルを検出できません — ゲームでルーン合成を開いてください。",
@@ -1981,7 +1981,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "업데이트 실패: {error}",
     "status.alertMany": "알림: {min} Divine 이상의 새 아이템 {n}개.",
     "status.alertOne": "알림: {min} Divine 이상의 새 아이템.",
-    "banner.update": "⬆ 업데이트 있음: v{latest} (현재 v{current}) — 클릭하여 열기",
+    "banner.update": "v{latest} 사용 가능 — 현재 v{current}",
 
     "list.overlayOn": "가격이 게임 내 오버레이에 표시됩니다.",
     "list.panelMissing": "룬 패널을 찾지 못했습니다 — 게임에서 룬 조합을 여세요.",
@@ -2211,7 +2211,7 @@ window.I18N_LOCALES = {
     "status.updateFailed": "อัปเดตไม่สำเร็จ: {error}",
     "status.alertMany": "แจ้งเตือน: ไอเทมใหม่ {n} ชิ้นมูลค่า {min} Divine ขึ้นไป",
     "status.alertOne": "แจ้งเตือน: ไอเทมใหม่มูลค่า {min} Divine ขึ้นไป",
-    "banner.update": "⬆ มีอัปเดต: v{latest} (คุณมี v{current}) — คลิกเพื่อเปิด",
+    "banner.update": "v{latest} ออกแล้ว — คุณมี v{current}",
 
     "list.overlayOn": "แสดงราคาในโอเวอร์เลย์ในเกม",
     "list.panelMissing": "ไม่พบแผงรูน — เปิดการผสมรูนในเกม",
@@ -2302,6 +2302,26 @@ window.I18N_LOCALES = {
     "select.tip": "Enter = บันทึกพื้นที่ · Esc = ยกเลิก"
   }
 };
+
+/* update banner (variant A) — short subtitle + title + CTA */
+(function () {
+  var upd = {
+    "en": { "banner.updateTitle": "Update available", "banner.updateCta": "View release" },
+    "nl": { "banner.updateTitle": "Update beschikbaar", "banner.updateCta": "Bekijk release" },
+    "de": { "banner.updateTitle": "Update verfügbar", "banner.updateCta": "Release ansehen" },
+    "fr": { "banner.updateTitle": "Mise à jour disponible", "banner.updateCta": "Voir la release" },
+    "es": { "banner.updateTitle": "Actualización disponible", "banner.updateCta": "Ver release" },
+    "pt": { "banner.updateTitle": "Atualização disponível", "banner.updateCta": "Ver release" },
+    "ru": { "banner.updateTitle": "Доступно обновление", "banner.updateCta": "Открыть релиз" },
+    "ja": { "banner.updateTitle": "アップデートあり", "banner.updateCta": "リリースを開く" },
+    "ko": { "banner.updateTitle": "업데이트 있음", "banner.updateCta": "릴리스 보기" },
+    "th": { "banner.updateTitle": "มีอัปเดต", "banner.updateCta": "ดูรีลีส" }
+  };
+  Object.keys(upd).forEach(function (lang) {
+    if (!window.I18N_LOCALES[lang]) return;
+    Object.keys(upd[lang]).forEach(function (k) { window.I18N_LOCALES[lang][k] = upd[lang][k]; });
+  });
+})();
 
 /* extra keys (region test / auto-detect / row warning) */
 (function () {

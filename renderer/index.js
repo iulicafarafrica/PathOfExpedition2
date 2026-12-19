@@ -524,7 +524,12 @@ document.getElementById("bmc").onclick = () => {
 // ---------- update (GitHub Releases) ----------
 let updateInfo = null; // { latest, current, releaseUrl, assets } cand e disponibil
 const updBanner = document.getElementById("updBanner");
+const updSub = document.getElementById("updSub");
 const updBtn = document.getElementById("optUpdate");
+
+function openUpdateRelease() {
+  if (updateInfo && updateInfo.releaseUrl) window.api.openExternal(updateInfo.releaseUrl);
+}
 
 async function checkUpdateNow(silent) {
   try {
@@ -533,7 +538,7 @@ async function checkUpdateNow(silent) {
     if (r.updateAvailable) {
       updateInfo = r;
       updBanner.hidden = false;
-      updBanner.textContent = T("banner.update", { latest: r.latest, current: r.current });
+      updSub.textContent = T("banner.update", { latest: r.latest, current: r.current });
       updBtn.textContent = T("opt.updateNow");
       if (!silent) statusEl.textContent = T("status.updateAvailable", { ver: r.latest });
     } else {
@@ -547,8 +552,9 @@ async function checkUpdateNow(silent) {
   }
 }
 
-updBanner.onclick = () => {
-  if (updateInfo && updateInfo.releaseUrl) window.api.openExternal(updateInfo.releaseUrl);
+updBanner.onclick = openUpdateRelease;
+updBanner.onkeydown = (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openUpdateRelease(); }
 };
 
 updBtn.onclick = async () => {

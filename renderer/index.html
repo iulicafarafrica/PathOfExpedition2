@@ -362,12 +362,30 @@
   .footer a#bmc:hover { background:var(--cta-grad-hi); text-decoration:none; }
   .priceline { color:var(--ink-soft); }
   .upd-banner {
-    text-align:center; font-size:13px; font-weight:bold; cursor:pointer;
-    color:var(--upd-fg); background:var(--upd-bg);
-    border:1px solid var(--gold); border-radius:10px; padding:4px 8px;
-    box-shadow:0 1px 3px var(--shadow);
+    display:flex; align-items:center; gap:12px; padding:9px 12px; cursor:pointer;
+    color:var(--ink); background:var(--upd-bg);
+    border:1px solid var(--gold); border-radius:12px;
+    box-shadow:0 2px 8px var(--shadow);
+    transition:box-shadow .15s ease, filter .15s ease;
   }
-  .upd-banner:hover { text-decoration:underline; }
+  .upd-banner[hidden] { display:none; }
+  .upd-banner:hover { filter:brightness(1.04); box-shadow:0 4px 12px var(--shadow); }
+  .upd-ico {
+    width:30px; height:30px; flex:0 0 auto; display:grid; place-items:center;
+    border-radius:50%; color:var(--upd-fg); background:rgba(255,255,255,.38);
+    border:1px solid var(--gold); font-size:17px; font-weight:800;
+  }
+  .upd-txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; line-height:1.25; }
+  .upd-txt strong { font-size:13px; color:var(--upd-fg); }
+  .upd-txt small { font-size:11.5px; font-weight:600; color:var(--ink-soft); }
+  .upd-cta {
+    flex:0 0 auto; padding:5px 10px; border-radius:999px; border:1px solid var(--gold);
+    background:rgba(255,255,255,.45); color:var(--upd-fg);
+    font-size:12px; font-weight:800; white-space:nowrap;
+  }
+  .upd-cta::after { content:" →"; }
+  html[data-theme="dark"] .upd-ico,
+  html[data-theme="dark"] .upd-cta { background:rgba(255,255,255,.10); }
   /* ---------- filtre rapide (langa "Min.") ---------- */
   .qchips {
     display:inline-flex; gap:4px; background:var(--input);
@@ -745,7 +763,14 @@
       </div>
     </div>
   </div>
-  <div id="updBanner" class="upd-banner" hidden></div>
+  <div id="updBanner" class="upd-banner" role="button" tabindex="0" hidden>
+    <span class="upd-ico" aria-hidden="true">↑</span>
+    <span class="upd-txt">
+      <strong data-i18n="banner.updateTitle">Update available</strong>
+      <small id="updSub"></small>
+    </span>
+    <span class="upd-cta" data-i18n="banner.updateCta">View release</span>
+  </div>
   <div class="status-strip" id="statusStrip"><span class="dot" aria-hidden="true"></span><div id="status" class="status">Loading…</div><span class="status-meta" data-i18n="prices.autoRefresh">Prices update every 30 min</span></div>
   <div class="prices-layout">
    <div class="prices-main">

@@ -4,6 +4,12 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`.
 
+## [1.6.2] - 2026-12-19
+
+### Changed
+- **Redesigned the "Update available" banner.** It now has an icon, a clear title, a subtitle with the new and current versions, and a "View release" button instead of a single line of centered text. Works in all three themes (parchment, dark, light) and is keyboard accessible (Enter / Space).
+- Banner strings were shortened and translated in all 10 UI languages (separate title, subtitle and button label).
+
 ## [1.6.1] - 2026-12-19
 
 ### Fixed
