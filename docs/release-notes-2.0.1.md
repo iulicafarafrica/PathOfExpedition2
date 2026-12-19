@@ -5,7 +5,7 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `C07830C39D3338B581BD6A471488930DC58CDDE87833D7B0899545BB420360EC`
+  SHA-256: `0795E82C270BE59E7600EA663A8C9D036E3725DF22A190B75890DF0A2ADDA5CC`
 
 ## Changed
 
@@ -19,6 +19,7 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 
 ## Fixed
 
+- **Overlay prices drifting lower again when Windows display scaling changed while the app was running.** Tauri's cached window scale factor can remain stale (e.g. 1.0 while WebView2 renders at 1.25), which pushed each price bar further down than the previous one and let the legend cover the last row. The overlay now uses the live Win32 `GetDpiForMonitor` DPI for its monitor and the renderer converts physical rows to CSS with its real `window.devicePixelRatio`, so bars stay row-aligned (verified: spacing 125 px physical rows → 125 px physical bars at 125% scaling, even with a stale payload scale).
 - **Overlay prices drifting lower than the in-game rows.** When Windows display scaling changed (e.g. 100% ↔ 125% ↔ 150%) or windows moved across monitors, the price bars could slide progressively downward and stop lining up with the reward rows. Overlay positions now use the overlay window's real DPI and a fresh Win32 `GetDpiForMonitor` reading, so bars stay aligned at any scaling.
 - **Legend covering the bottom price bars.** The overlay window reserves more room below the last row (150 CSS px instead of 110), so the 4-line legend sits under the last bar instead of hiding the last rewards.
 - **Prices moving slightly when moving the mouse / clicking in-game.** Row Y positions are now stabilized between scans (same item within 20 px keeps its previous Y), rows are sorted top to bottom, and the UI is not re-rendered when a scan returns identical rows/prices/session. Small hover/click shifts in the game no longer make the overlay bars (or the list) jump.

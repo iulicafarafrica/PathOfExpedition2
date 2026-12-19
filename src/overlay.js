@@ -48,7 +48,11 @@ function render(data) {
   const minDiv = (data && data.minDivine) || 0;   // prag de valoare (ascunde sub el)
   const hideNames = !!(data && data.hideNames);   // jocul arata deja numele la stanga
   const rows = ((data && data.rows) || []).filter((r) => r.y > 0 && (r.totalDivine || 0) >= minDiv);
-  const scale = (data && data.scale) || 1;
+  // px fizici -> CSS px: folosim DPR-ul REAL al ferestrei WebView2 (window.devicePixelRatio).
+  // Chiar daca payload-ul aduce o valoare veche (cache Tauri dupa schimbarea scaling-ului Windows),
+  // barele raman aliniate cu randurile din joc; scale din payload ramane doar fallback.
+  const dpr = Number(window.devicePixelRatio);
+  const scale = (Number.isFinite(dpr) && dpr > 0) ? dpr : ((data && data.scale) || 1);
   chipsEl.innerHTML = rows.map((r) => {
     // sageata + procentul exact al variatiei (sparkline.totalChange, 7 zile)
     let trend = "";

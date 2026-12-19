@@ -7,6 +7,11 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
 ## [2.0.1] - 2026-12-19
 
 ### Fixed
+- **Overlay bars drifting lower again when Windows display scaling changed while the app was running.**
+  Overlay window sizing/scale now uses the live Win32 `GetDpiForMonitor` value for the overlay's monitor
+  (not Tauri's cached `scale_factor()`, which can stay stale at 1.0), and the overlay renderer converts
+  physical row coordinates to CSS with its real `window.devicePixelRatio`. Bars stay aligned with the
+  in-game rows and the legend no longer overlaps the last bar even if the payload scale is stale.
 - **Overlay bars drifting down / misaligned after display scaling changes.** Overlay positions are now
   converted from capture pixels to CSS pixels using the overlay window's real DPI (`scale_factor`) and
   a fresh Win32 `GetDpiForMonitor` reading for the captured region, instead of a cached monitor scale.

@@ -200,15 +200,27 @@ pub fn send_overlay(app: &AppHandle, state: &AppState, r: Option<Value>) {
     };
     let cfg = lock(&state.config).clone();
     let region = cfg.region.as_ref().and_then(parse_region);
-    // Factorul de conversie fizic->CSS trebuie sa fie DPI-ul REAL al ferestrei overlay
-    // (CSS top = y_fizic / k). Daca luam o valoare veche (ex. dupa schimbarea scaling-ului
-    // Windows sau mutarea overlay-ului pe alt monitor), barele aluneca in jos proportional cu y.
-    let mut k = ow.scale_factor().unwrap_or(0.0);
+    // Factorul de conversie fizic->CSS trebuie sa fie DPI-ul REAL al monitorului pe care sta
+    // overlay-ul (CSS top = y_fizic / k). NU folosim ow.scale_factor() ca sursa principala:
+    // Tauri/tao poate pastra o valoare veche (ex. 1.0 dupa schimbarea scaling-ului Windows in
+    // timpul rularii sau la ferestrele create ascunse), in timp ce WebView2 redeseneaza deja la
+    // 1.25 -> barele aluneca in jos proportional cu y (si legenda acopera ultimul rand).
+    // Win32 GetDpiForMonitor intoarce DPI-ul curent, la fel ca window.devicePixelRatio din overlay.
+    let overlay_center = ow.outer_position().ok().and_then(|p| {
+        ow.outer_size().ok().map(|s| (p.x + s.width as i32 / 2, p.y + s.height as i32 / 2))
+    });
+    let anchor = overlay_center
+        .or_else(|| region.map(|(x, y, w, h)| (x + w, y + h / 2)))
+        .unwrap_or((0, 0));
+    let mut k = monitor_scale_at(app, anchor.0, anchor.1);
+    if !(k > 0.0) {
+        k = ow.scale_factor().unwrap_or(0.0);
+    }
     if !(k > 0.0) {
         k = lock(&state.rt).last_capture_k;
     }
     if !(k > 0.0) {
-        k = region.map(|(x, y, w, h)| monitor_scale_at(app, x + w / 2, y + h / 2)).unwrap_or(1.0);
+        k = 1.0;
     }
     let rows = payload.get("rows").and_then(Value::as_array).cloned().unwrap_or_default();
     let sig = json!([
