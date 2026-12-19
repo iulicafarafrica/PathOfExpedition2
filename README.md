@@ -342,6 +342,13 @@ Dev: `npm start` runs it unpackaged, `npm run preflight` runs the gate, `npm run
 
 ## Changelog
 
+### 1.6.1 - 2026-12-19
+
+#### Fixed
+- **10x stacks misread by OCR.** When OCR read the stack marker as letters (`IOX`, `1OX`, `l0x`, `1Ox` instead of `10x`), the row was parsed as `1x` and showed the unit price instead of the stack total. Leading stack tokens are now decoded with `O/o -> 0` and `I/l/i -> 1` when followed by an `x` marker, while `IX` / `lx` still parse as `1x`.
+- Regression test for OCR-confused 10x stacks (100 tests total).
+- Thanks to [@JaySchenk](https://github.com/JaySchenk) ([PR #3](https://github.com/iulicafarafrica/PathOfExpedition2/pull/3)) for reporting and fixing this.
+
 ### 1.6.0 - 2026-12-18
 
 #### Added
