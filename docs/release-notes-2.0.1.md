@@ -1,15 +1,15 @@
-# Path of Expedition 2.0.1 — overlay alignment, auto-detect fixes, new update banner & larger UI
+# Path of Expedition 2.0.1 — overlay alignment, auto-detect fixes, new update banner & elastic UI
 
 Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommended for everyone on 2.0.0 — it installs as an automatic update and keeps your settings.
 
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `630C9144E03A11DA13D6FAE1BB8CB298B0A2BED8E5C2AF3A3D549EDB73B5FA86`
+  SHA-256: `247A86E690745937BA31479D4804B7CEBAB030BFD7EC347568739FF902954B80`
 
 ## Changed
 
-- **Larger main-window UI (125% zoom)**: buttons, tabs, menus, options drawer, lists and text are now ~25% bigger in the main window. The in-game overlays are unchanged.
+- **Elastic UI scaling**: the main window now scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. Layout stays identical at every size. In-game overlays are unchanged.
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
 
 ## Fixed

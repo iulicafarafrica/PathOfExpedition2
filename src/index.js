@@ -533,6 +533,26 @@ document.getElementById("bmc").onclick = () => {
   window.api.openExternal("https://ko-fi.com/nr5xdev");
 };
 
+// ---------- scalare elastica: layout fix (meniurile nu se rearanjeaza), totul se scaleaza proportional cu fereastra ----------
+// Fereastra are un layout "de baza" (BASE_W x BASE_H). Cand fereastra e mai mica, intreaga interfata
+// (butoane, tab-uri, meniuri, panouri, text) se micsoreaza uniform ca o poza; cand e mai mare, creste
+// uniform (pana la MAX_Z). CSS zoom nu schimba window.innerWidth, deci nu exista bucla de feedback.
+(function initElasticScale() {
+  const BASE_W = 1320, BASE_H = 760, MAX_Z = 1.4, MIN_Z = 0.35;
+  let raf = 0;
+  function apply() {
+    raf = 0;
+    const w = window.innerWidth || BASE_W;
+    const h = window.innerHeight || BASE_H;
+    let z = Math.min(w / BASE_W, h / BASE_H);
+    z = Math.max(MIN_Z, Math.min(MAX_Z, z));
+    document.body.style.zoom = z.toFixed(4);
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(apply); }
+  window.addEventListener("resize", schedule);
+  apply();
+})();
+
 // ---------- update (GitHub Releases) ----------
 let updateInfo = null; // { latest, current, releaseUrl, assets } cand e disponibil
 const updBanner = document.getElementById("updBanner");
