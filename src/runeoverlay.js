@@ -28,7 +28,7 @@ function clearAll() {
   lastFrame = "";
 }
 
-function rowHtml(det, y) {
+function rowHtml(det) {
   let sum = 0, max = 0;
   const good = [], bad = [];
   for (const d of det) {
@@ -77,7 +77,7 @@ function rowHtml(det, y) {
   } else {
     sub = `<span class="sub muted">${esc(T("runeovl.noSpread"))}</span>`;
   }
-  return `<div class="r" style="top:${y}px">${dgr}<span class="txt">${rw}${sub}${chaseLine}</span></div>`;
+  return `<div class="r">${dgr}<span class="txt">${rw}${sub}${chaseLine}</span></div>`;
 }
 
 async function tick() {
@@ -106,8 +106,18 @@ async function tick() {
       return;
     }
     const k = f.scale > 0 ? f.scale : 1;
-    const html = good.map((r) => rowHtml(r.det, Math.max(0, Math.round(r.cy / k) - 17))).join("");
-    if (html !== lastPaint) { rowsEl.innerHTML = html; lastPaint = html; }
+    const html = good.map((r) => rowHtml(r.det)).join("");
+    const tops = good.map((r) => Math.max(0, Math.round(r.cy / k) - 17));
+    const paintKey = html + "|" + tops.join(",");
+    if (paintKey !== lastPaint) {
+      rowsEl.innerHTML = html;
+      // pozitionarea Y prin CSSOM (.style.top), nu cu atribute style="..." inline (CSP fara 'unsafe-inline')
+      for (let i = 0; i < tops.length; i++) {
+        const el = rowsEl.children[i];
+        if (el) el.style.top = tops[i] + "px";
+      }
+      lastPaint = paintKey;
+    }
   } catch (e) {
     // nu spamam; revine la urmatorul tick
   } finally { running = false; }

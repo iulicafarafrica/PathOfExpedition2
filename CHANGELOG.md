@@ -34,8 +34,21 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   larger grows it back — the layout never reflows/wraps and the menus stay exactly in place (also verified
   with longer locales such as German). Scaling is limited to a **minimum of 85%** (minimum window inner
   size 1122×646), so buttons/menus stay readable instead of becoming tiny. In-game overlays are unchanged.
+- **Telemetry is now opt-in (off by default).** New installs and configs migrated from 2.0.0/2.0.1 start
+  with `telemetry:false` (`telemetryConsent:1`); nothing is sent unless the user enables
+  **Options → Privacy → Send anonymous usage statistics**. Localized descriptions updated in all 10 languages.
+- **CSP without `'unsafe-inline'`.** `style-src 'self'` only; Tauri injects per-load random nonces into
+  every `<style>` block. Overlay/rune bars are positioned through the CSSOM (`element.style.top`) and
+  sparkline colors moved to CSS classes.
+- **Hardened release build** (`tools/tauri-build.js`, used by `npm run build`): `--remap-path-prefix` for
+  Rust paths and `/d1trimfile` for C dependencies remove local usernames/cargo registry paths from the
+  binary; `-C control-flow-guard` enables CFG (Control Flow Guard).
+- **poe.ninja resilience:** failed or partial refreshes back off 15 → 30 → 60 minutes for automatic
+  retries (stale retries respect the backoff); the manual Refresh button is debounced to 5 seconds.
+- Local debug log no longer includes the config path/username; it remains local-only (no OCR text).
 ### Tests
-- New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
+- New core tests: auto-detect with far-away explicit noise vs known rewards; telemetry opt-in migration
+  (old configs reset to off, explicit opt-in preserved) — 70 unit + 3 integration tests.
 - Fixes the auto-detect false-positive where rows were detected far from the panel title.
 
 ## [2.0.0] - 2026-12-19

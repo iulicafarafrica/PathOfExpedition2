@@ -51,14 +51,18 @@ fn telemetry_on(state: &AppState) -> bool {
     lock(&state.config).telemetry
 }
 
-/// Opt-out pentru statisticile anonime (Aptabase). Cand se dezactiveaza, flush-uim ce era
-/// deja in coada (colectat cat timp optiunea era pornita), apoi nu mai trimitem nimic.
+/// Opt-in/opt-out pentru statisticile anonime (Aptabase). Implicit OPRIT (opt-in): porneste doar
+/// cand utilizatorul bifeaza explicit optiunea. Cand se dezactiveaza, flush-uim ce era deja in coada
+/// (colectat cat timp optiunea era pornita), apoi nu mai trimitem nimic.
 #[tauri::command]
 pub fn set_telemetry(on: bool, app: AppHandle, state: State<'_, AppState>) -> Value {
     if !on && telemetry_on(&state) {
         app.flush_events_blocking();
     }
-    let r = mutate(&state, |c| c.telemetry = on);
+    let r = mutate(&state, |c| {
+        c.telemetry = on;
+        c.telemetry_consent = 1;
+    });
     if r.get("ok").and_then(Value::as_bool) == Some(true) {
         json!({ "ok": true, "telemetry": on })
     } else {
@@ -499,10 +503,35 @@ fn current_price_summary(state: &AppState) -> Value {
     price_summary(&c)
 }
 
+/// Backoff pentru poe.ninja cand refresh-ul esueaza (total sau partial): 15 min, 30 min, apoi 60 min.
+fn price_backoff_delay(streak: u32) -> Duration {
+    let mins: u64 = match streak {
+        0 | 1 => 15,
+        2 => 30,
+        _ => 60,
+    };
+    Duration::from_secs(mins * 60)
+}
+
+/// Retine rezultatul ultimei incercari: succes complet -> reset; esec -> programeaza urmatorul retry automat.
+fn note_price_result(state: &AppState, all_ok: bool) {
+    let mut rt = lock(&state.rt);
+    if all_ok {
+        rt.price_fail_streak = 0;
+        rt.price_next_retry = None;
+    } else {
+        rt.price_fail_streak = rt.price_fail_streak.saturating_add(1);
+        rt.price_next_retry = Some(Instant::now() + price_backoff_delay(rt.price_fail_streak));
+    }
+}
+
 /// Fetch + potrivire + fallback ligi sparse + snapshot atomic. Emite evenimentul "prices".
+/// La esec (sau raspuns partial de la poe.ninja) programeaza un backoff: 15/30/60 min.
 pub async fn refresh_prices_inner(app: &AppHandle, state: &AppState) -> Value {
     let seq = state.price_fetch_seq.fetch_add(1, Ordering::SeqCst) + 1;
     let league = lock(&state.config).league.clone();
+    // folosit si pentru debounce-ul butonului manual (refresh_prices)
+    lock(&state.rt).last_price_attempt = Some(Instant::now());
     let superseded = |state: &AppState| {
         seq != state.price_fetch_seq.load(Ordering::SeqCst) || lock(&state.config).league != league
     };
@@ -512,13 +541,15 @@ pub async fn refresh_prices_inner(app: &AppHandle, state: &AppState) -> Value {
         return current_price_summary(state);
     }
     let mut cache = PriceCache::from_entries(entries, rates.clone(), &league, 0);
+    let mut all_ok = ok_count == prices::NINJA_TYPES.len();
 
     let fb_league = prices::price_fallback_league(&league, cache.len());
     if fb_league != league && ok_count == prices::NINJA_TYPES.len() {
-        let (fb_entries, _fb_ok, fb_rates) = fetch_league_entries(state, &fb_league).await;
+        let (fb_entries, fb_ok, fb_rates) = fetch_league_entries(state, &fb_league).await;
         if superseded(state) {
             return current_price_summary(state);
         }
+        all_ok = all_ok && fb_ok == prices::NINJA_TYPES.len();
         let fb_cache = PriceCache::from_entries(fb_entries, fb_rates.clone(), &fb_league, 0);
         if fb_cache.len() > cache.len() {
             cache = fb_cache;
@@ -529,6 +560,7 @@ pub async fn refresh_prices_inner(app: &AppHandle, state: &AppState) -> Value {
     }
 
     if cache.is_empty() {
+        note_price_result(state, false);
         if let Some(snap) = prices::load_snapshot(&state.prices_path(), &league) {
             let at = snap.fetched_at;
             *lock(&state.prices) = snap;
@@ -551,13 +583,23 @@ pub async fn refresh_prices_inner(app: &AppHandle, state: &AppState) -> Value {
     let count = cache.len();
     *lock(&state.prices) = cache.clone();
     let _ = prices::save_snapshot(&state.prices_path(), &league, &cache);
+    note_price_result(state, all_ok);
     let _ = app.emit("prices", json!({ "at": at, "stale": false, "empty": false }));
     json!({ "ok": true, "count": count, "at": at, "stale": false, "empty": false })
 }
 
 #[tauri::command]
 pub async fn refresh_prices(app: AppHandle, state: State<'_, AppState>) -> Result<Value, String> {
-    let r = refresh_prices_inner(&app, &state).await;
+    // debounce: click-urile repetate in mai putin de 5s nu mai trimit alte cereri catre poe.ninja
+    let too_soon = {
+        let rt = lock(&state.rt);
+        rt.last_price_attempt.map(|t| t.elapsed() < Duration::from_secs(5)).unwrap_or(false)
+    };
+    let r = if too_soon {
+        current_price_summary(&state)
+    } else {
+        refresh_prices_inner(&app, &state).await
+    };
     // re-pretuieste randurile deja afisate, fara o noua captura OCR
     let app2 = app.clone();
     let _ = tauri::async_runtime::spawn_blocking(move || {

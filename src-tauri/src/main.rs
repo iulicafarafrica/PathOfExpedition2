@@ -12,7 +12,7 @@ mod windows;
 use state::AppState;
 use std::sync::atomic::AtomicU64;
 use std::sync::Mutex;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tauri::{Emitter, Manager};
 use tauri_plugin_aptabase::EventTracker;
 
@@ -70,7 +70,8 @@ fn main() {
             cfg.normalize();
             let _ = poe_core::config::save(&dir.join("config.json"), &cfg);
             logbuf::log("=== START ===");
-            logbuf::log(&format!("config: {}", dir.join("config.json").display()));
+            // fara calea completa in log (nu expunem username-ul local in fisierul de debug)
+            logbuf::log("config loaded");
 
             let main_bounds = windows::saved_main_bounds(&cfg);
             let prices = poe_core::prices::load_snapshot(&dir.join("prices-cache.json"), &cfg.league)
@@ -161,7 +162,8 @@ fn main() {
             // scanarea periodica (3s cu overlay / 30s in fundal)
             scan::spawn_poll(app.handle().clone());
 
-            // sarcini periodice: preturi la 30 min, reincercare stale la 5 min, ligi la 6h
+            // sarcini periodice: preturi la 30 min, reincercare stale la 5 min (doar daca backoff-ul
+            // poe.ninja o permite: 15/30/60 min dupa esecuri), ligi la 6h
             let ph = app.handle().clone();
             std::thread::spawn(move || {
                 let mut mins: u64 = 0;
@@ -169,7 +171,11 @@ fn main() {
                     std::thread::sleep(Duration::from_secs(60));
                     mins += 1;
                     let state = ph.state::<AppState>();
-                    if mins % 30 == 0 {
+                    let price_due = |state: &AppState| {
+                        let rt = state::lock(&state.rt);
+                        rt.price_next_retry.map(|t| Instant::now() >= t).unwrap_or(true)
+                    };
+                    if mins % 30 == 0 && price_due(&state) {
                         let _ = tauri::async_runtime::block_on(commands::refresh_prices_inner(&ph, &state));
                         logbuf::log("auto-refresh: prices updated");
                     }
@@ -178,7 +184,7 @@ fn main() {
                             let p = state::lock(&state.prices);
                             p.stale || p.is_empty()
                         };
-                        if stale {
+                        if stale && price_due(&state) {
                             let _ = tauri::async_runtime::block_on(commands::refresh_prices_inner(&ph, &state));
                         }
                     }

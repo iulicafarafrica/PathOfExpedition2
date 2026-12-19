@@ -167,10 +167,10 @@ Your region and league are saved. If you move the game window, re-select the reg
 - **Least-privilege capabilities per window** (Tauri ACL): the main window only gets the app commands plus event listening; the price overlay can only read config and listen for overlay events; the rune overlay only reads config, planner data and rune frames; the debug window only reads config and debug logs; the region selector only has config, `region_selected`, drag and close. No `core:default` and no event `emit` in secondary windows.
 - **Renderer API surface removed**: `withGlobalTauri` is **off** — there is no `window.__TAURI__` object in any page. A tiny local bundle (`src/tauri-api.bundle.js`, built from `@tauri-apps/api`) exposes only `invoke`, `listen` and `getCurrentWindow`.
 - **Navigation locked down**: every window has a navigation guard (only local app pages: `tauri://localhost` / `http://tauri.localhost`, or the dev server in development) and denies all new-window requests. External links only open through `open_external`, which checks the origin and a strict URL allowlist. "Open item on poe.ninja" builds the URL in Rust from validated components.
-- **CSP** in one place (`tauri.conf.json`): `default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `connect-src` only IPC, images only from `self`, `data:` and the two poe.ninja/poecdn asset hosts. Inline styles stay allowed because the overlay positions bars with inline `top:` values; Tauri's automatic style-nonce injection is disabled for `style-src` so the declared policy behaves exactly as configured (verified in release).
+- **CSP** in one place (`tauri.conf.json`): `default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `connect-src` only IPC, images only from `self`, `data:` and the two poe.ninja/poecdn asset hosts. `style-src` is `'self'` only — no `'unsafe-inline'`: Tauri injects a per-load random nonce into every `<style>` block and into the `style-src` policy; dynamic positions (overlay bars, rune rows) are set through the CSSOM (`element.style.top = ...`) and sparkline colors come from CSS classes (verified in release: unique nonces on main, debug and both overlays, zero CSP violations).
 - **Region selection is verified in Rust**: the saved region is read from the selector window's real geometry (physical pixels), not from coordinates supplied by JavaScript, and only the `select` window can call `region_selected`.
 - **Updater**: fixed GitHub repository, asset picked in Rust (not by renderer), host allowlist, size + SHA-256 check, private temp directory with `create_new`, re-verification from disk right before launch. No code-signing requirement.
-- **No PowerShell, no temp scripts**: OCR (`Windows.Media.Ocr`) and screen capture (Win32 GDI) run in-process in Rust. Nothing is written to `%TEMP%` during scanning.
+- **No PowerShell, no temp scripts**: OCR (`Windows.Media.Ocr`) and screen capture (Win32 GDI) run in-process in Rust. Screenshots are memory-only (never written to disk); the only temp file is a small rotating text debug log (`%TEMP%\xpc-debug.log`) with counts/coordinates only - no OCR text and no local paths/usernames.
 - **Atomic persistence** for config, session, price cache and analytics state; single-instance lock; debug window gated to its own capability.
 
 ### Security tests & verification
@@ -178,25 +178,27 @@ Your region and league are saved. If you move the game window, re-select the reg
 Security was checked both statically and at runtime (dev builds and the packaged release):
 
 - **External audit follow-up (13 findings on 1.6.2)** was verified line by line. The hardening from Electron 1.6.4 (fuses, IPC sender validation + per-window preload, deny permission handlers, CSP directives, atomic writes, `-EncodedCommand` PowerShell, private update staging) is either carried over in Rust or eliminated by design: Tauri has no Electron fuses or Node runtime, no IPC exposed beyond per-window capabilities, and no PowerShell/temp scripts at all.
-- **Automated core tests**: `69` unit tests + `3` integration tests (`cargo test -p poe-core`) cover config validation/atomic writes, URL allowlists, updater metadata checks (bad hosts, missing digest/size, tampered bytes, wrong size), price matching guards, session logic, planner logic, OCR row/region parser fixtures (scrolled list, closed panel, missing row, 4K scaling, far-away noise rejected by auto-detect) and localized name maps.
+- **Automated core tests**: `70` unit tests + `3` integration tests (`cargo test -p poe-core`) cover config validation/atomic writes (including the telemetry opt-in migration for old configs), URL allowlists, updater metadata checks (bad hosts, missing digest/size, tampered bytes, wrong size), price matching guards, session logic, planner logic, OCR row/region parser fixtures (scrolled list, closed panel, missing row, 4K scaling, far-away noise rejected by auto-detect) and localized name maps.
 - **Runtime release checks** (packaged installer build, WebView2 with remote debugging):
   - navigation guard: `location.href = "https://example.com"` is blocked (page stays local) and `window.open("https://example.com")` returns `null` / opens nothing;
   - `window.__TAURI__` is `undefined` in main, overlay, debug and select pages; only the minimal API bundle is present;
   - capabilities: overlay, debug, rune overlay and region selector work with their restricted permission sets; no console errors in main, overlay or debug;
-  - release CSP: overlay bars receive their inline `top:` positions (`69px … 372px`) with zero console/CSP errors;
+  - release CSP: `style-src 'self'` without `'unsafe-inline'`; Tauri nonces are present in main, debug, price overlay and rune overlay; overlay bars and rune rows are positioned through the CSSOM (`top: 100px ...`) and sparklines are colored via CSS classes, with zero console/CSP errors;
   - updater check returns clean data and does not offer older releases; signature files (`.sig`) are not used;
   - selecting a region on a secondary monitor and on a portrait monitor with negative coordinates (physical `-900,100`) works; overlay is placed at `region.x + region.width` with 420 CSS px width at 100% and 125% DPI;
   - live OCR on a real Expedition panel: 7 rows priced correctly (alloys + Orb of Alchemy, stack `2x Runic Alloy` with unit and total), session counted 7 drops / 8 units; overlay aligned row by row;
-  - telemetry opt-out: with `telemetry:false` no event is queued and `analytics-state.json` is not created; toggling in **Options → Privacy** persists and shows the localized status message.
+  - telemetry opt-in: new installs and migrated 2.0.0/2.0.1 configs start with `telemetry:false` (`telemetryConsent:1`), so no event is queued and `analytics-state.json` is not created; toggling in **Options → Privacy** persists and shows the localized status message;
+  - build hardening: the release binary contains zero `C:\Users\<user>` / cargo registry paths (remapped) and has Control Flow Guard enabled (`GUARD_CF`, function table populated).
 - **Not yet done**: the binaries are not code-signed (a certificate is pending), so Windows SmartScreen may show a warning on first run. You can always build from source.
 
 ### Privacy
 
-> **To help us improve the app, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it off anytime in Options → Privacy.**
+> **Off by default. If enabled, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it on or off anytime in Options → Privacy.**
 
 - Anonymous usage stats go through [Aptabase](https://aptabase.com) (open-source, EU servers), sent only from the Rust backend: `app_started`, `first_run`, `app_updated`, `update_started`, `overlay_toggled`, `rune_overlay_toggled`, plus app version, OS, locale, WebView2 version and a random in-memory session id. Aptabase adds its own SDK version.
 - No personal data, no game data, no OCR content, no item names, no league or screen region are sent. The renderer has no `aptabase` permission, so pages cannot send arbitrary events.
-- Opt-out: **Options → Privacy → “Send anonymous usage statistics”** (on by default). When off, nothing is sent and no `analytics-state.json` is written. Events already queued while it was on are flushed before disabling.
+- Opt-in: **Options → Privacy → “Send anonymous usage statistics”** (off by default). When off, nothing is sent and no `analytics-state.json` is written. Events already queued while it was on are flushed before disabling.
+- Migration: configs from 2.0.0/2.0.1 (telemetry was on by default, without `telemetryConsent`) are reset to `telemetry:false` on first launch; only an explicit toggle enables it again.
 - GitHub release download counts remain the only "downloads" metric; Aptabase reports active users, versions and the events above (see [CHANGELOG.md](CHANGELOG.md)).
 
 ---
@@ -205,7 +207,7 @@ Security was checked both statically and at runtime (dev builds and the packaged
 
 Path of Expedition does **not** ship an OCR model and does not send screenshots anywhere:
 
-1. **Capture** — `Win32 GDI` (`BitBlt` from the desktop DC) grabs only the selected region, in physical pixels, directly in Rust (`src-tauri/src/screen.rs`). No temp PNG is written during scanning.
+1. **Capture** — `Win32 GDI` (`BitBlt` from the desktop DC) grabs only the selected region, in physical pixels, directly in Rust (`src-tauri/src/screen.rs`); Auto-detect temporarily captures the monitor in memory to find the panel anchor. Screenshots are never written to disk or sent anywhere; the only local log is a small rotating text file (`%TEMP%\xpc-debug.log`) with counts/coordinates, no OCR text.
 2. **OCR** — the image is passed to **`Windows.Media.Ocr`** (the OCR engine included in Windows 10/11) through the `windows` crate, in-process (`src-tauri/src/ocr.rs`). The engine is created for the game language (`en-US`, `de-DE`, …), falls back to `en-US` and then to the user profile languages, and returns text lines with word bounding boxes.
 3. **Parse & match** — lines are trimmed, stack multipliers are extracted (`3x`, OCR-misread `IOX`/`l0x`, trailing `xN`), panel noise and chat lines are filtered, localized names are translated to English using the bundled trade-database maps, and prices are looked up with level/word-safe matching (`crates/core`).
 
@@ -220,8 +222,8 @@ For Russian, Japanese, Korean and Thai, install the matching Windows OCR languag
 - **OCR**: `Windows.Media.Ocr` via the `windows` crate (no PowerShell, no external process).
 - **Screen capture**: Win32 GDI in-process (no `desktopCapturer`, no helper process).
 - **Prices**: poe.ninja public API (6 categories in parallel), cached with rates, offline snapshot.
-- **Analytics**: `tauri-plugin-aptabase` (Rust-only events) with opt-out.
-- **Bundle**: single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`.
+- **Analytics**: `tauri-plugin-aptabase` (Rust-only events) with opt-in.
+- **Bundle**: single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`; `npm run build` (`tools/tauri-build.js`) adds `--remap-path-prefix` (no local usernames/cargo paths in the binary), `-C control-flow-guard` (CFG) and `/d1trimfile` for C dependencies.
 
 ### Project layout
 
@@ -229,7 +231,7 @@ For Russian, Japanese, Korean and Thai, install the matching Windows OCR languag
 crates/core/      pure Rust logic: config, text/prices, session, planner, rows/region, names, update, atomic, guard, net
 src-tauri/        Tauri app: commands, scan pipeline, OCR, GDI capture, windows/overlays, log/debug
 src/              frontend (HTML/CSS/JS), locales, API bundle + tauri-shim.js
-tools/            release-stats.js (GitHub download counts)
+tools/            release-stats.js (GitHub download counts), tauri-build.js (hardened release build)
 docs/             screenshots, release notes
 ```
 
@@ -239,7 +241,7 @@ Requirements: Rust (stable MSVC), Visual Studio Build Tools 2022 (C++ workload),
 
 ```powershell
 npm install
-npm run test:core      # 69 unit + 3 integration tests (cargo test -p poe-core)
+npm run test:core      # 70 unit + 3 integration tests (cargo test -p poe-core)
 npm run build:shim     # rebuild src/tauri-api.bundle.js after editing src/tauri-api-entry.js
 npm run dev            # dev build (frontend served on http://127.0.0.1:1430)
 npm run build          # release build + NSIS installer in src-tauri/target/release/bundle/nsis

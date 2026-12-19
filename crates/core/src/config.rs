@@ -27,8 +27,12 @@ pub struct Config {
     pub game_lang: String,
     pub overlay_style: Value,
     pub theme: String,
-    /// statistici anonime de utilizare (Aptabase); utilizatorul le poate opri din Options
+    /// statistici anonime de utilizare (Aptabase); opt-in: implicit OPRIT
     pub telemetry: bool,
+    /// versiunea consimtamantului pentru telemetrie: 0/lipsa = config 2.0.0/2.0.1 (opt-out implicit)
+    /// -> se reseteaza la false; 1 = model opt-in afisat utilizatorului
+    #[serde(default)]
+    pub telemetry_consent: u32,
     /// geometria ferestrei principale (x, y, width, height in pixeli fizici), ca `window` in Electron
     pub window: Option<Value>,
 }
@@ -51,7 +55,8 @@ impl Default for Config {
             game_lang: "auto".into(),
             overlay_style: serde_json::to_value(crate::overlaystyle::OverlayStyle::default()).unwrap_or_else(|_| json!({})),
             theme: "parchment".into(),
-            telemetry: true,
+            telemetry: false,
+            telemetry_consent: 1,
             window: None,
         }
     }
@@ -60,6 +65,12 @@ impl Default for Config {
 impl Config {
     /// Valori venite din config-uri vechi sau editate manual nu trebuie sa strice UI-ul.
     pub fn normalize(&mut self) {
+        // migrare 2.0.0/2.0.1 (telemetrie pornita implicit, fara consimtamant explicit) -> opt-in:
+        // nimic nu se trimite pana cand utilizatorul nu bifeaza explicit optiunea in Options
+        if self.telemetry_consent == 0 {
+            self.telemetry = false;
+            self.telemetry_consent = 1;
+        }
         if !ALERT_MIN_CHOICES.contains(&self.alert_min) {
             self.alert_min = 1.0;
         }
@@ -154,6 +165,27 @@ mod tests {
         fs::write(&p, "{ not json").unwrap();
         assert_eq!(load(&p), Config::default());
         assert!(d.path().join("config.json.bad").exists());
+    }
+
+    #[test]
+    fn telemetry_is_opt_in_and_old_configs_are_reset() {
+        // instalare noua: implicit oprit
+        let d = Config::default();
+        assert!(!d.telemetry);
+        assert_eq!(d.telemetry_consent, 1);
+        // config 2.0.0/2.0.1 (fara telemetryConsent): telemetria pornita implicit se reseteaza
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("config.json");
+        fs::write(&p, r#"{"league":"Hardcore","telemetry":true}"#).unwrap();
+        let c = load(&p);
+        assert!(!c.telemetry);
+        assert_eq!(c.telemetry_consent, 1);
+        assert_eq!(c.league, "Hardcore");
+        // opt-in explicit ulterior (telemetryConsent = 1) ramane respectat
+        fs::write(&p, r#"{"league":"Hardcore","telemetry":true,"telemetryConsent":1}"#).unwrap();
+        let c = load(&p);
+        assert!(c.telemetry);
+        assert_eq!(c.telemetry_consent, 1);
     }
 
     #[test]

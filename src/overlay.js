@@ -64,10 +64,14 @@ function render(data) {
     // pret unitar; totalul in paranteza doar daca sunt 2x/3x sau mai multe
     const unit = r.dispUnit != null ? r.dispUnit : (r.display ? String(r.display.text).split(" (")[0] : "?");
     const price = esc(unit) + (r.dispTotal != null ? ` (${esc(r.dispTotal)})` : "");
-    const top = Math.round(r.y / scale) - 5;
     const tier = r.tier ? " " + esc(r.tier) : (r.display ? "" : " unknown");
-    return `<div class="bar${tier}" style="top:${top}px">${ico}${name}${spark}${trend}<span class="price">${price}</span></div>`;
+    return `<div class="bar${tier}">${ico}${name}${spark}${trend}<span class="price">${price}</span></div>`;
   }).join("");
+  // pozitionarea Y prin CSSOM (.style.top), nu cu atribute style="..." inline (CSP fara 'unsafe-inline')
+  for (let i = 0; i < rows.length; i++) {
+    const el = chipsEl.children[i];
+    if (el) el.style.top = (Math.round(rows[i].y / scale) - 5) + "px";
+  }
   // legenda doar cand exista randuri (nu peste un overlay gol)
   legendEl.hidden = rows.length === 0;
   // avertisment discret daca OCR-ul pare sa fi sarit un rand (gap in Y)

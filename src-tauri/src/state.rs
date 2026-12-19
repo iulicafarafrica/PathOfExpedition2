@@ -35,6 +35,11 @@ pub struct Runtime {
     pub select_tx: Option<oneshot::Sender<Option<Value>>>,
     pub select_kind: String,
     pub ocr_langs: Option<Vec<String>>,
+    /// backoff poe.ninja: numarul de esecuri consecutive si momentul urmatorului retry automat
+    pub price_fail_streak: u32,
+    pub price_next_retry: Option<Instant>,
+    /// ultima incercare de refresh (pentru debounce pe refresh-ul manual)
+    pub last_price_attempt: Option<Instant>,
 }
 
 pub struct AppState {

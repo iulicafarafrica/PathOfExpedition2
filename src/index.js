@@ -148,8 +148,9 @@ function sparkSvg(data, trend) {
     const y = p + (1 - (v - min) / span) * (h - 2 * p);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(" ");
-  const col = trend === "down" ? "var(--red)" : trend === "up" ? "var(--green)" : "var(--ink-soft)";
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" style="stroke:${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  // culoarea vine din clasa CSS (CSP fara 'unsafe-inline': fara atribut style="...")
+  const cls = trend === "down" ? "sp-down" : trend === "up" ? "sp-up" : "sp-flat";
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline class="${cls}" points="${pts}" fill="none" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 }
 
 function render(rows, error, panelMissing, errorKey) {
@@ -242,7 +243,7 @@ async function boot() {
   langSel.value = langAuto ? "auto" : (cfg.lang || I18N.lang);
   FontUI.apply(fontSel.value);   // font salvat (aplicat si pe overlay-uri la pornire)
   applyTheme(cfg.theme);         // tema doar pentru fereastra principala
-  if (telemetryChk) telemetryChk.checked = cfg.telemetry !== false;
+  if (telemetryChk) telemetryChk.checked = !!cfg.telemetry;
   document.getElementById("ver").textContent = "v" + (cfg.version || "?");
   hasRegion = !!cfg.region;
   statusEl.textContent = T(hasRegion ? "status.regionSet" : "status.chooseRegion");

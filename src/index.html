@@ -520,6 +520,10 @@
     padding:2px 8px; overflow:auto; max-height:260px;
   }
   .sec-h { font-size:12px; font-weight:bold; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.6px; margin:6px 2px 0; }
+  .sec-h .chase-sub { text-transform:none; letter-spacing:0; font-weight:normal; }
+  polyline.sp-down { stroke:var(--red); }
+  polyline.sp-up { stroke:var(--green); }
+  polyline.sp-flat { stroke:var(--ink-soft); }
   .pr { display:flex; align-items:center; gap:7px; padding:4px 3px; border-bottom:1px solid var(--row-line); }
   .pr:last-child { border-bottom:0; }
   .pr .rq { font-size:12px; font-weight:bold; color:var(--ink-soft); flex-shrink:0; }
@@ -738,7 +742,7 @@
         <button id="optUpdate" class="opt-item" data-i18n="opt.update">Update</button>
         <button id="optDebug" class="opt-item" data-i18n="opt.debug">Debug</button>
         <div class="opt-sec" data-i18n="opt.secPrivacy">Privacy</div>
-        <label class="opt-row" data-i18n-title="opt.telemetryTitle" title="To help us improve the app, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it off anytime in Options → Privacy."><span data-i18n="opt.telemetry">Send anonymous usage statistics</span><input id="telemetryChk" type="checkbox" checked></label>
+        <label class="opt-row" data-i18n-title="opt.telemetryTitle" title="Off by default. If enabled, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it on or off anytime in Options → Privacy."><span data-i18n="opt.telemetry">Send anonymous usage statistics</span><input id="telemetryChk" type="checkbox"></label>
       </div>
     </span>
   </header>
@@ -842,7 +846,7 @@
     <div class="tips" id="plHelp" data-i18n-html="planner.tips"><b>Chain tips:</b> only the <b>gold-bordered</b> rune propagates to later Remnants — early pick for the propagated rune, late for the reward, highest-slot Remnant last. Same runes don't stack (one copy is enough). <b>SS</b> Opulent · <b>S</b> Power/Bond/Oath/Death · <b>A</b> Time/Rebirth/Soul. Avoid spreading Life. Don't reroll a Boon.</div>
     <div id="plAdvice" class="mini"></div>
     <div id="plChips" class="chips"></div>
-    <div class="sec-h"><span data-i18n="planner.chase">Chase</span> <span style="text-transform:none;letter-spacing:0;font-weight:normal" data-i18n="planner.chaseSub">(jackpots · permanent boons)</span></div>
+    <div class="sec-h"><span data-i18n="planner.chase">Chase</span> <span class="chase-sub" data-i18n="planner.chaseSub">(jackpots · permanent boons)</span></div>
     <div id="plChase" class="chase"></div>
     <div class="sec-h" data-i18n="planner.exact">Exact recipe</div>
     <div id="plExact" class="plist"><div class="empty" data-i18n="planner.emptyExact">Pick the runes shown in the Runeshape panel.</div></div>

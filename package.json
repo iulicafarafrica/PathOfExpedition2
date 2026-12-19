@@ -5,7 +5,7 @@
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
-    "build": "tauri build",
+    "build": "node tools/tauri-build.js",
     "build:shim": "esbuild src/tauri-api-entry.js --bundle --format=iife --global-name=__TAURI_API__ --minify --target=es2020 --outfile=src/tauri-api.bundle.js",
     "stats:downloads": "node tools/release-stats.js",
     "test:core": "cargo test -p poe-core"
