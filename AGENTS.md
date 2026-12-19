@@ -9,6 +9,22 @@ anything, and never work around a failing check — fix the cause.**
 
 ---
 
+## Working on user feedback and PRs
+
+When the user shares an issue, a Reddit message from an app user, or a pull request, follow
+this order **before editing any file**:
+1. **Verify the user report** — read the message/issue/PR diff and try to reproduce it with
+   real data, the live API and tests.
+2. **Audit** — inspect the relevant code and data; separate confirmed facts from hypotheses
+   and call out regression risks.
+3. **Plan** — tell the user in Romanian what was found, what will change, which files are
+   touched and how it will be verified.
+4. **Wait for the user's confirmation** before editing.
+5. Only then: edit → `npm test` / `npm run preflight` → commit → tag → build → verify the
+   packaged app → push / release only when the user asks.
+
+---
+
 ## Commands
 
 | Command | What it does |
