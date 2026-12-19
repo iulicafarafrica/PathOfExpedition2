@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.png" alt="Path of Expedition" width="440">
+<img src="docs/logov2.png" alt="Path of Expedition" width="440">
 
 ### Live Expedition loot pricing + Runeshape planner for **Path of Exile 2**
 
