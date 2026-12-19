@@ -5,7 +5,11 @@ Small patch for the **2.0.0** Rust + Tauri release (same ~3 MB installer). Recom
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `30A4C8D5471FA28408804C12216F3F0CC2699702E1443D8045572BDF337CCEE8`
+  SHA-256: `645ED45688842898F9D5C774E84DF0DC39BBADEADCB3B0B9A2DA1EAEDED5ED8E`
+
+## Changed
+
+- **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
 
 ## Fixed
 

@@ -23,6 +23,12 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   `recipes.json`; far-away HUD/chat text like `3x ...` no longer stretches the region over the whole
   screen (which led to "panel anchor missing" and no prices until the region was re-selected).
 
+### Changed
+- **"Update available" banner restyled** in all themes: black bar (`#050505`) with a gold border, animated
+  golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
+  (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
+  Version stays 2.0.1.
+
 ### Tests
 - New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
 - Fixes the auto-detect false-positive where rows were detected far from the panel title.

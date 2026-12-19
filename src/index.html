@@ -361,31 +361,55 @@
   }
   #bmc:hover { background:var(--cta-grad-hi); text-decoration:none; }
   .priceline { color:var(--ink-soft); }
+  /* banner update: bara neagra cu text auriu animat (lumina care alearga peste text + bara,
+     iconita care pulseaza si se misca usor) - vizibil in toate temele */
   .upd-banner {
+    position:relative; overflow:hidden; isolation:isolate;
     display:flex; align-items:center; gap:12px; padding:9px 12px; cursor:pointer;
-    color:var(--ink); background:var(--upd-bg);
-    border:1px solid var(--gold); border-radius:12px;
-    box-shadow:0 2px 8px var(--shadow);
-    transition:box-shadow .15s ease, filter .15s ease;
+    color:#f3e6c4; background:#050505;
+    border:1px solid #c9a227; border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    transition:box-shadow .15s ease, border-color .15s ease;
   }
   .upd-banner[hidden] { display:none; }
-  .upd-banner:hover { filter:brightness(1.04); box-shadow:0 4px 12px var(--shadow); }
+  .upd-banner::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(105deg, transparent 0%, transparent 38%, rgba(201,162,39,.35) 47%, rgba(255,224,130,.6) 50%, rgba(201,162,39,.35) 53%, transparent 62%, transparent 100%);
+    background-size:220% 100%; background-repeat:no-repeat;
+    animation:upd-sweep 2.8s linear infinite;
+  }
+  @keyframes upd-sweep { 0% { background-position:140% 0; } 100% { background-position:-120% 0; } }
+  .upd-banner:hover { border-color:#ffd76a; box-shadow:0 4px 16px rgba(0,0,0,.55), 0 0 0 1px rgba(255,215,106,.25); }
   .upd-ico {
     width:30px; height:30px; flex:0 0 auto; display:grid; place-items:center;
-    border-radius:50%; color:var(--upd-fg); background:rgba(255,255,255,.38);
-    border:1px solid var(--gold); font-size:17px; font-weight:800;
+    border-radius:50%; color:#ffd76a; background:rgba(255,215,106,.12);
+    border:1px solid #c9a227; font-size:17px; font-weight:800;
+    animation:upd-ico 1.8s ease-in-out infinite;
+  }
+  @keyframes upd-ico {
+    0%,100% { transform:translateY(0); box-shadow:0 0 0 0 rgba(255,215,106,.55); }
+    50% { transform:translateY(-2px); box-shadow:0 0 0 6px rgba(255,215,106,0); }
   }
   .upd-txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; line-height:1.25; }
-  .upd-txt strong { font-size:13px; color:var(--upd-fg); }
-  .upd-txt small { font-size:11.5px; font-weight:600; color:var(--ink-soft); }
+  .upd-txt strong {
+    font-size:13px;
+    background:linear-gradient(90deg, #d8b64c 0%, #fff3c4 25%, #ffd76a 50%, #fff3c4 75%, #d8b64c 100%);
+    background-size:200% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:upd-shine 2.2s linear infinite;
+  }
+  @keyframes upd-shine { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
+  .upd-txt small { font-size:11.5px; font-weight:600; color:#b9ad8f; }
   .upd-cta {
-    flex:0 0 auto; padding:5px 10px; border-radius:999px; border:1px solid var(--gold);
-    background:rgba(255,255,255,.45); color:var(--upd-fg);
+    flex:0 0 auto; padding:5px 10px; border-radius:999px; border:1px solid #c9a227;
+    background:#16120a; color:#ffd76a;
     font-size:12px; font-weight:800; white-space:nowrap;
   }
   .upd-cta::after { content:" →"; }
-  html[data-theme="dark"] .upd-ico,
-  html[data-theme="dark"] .upd-cta { background:rgba(255,255,255,.10); }
+  @media (prefers-reduced-motion: reduce) {
+    .upd-banner::before, .upd-ico, .upd-txt strong { animation:none; }
+    .upd-txt strong { color:#ffd76a; }
+  }
   /* ---------- filtre rapide (langa "Min.") ---------- */
   .qchips {
     display:inline-flex; gap:4px; background:var(--input);
