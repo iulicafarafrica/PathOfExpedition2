@@ -28,11 +28,6 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
   Version stays 2.0.1.
-- **New application background only**: the window now uses the parchment artwork (`src/img/parchment-bg.jpg`,
-  bundled locally, ~484 KB JPEG, 1920×1080) as a full-bleed `cover` background in all themes
-  (parchment, dark, light). No other interface change: header, tabs, buttons, footer and panels keep the
-  original 2.0.0 styles and sizes (the temporary background-related CSS overrides were reverted).
-
 ### Tests
 - New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
 - Fixes the auto-detect false-positive where rows were detected far from the panel title.
