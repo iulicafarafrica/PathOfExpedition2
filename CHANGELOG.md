@@ -28,10 +28,11 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
   Version stays 2.0.1.
-- **New application background**: the parchment artwork (`src/img/parchment-bg.jpg`, bundled locally,
-  ~340 KB JPEG) is drawn behind the window in all themes (parchment, dark, light), with a subtle dark
-  veil for readability; header/tabs/footer/labels were switched to light gold text over it, while the
-  content panels keep their theme surfaces.
+- **New application background**: a light parchment sheet (`src/img/parchment-bg.jpg`, bundled locally,
+  ~235 KB JPEG) is drawn full-bleed behind the window in all themes (parchment, dark, light). The black
+  margins baked into the source artwork were cropped out, so the parchment reaches every edge (no black
+  bars at the top/bottom/sides). The header and footer sit on light parchment strips with dark ink text
+  for readability, while the content panels/buttons keep their theme surfaces.
 
 ### Tests
 - New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
