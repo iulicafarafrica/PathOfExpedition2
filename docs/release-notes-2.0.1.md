@@ -5,12 +5,12 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.4 MB installer). Recommen
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `7218938BE33CF615310E1FE0E622DADA23B2B9DB0F3837C422C5152C95792B86`
+  SHA-256: `18C024F8646A69CB60D8704D60C28BFE85824DB3B6638E49207549CB762AB57E`
 
 ## Changed
 
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
-- **Parchment background**: the app window now uses a light parchment sheet as full-bleed background in all themes (parchment, dark, light). The black margins baked into the source image were cropped away, so the parchment reaches every edge — no black strips at the top, bottom or sides. Header and footer sit on light parchment strips with dark ink text; content panels keep their theme surfaces. The image is bundled locally (no network fetch).
+- **Parchment background**: the app window now uses the parchment artwork as a full-bleed background (`cover`, fixed) in all themes (parchment, dark, light). Only the background picture changed — the menus, header, buttons, footer and panels keep their original 2.0.0 styles and sizes. The image is bundled locally (no network fetch).
 
 ## Fixed
 
