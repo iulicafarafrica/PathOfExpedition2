@@ -41,7 +41,11 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
   Version stays 2.0.1.
-- **Elastic main-window scaling (85%–140%)**: the whole interface (buttons, tabs, menus, options drawer,
+- **New logo in the header.** The old diamond + `Path of Expedition` text mark is replaced by the new
+  transparent logo (`src/img/logo.png`, 720x260) rendered 96 px high, with the league / poe.ninja
+  subtitle centered underneath. The banner interior is transparent, so the logo sits cleanly on the
+  parchment, dark and light themes (works at every elastic zoom level).
+- **Elastic main-window scaling (85%-140%)**: the whole interface (buttons, tabs, menus, options drawer,
   panels, text) scales uniformly with the window size against a fixed base layout (~1320×760 CSS px).
   Resizing the window smaller shrinks everything proportionally (like a scaled picture) and resizing it
   larger grows it back — the layout never reflows/wraps and the menus stay exactly in place (also verified

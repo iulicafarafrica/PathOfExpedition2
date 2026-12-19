@@ -199,13 +199,10 @@
     font-size:19px; margin:0; text-align:left; letter-spacing:.3px;
     color:var(--ink); text-shadow:var(--h1-shadow);
   }
-  .brand { display:flex; align-items:center; gap:10px; min-width:0; }
-  .brand-mark {
-    width:34px; height:34px; flex:0 0 auto; display:grid; place-items:center; border-radius:9px;
-    color:#ffe9ad; background:linear-gradient(145deg,#6d5220,#34270d);
-    border:1px solid rgba(255,235,180,.5); font-size:16px;
-  }
-  .app-subtitle { margin:2px 0 0; font-size:11.5px; color:var(--ink-soft); white-space:nowrap; }
+  .brand { display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0; }
+  .brand-logo { display:block; margin:0; line-height:0; text-shadow:none; }
+  .brand-logo img { display:block; height:96px; width:auto; }
+  .app-subtitle { margin:0; font-size:11.5px; color:var(--ink-soft); white-space:nowrap; }
   :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
   .btns {
     display:flex; gap:8px 10px; flex-wrap:wrap; justify-content:flex-start; align-items:flex-end;
@@ -684,11 +681,8 @@
 <div class="wrap">
   <header class="appbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">◆</span>
-      <div>
-        <h1>Path of Expedition</h1>
-        <p class="app-subtitle" id="appSubtitle"></p>
-      </div>
+      <h1 class="brand-logo"><img src="img/logo.png" alt="Path of Expedition" width="720" height="260"></h1>
+      <p class="app-subtitle" id="appSubtitle"></p>
     </div>
     <nav class="tabs" role="tablist" aria-label="Main sections">
       <button type="button" class="tab active" id="tabBtnPrices" role="tab" aria-selected="true" data-i18n="tab.prices">Prices</button>
