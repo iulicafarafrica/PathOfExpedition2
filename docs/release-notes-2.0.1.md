@@ -1,17 +1,17 @@
-# Path of Expedition 2.0.1 — overlay alignment, auto-detect fixes, new update banner, elastic UI & opt-in telemetry
+# Path of Expedition 2.0.1 - overlay alignment, auto-detect fixes, new update banner, elastic UI & telemetry on by default (opt-out)
 
 Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommended for everyone on 2.0.0 — it installs as an automatic update and keeps your settings.
 
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `0795E82C270BE59E7600EA663A8C9D036E3725DF22A190B75890DF0A2ADDA5CC`
+  SHA-256: `8FF1FE40134630A01F1ACBF76016BD6EF93FF7AD010792B610447C77E06B92F4`
 
 ## Changed
 
 - **Elastic UI scaling (85%–140%)**: the main window scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. Scaling stops at 85% (minimum window inner size 1122×646), so buttons and menus stay readable and never become tiny. Layout stays identical at every size. In-game overlays are unchanged.
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
-- **Telemetry is now opt-in (off by default)**: nothing is sent unless you enable **Options → Privacy → Send anonymous usage statistics**. Configs from 2.0.0/2.0.1 (where telemetry was on by default) are reset to off on first launch; the checkbox is unchecked and the description was updated in all 10 languages.
+- **Telemetry is on by default (opt-out)**: anonymous usage statistics ("Send anonymous usage statistics" in **Options → Privacy**) are checked on a fresh install so the project can count active users. You can untick it at any time; when off, nothing is sent or queued. Existing 2.0.0/2.0.1 configs keep their stored choice (if you already unticked it, it stays off). The description was updated in all 10 languages.
 - **Stricter CSP without `'unsafe-inline'`**: `style-src 'self'` only, with Tauri per-load nonces for every `<style>` block. Overlay/rune rows are positioned through the CSSOM and sparkline colors come from CSS classes.
 - **Hardened release build**: `npm run build` now remaps local build/cargo paths (`--remap-path-prefix` + `/d1trimfile` for C dependencies, so no local username appears in the binary) and enables Control Flow Guard (`-C control-flow-guard`).
 - **poe.ninja resilience**: failed or partial price refreshes back off 15 → 30 → 60 minutes for automatic retries; the manual Refresh button is debounced to 5 seconds.
@@ -19,6 +19,7 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 
 ## Fixed
 
+- **Overlay item names reappearing even with "Names: OFF".** Tauri delivers every `scan` event to all windows, so the raw main-window payload could reach the overlay without `hideNames` whenever the overlay's deduplicated update was skipped (same rows on the next 3 s scan) — and the overlay then rendered the names again. Every broadcast payload now carries `hideNames` and `minDivine`, and the overlay ignores payloads without them or with OCR errors (so a failed scan no longer clears the bars). Item names now default to **OFF** for new installs, and existing configs are migrated once (`namesDefaultOff`) so the app starts with names hidden; re-enabling Names in Options still works and persists.
 - **Overlay prices drifting lower again when Windows display scaling changed while the app was running.** Tauri's cached window scale factor can remain stale (e.g. 1.0 while WebView2 renders at 1.25), which pushed each price bar further down than the previous one and let the legend cover the last row. The overlay now uses the live Win32 `GetDpiForMonitor` DPI for its monitor and the renderer converts physical rows to CSS with its real `window.devicePixelRatio`, so bars stay row-aligned (verified: spacing 125 px physical rows → 125 px physical bars at 125% scaling, even with a stale payload scale).
 - **Overlay prices drifting lower than the in-game rows.** When Windows display scaling changed (e.g. 100% ↔ 125% ↔ 150%) or windows moved across monitors, the price bars could slide progressively downward and stop lining up with the reward rows. Overlay positions now use the overlay window's real DPI and a fresh Win32 `GetDpiForMonitor` reading, so bars stay aligned at any scaling.
 - **Legend covering the bottom price bars.** The overlay window reserves more room below the last row (150 CSS px instead of 110), so the 4-line legend sits under the last bar instead of hiding the last rewards.
@@ -27,13 +28,13 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 
 ## Notes
 
-- Upgrade path: 2.0.0 → 2.0.1 is offered automatically (2.0.1 is newer). Download counts are tracked on GitHub Releases; anonymous usage stats are now **opt-in (off by default)** in **Options → Privacy**.
+- Upgrade path: 2.0.0 → 2.0.1 is offered automatically (2.0.1 is newer). Download counts are tracked on GitHub Releases; anonymous usage stats are **on by default (opt-out)** in **Options → Privacy** and can be unticked at any time.
 - Requires Windows 10/11 x64 and WebView2. Use borderless windowed / windowed mode (exclusive fullscreen can't be captured by GDI). Builds are not code-signed yet.
 - New here? 2.0.0 is the major rewrite: Rust + Tauri 2 backend, native in-process Windows OCR (no PowerShell/temp files), ~3 MB installer instead of ~94 MB, same features/planner/overlays.
 
 ## Privacy
 
-> **Off by default. If enabled, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it on or off anytime in Options → Privacy.**
+> **On by default. We send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it off anytime in Options → Privacy.**
 
 ## Found a problem?
 

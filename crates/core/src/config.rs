@@ -20,14 +20,19 @@ pub struct Config {
     pub sound_alert: bool,
     pub alert_min: f64,
     pub min_divine: f64,
+    /// numele itemului in barele overlay-ului; implicit ASCUNS (jocul arata deja numele)
     pub hide_names: bool,
+    /// migrare: config-urile vechi (unde numele porneau afisate) primesc o singura data
+    /// `hide_names = true`; dupa aceea alegerea explicita a utilizatorului e respectata
+    #[serde(default)]
+    pub names_default_off: bool,
     pub font: String,
     pub lang: String,
     pub lang_auto: bool,
     pub game_lang: String,
     pub overlay_style: Value,
     pub theme: String,
-    /// statistici anonime de utilizare (Aptabase); opt-in: implicit OPRIT
+    /// statistici anonime de utilizare (Aptabase); implicit PORNIT (opt-out din Options)
     pub telemetry: bool,
     /// versiunea consimtamantului pentru telemetrie: 0/lipsa = config 2.0.0/2.0.1 (opt-out implicit)
     /// -> se reseteaza la false; 1 = model opt-in afisat utilizatorului
@@ -48,14 +53,15 @@ impl Default for Config {
             sound_alert: false,
             alert_min: 1.0,
             min_divine: 0.0,
-            hide_names: false,
+            hide_names: true,
+            names_default_off: true,
             font: "segoe".into(),
             lang: "en".into(),
             lang_auto: true,
             game_lang: "auto".into(),
             overlay_style: serde_json::to_value(crate::overlaystyle::OverlayStyle::default()).unwrap_or_else(|_| json!({})),
             theme: "parchment".into(),
-            telemetry: false,
+            telemetry: true,
             telemetry_consent: 1,
             window: None,
         }
@@ -65,11 +71,17 @@ impl Default for Config {
 impl Config {
     /// Valori venite din config-uri vechi sau editate manual nu trebuie sa strice UI-ul.
     pub fn normalize(&mut self) {
-        // migrare 2.0.0/2.0.1 (telemetrie pornita implicit, fara consimtamant explicit) -> opt-in:
-        // nimic nu se trimite pana cand utilizatorul nu bifeaza explicit optiunea in Options
+        // migrare config-uri vechi (fara `telemetryConsent`): pastram alegerea existenta.
+        // 2.0.0/2.0.1 aveau telemetria pornita implicit; cine a oprit-o explicit ramane oprit.
+        // Instalarile noi pornesc cu telemetria PORNITA (opt-out), ca proprietarul sa vada utilizatorii.
         if self.telemetry_consent == 0 {
-            self.telemetry = false;
             self.telemetry_consent = 1;
+        }
+        // migrare nume overlay: config-urile vechi (fara `namesDefaultOff`) porneau cu numele
+        // afisate. Le trecem o singura data pe "nume ascunse"; apoi alegerea utilizatorului conteaza.
+        if !self.names_default_off {
+            self.hide_names = true;
+            self.names_default_off = true;
         }
         if !ALERT_MIN_CHOICES.contains(&self.alert_min) {
             self.alert_min = 1.0;
@@ -156,6 +168,9 @@ mod tests {
         assert_eq!(c.league, "Hardcore");
         assert_eq!(c.theme, "parchment");
         assert!(c.lang_auto);
+        assert!(c.telemetry, "telemetry default on (opt-out)");
+        assert!(c.hide_names, "overlay names default hidden");
+        assert!(c.names_default_off);
     }
 
     #[test]
@@ -168,24 +183,54 @@ mod tests {
     }
 
     #[test]
-    fn telemetry_is_opt_in_and_old_configs_are_reset() {
-        // instalare noua: implicit oprit
+    fn telemetry_is_on_by_default_and_explicit_opt_out_is_kept() {
+        // instalare noua: implicit PORNIT (opt-out)
         let d = Config::default();
-        assert!(!d.telemetry);
+        assert!(d.telemetry);
         assert_eq!(d.telemetry_consent, 1);
-        // config 2.0.0/2.0.1 (fara telemetryConsent): telemetria pornita implicit se reseteaza
+        // config vechi fara telemetryConsent, cu telemetria pornita (implicit 2.0.0/2.0.1): ramane pornita
         let dir = tempfile::tempdir().unwrap();
         let p = dir.path().join("config.json");
         fs::write(&p, r#"{"league":"Hardcore","telemetry":true}"#).unwrap();
         let c = load(&p);
-        assert!(!c.telemetry);
-        assert_eq!(c.telemetry_consent, 1);
-        assert_eq!(c.league, "Hardcore");
-        // opt-in explicit ulterior (telemetryConsent = 1) ramane respectat
-        fs::write(&p, r#"{"league":"Hardcore","telemetry":true,"telemetryConsent":1}"#).unwrap();
-        let c = load(&p);
         assert!(c.telemetry);
         assert_eq!(c.telemetry_consent, 1);
+        assert_eq!(c.league, "Hardcore");
+        // config vechi in care utilizatorul a oprit explicit telemetria: respectat (nu se re-activeaza)
+        fs::write(&p, r#"{"league":"Hardcore","telemetry":false}"#).unwrap();
+        let c = load(&p);
+        assert!(!c.telemetry);
+        assert_eq!(c.telemetry_consent, 1);
+        // opt-out explicit ulterior (telemetryConsent = 1) ramane respectat
+        fs::write(&p, r#"{"league":"Hardcore","telemetry":false,"telemetryConsent":1}"#).unwrap();
+        let c = load(&p);
+        assert!(!c.telemetry);
+    }
+
+    #[test]
+    fn names_default_off_and_old_configs_are_hidden_once() {
+        // instalare noua: numele in overlay sunt ascunse implicit
+        let d = Config::default();
+        assert!(d.hide_names);
+        assert!(d.names_default_off);
+        // config vechi (fara namesDefaultOff): numele afisate se ascund o singura data
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("config.json");
+        fs::write(&p, r#"{"league":"Hardcore","hideNames":false}"#).unwrap();
+        let mut c = load(&p);
+        assert!(c.hide_names);
+        assert!(c.names_default_off);
+        // utilizatorul re-activeaza explicit numele si salveaza: la urmatorul load ramane asa
+        c.hide_names = false;
+        save(&p, &c).unwrap();
+        let c = load(&p);
+        assert!(!c.hide_names);
+        assert!(c.names_default_off);
+        // config vechi cu numele deja ascunse: raman ascunse
+        fs::write(&p, r#"{"league":"Hardcore","hideNames":true}"#).unwrap();
+        let c = load(&p);
+        assert!(c.hide_names);
+        assert!(c.names_default_off);
     }
 
     #[test]

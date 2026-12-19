@@ -178,7 +178,7 @@ Your region and league are saved. If you move the game window, re-select the reg
 Security was checked both statically and at runtime (dev builds and the packaged release):
 
 - **External audit follow-up (13 findings on 1.6.2)** was verified line by line. The hardening from Electron 1.6.4 (fuses, IPC sender validation + per-window preload, deny permission handlers, CSP directives, atomic writes, `-EncodedCommand` PowerShell, private update staging) is either carried over in Rust or eliminated by design: Tauri has no Electron fuses or Node runtime, no IPC exposed beyond per-window capabilities, and no PowerShell/temp scripts at all.
-- **Automated core tests**: `70` unit tests + `3` integration tests (`cargo test -p poe-core`) cover config validation/atomic writes (including the telemetry opt-in migration for old configs), URL allowlists, updater metadata checks (bad hosts, missing digest/size, tampered bytes, wrong size), price matching guards, session logic, planner logic, OCR row/region parser fixtures (scrolled list, closed panel, missing row, 4K scaling, far-away noise rejected by auto-detect) and localized name maps.
+- **Automated core tests**: `71` unit tests + `3` integration tests (`cargo test -p poe-core`) cover config validation/atomic writes (including telemetry default-on/migration and the overlay names default-off migration), URL allowlists, updater metadata checks (bad hosts, missing digest/size, tampered bytes, wrong size), price matching guards, session logic, planner logic, OCR row/region parser fixtures (scrolled list, closed panel, missing row, 4K scaling, far-away noise rejected by auto-detect) and localized name maps.
 - **Runtime release checks** (packaged installer build, WebView2 with remote debugging):
   - navigation guard: `location.href = "https://example.com"` is blocked (page stays local) and `window.open("https://example.com")` returns `null` / opens nothing;
   - `window.__TAURI__` is `undefined` in main, overlay, debug and select pages; only the minimal API bundle is present;
@@ -187,18 +187,19 @@ Security was checked both statically and at runtime (dev builds and the packaged
   - updater check returns clean data and does not offer older releases; signature files (`.sig`) are not used;
   - selecting a region on a secondary monitor and on a portrait monitor with negative coordinates (physical `-900,100`) works; overlay is placed at `region.x + region.width` with 420 CSS px width at 100% and 125% DPI;
   - live OCR on a real Expedition panel: 7 rows priced correctly (alloys + Orb of Alchemy, stack `2x Runic Alloy` with unit and total), session counted 7 drops / 8 units; overlay aligned row by row;
-  - telemetry opt-in: new installs and migrated 2.0.0/2.0.1 configs start with `telemetry:false` (`telemetryConsent:1`), so no event is queued and `analytics-state.json` is not created; toggling in **Options → Privacy** persists and shows the localized status message;
+  - telemetry default-on (opt-out): fresh installs start with `telemetry:true` (`telemetryConsent:1`), the checkbox is checked and `analytics-state.json` is created; old configs without `telemetryConsent` keep their stored choice (explicit opt-outs stay off); unticking in **Options → Privacy** writes `telemetry:false` and stops collection, with the localized status message;
+  - overlay item names: fresh installs and migrated old configs start with `hideNames:true` / `namesDefaultOff:true` ("Names: OFF"); every broadcast `scan` payload carries `hideNames`, the overlay ignores payloads without it or with OCR errors, and rendering with `hideNames:true` produces zero `.name` spans (verified live with remote debugging);
   - build hardening: the release binary contains zero `C:\Users\<user>` / cargo registry paths (remapped) and has Control Flow Guard enabled (`GUARD_CF`, function table populated).
 - **Not yet done**: the binaries are not code-signed (a certificate is pending), so Windows SmartScreen may show a warning on first run. You can always build from source.
 
 ### Privacy
 
-> **Off by default. If enabled, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it on or off anytime in Options → Privacy.**
+> **On by default. We send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it off anytime in Options → Privacy.**
 
 - Anonymous usage stats go through [Aptabase](https://aptabase.com) (open-source, EU servers), sent only from the Rust backend: `app_started`, `first_run`, `app_updated`, `update_started`, `overlay_toggled`, `rune_overlay_toggled`, plus app version, OS, locale, WebView2 version and a random in-memory session id. Aptabase adds its own SDK version.
 - No personal data, no game data, no OCR content, no item names, no league or screen region are sent. The renderer has no `aptabase` permission, so pages cannot send arbitrary events.
-- Opt-in: **Options → Privacy → “Send anonymous usage statistics”** (off by default). When off, nothing is sent and no `analytics-state.json` is written. Events already queued while it was on are flushed before disabling.
-- Migration: configs from 2.0.0/2.0.1 (telemetry was on by default, without `telemetryConsent`) are reset to `telemetry:false` on first launch; only an explicit toggle enables it again.
+- Opt-out: **Options → Privacy → “Send anonymous usage statistics”** (on by default, so the project can see how many users it has). Unticking writes `telemetry:false`; from then on nothing is sent or queued and no `analytics-state.json` is written. Events already queued while it was on are flushed before disabling.
+- Migration: configs from 2.0.0/2.0.1 (which had no `telemetryConsent` field) keep their stored `telemetry` value and get `telemetryConsent:1` — an explicit opt-out stays off, everyone else stays on.
 - GitHub release download counts remain the only "downloads" metric; Aptabase reports active users, versions and the events above (see [CHANGELOG.md](CHANGELOG.md)).
 
 ---
@@ -222,7 +223,7 @@ For Russian, Japanese, Korean and Thai, install the matching Windows OCR languag
 - **OCR**: `Windows.Media.Ocr` via the `windows` crate (no PowerShell, no external process).
 - **Screen capture**: Win32 GDI in-process (no `desktopCapturer`, no helper process).
 - **Prices**: poe.ninja public API (6 categories in parallel), cached with rates, offline snapshot.
-- **Analytics**: `tauri-plugin-aptabase` (Rust-only events) with opt-in.
+- **Analytics**: `tauri-plugin-aptabase` (Rust-only events) with opt-out (on by default).
 - **Bundle**: single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`; `npm run build` (`tools/tauri-build.js`) adds `--remap-path-prefix` (no local usernames/cargo paths in the binary), `-C control-flow-guard` (CFG) and `/d1trimfile` for C dependencies.
 
 ### Project layout
@@ -241,7 +242,7 @@ Requirements: Rust (stable MSVC), Visual Studio Build Tools 2022 (C++ workload),
 
 ```powershell
 npm install
-npm run test:core      # 70 unit + 3 integration tests (cargo test -p poe-core)
+npm run test:core      # 71 unit + 3 integration tests (cargo test -p poe-core)
 npm run build:shim     # rebuild src/tauri-api.bundle.js after editing src/tauri-api-entry.js
 npm run dev            # dev build (frontend served on http://127.0.0.1:1430)
 npm run build          # release build + NSIS installer in src-tauri/target/release/bundle/nsis

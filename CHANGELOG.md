@@ -7,6 +7,14 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
 ## [2.0.1] - 2026-12-19
 
 ### Fixed
+- **Overlay item names reappearing even when Names was OFF.** Tauri's `emit` delivers an event to every
+  window and the JS listeners are registered with target `Any`, so the raw main-window `scan` payload
+  (which lacked `hideNames`) also reached the overlay whenever the overlay's deduplicated update was
+  skipped (same rows on the next 3 s scan) or the scan failed - and the overlay rendered names again
+  (a failed scan could also clear the bars). `broadcast` now enriches every payload with `hideNames` and
+  `minDivine`, and the overlay ignores payloads without `hideNames` or with OCR errors.
+  **Item names now default to OFF** (`hide_names: true`); existing configs are migrated once
+  (`namesDefaultOff`) so the app starts with names hidden, and re-enabling Names still persists.
 - **Overlay bars drifting lower again when Windows display scaling changed while the app was running.**
   Overlay window sizing/scale now uses the live Win32 `GetDpiForMonitor` value for the overlay's monitor
   (not Tauri's cached `scale_factor()`, which can stay stale at 1.0), and the overlay renderer converts
@@ -39,9 +47,11 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   larger grows it back — the layout never reflows/wraps and the menus stay exactly in place (also verified
   with longer locales such as German). Scaling is limited to a **minimum of 85%** (minimum window inner
   size 1122×646), so buttons/menus stay readable instead of becoming tiny. In-game overlays are unchanged.
-- **Telemetry is now opt-in (off by default).** New installs and configs migrated from 2.0.0/2.0.1 start
-  with `telemetry:false` (`telemetryConsent:1`); nothing is sent unless the user enables
-  **Options → Privacy → Send anonymous usage statistics**. Localized descriptions updated in all 10 languages.
+- **Telemetry is on by default (opt-out).** Fresh installs start with `telemetry:true` (`telemetryConsent:1`),
+  so **Options → Privacy → Send anonymous usage statistics** is checked and the project can see how many
+  users it has. Unticking stops collection (`telemetry:false`); configs from 2.0.0/2.0.1 without
+  `telemetryConsent` keep their stored choice (explicit opt-outs stay off) and get `telemetryConsent:1`.
+  Localized descriptions updated in all 10 languages.
 - **CSP without `'unsafe-inline'`.** `style-src 'self'` only; Tauri injects per-load random nonces into
   every `<style>` block. Overlay/rune bars are positioned through the CSSOM (`element.style.top`) and
   sparkline colors moved to CSS classes.
@@ -52,9 +62,11 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   retries (stale retries respect the backoff); the manual Refresh button is debounced to 5 seconds.
 - Local debug log no longer includes the config path/username; it remains local-only (no OCR text).
 ### Tests
-- New core tests: auto-detect with far-away explicit noise vs known rewards; telemetry opt-in migration
-  (old configs reset to off, explicit opt-in preserved) — 70 unit + 3 integration tests.
-- Fixes the auto-detect false-positive where rows were detected far from the panel title.
+- New core tests: auto-detect with far-away explicit noise vs known rewards; telemetry default-on (new
+  installs on, old explicit opt-out preserved); overlay names default-off with one-time migration -
+  71 unit + 3 integration tests.
+- Fixes: overlay names reappearing when Names was OFF, overlay bars drifting after display-scaling
+  changes, and the auto-detect false-positive where rows were detected far from the panel title.
 
 ## [2.0.0] - 2026-12-19
 

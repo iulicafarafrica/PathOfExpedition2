@@ -177,11 +177,21 @@ pub fn broadcast(app: &AppHandle, state: &AppState, r: &Value) {
     if !has_err && r.get("rows").is_some() {
         lock(&state.rt).last_scan_payload = Some(r.clone());
     }
-    if let Some(w) = app.get_webview_window("main") {
-        let _ = w.emit("scan", r.clone());
+    // Emitter::emit trimite catre TOATE ferestrele, iar ascultatorii din JS sunt inregistrati
+    // cu target "Any": evenimentul brut ajunge deci si in overlay, nu doar in fereastra principala.
+    // Fara hideNames/minDivine in el, overlay-ul redesena barele cu numele afisate ori de cate ori
+    // send_overlay nu mai trimitea si evenimentul complet (semnatura neschimbata / eroare de scan).
+    let mut ev = r.clone();
+    if let Some(o) = ev.as_object_mut() {
+        let cfg = lock(&state.config);
+        o.insert("hideNames".into(), json!(cfg.hide_names));
+        o.insert("minDivine".into(), json!(cfg.min_divine));
     }
-    // fereastra overlay primeste doar "scan" (ca in Electron: sendOverlay)
-    send_overlay(app, state, Some(r.clone()));
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.emit("scan", ev.clone());
+    }
+    // fereastra overlay primeste "scan" complet (cu scale/hideNames/minDivine) via send_overlay
+    send_overlay(app, state, Some(ev));
 }
 
 /// Trimite frame-ul curent catre overlay-ul de preturi si redimensioneaza fereastra.

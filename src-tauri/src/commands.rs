@@ -51,9 +51,9 @@ fn telemetry_on(state: &AppState) -> bool {
     lock(&state.config).telemetry
 }
 
-/// Opt-in/opt-out pentru statisticile anonime (Aptabase). Implicit OPRIT (opt-in): porneste doar
-/// cand utilizatorul bifeaza explicit optiunea. Cand se dezactiveaza, flush-uim ce era deja in coada
-/// (colectat cat timp optiunea era pornita), apoi nu mai trimitem nimic.
+/// Opt-out pentru statisticile anonime (Aptabase). Implicit PORNIT: se trimit doar evenimente
+/// anonime din backend (fara date personale, fara continut de joc). Cand utilizatorul scoate
+/// bifa, flush-uim ce era deja in coada, apoi nu mai trimitem nimic.
 #[tauri::command]
 pub fn set_telemetry(on: bool, app: AppHandle, state: State<'_, AppState>) -> Value {
     if !on && telemetry_on(&state) {

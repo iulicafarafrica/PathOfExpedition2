@@ -91,6 +91,12 @@ I18N.live(() => { I18N.apply(document); render(lastData); });
 window.api.getConfig().then((c) => FontUI.apply((c && c.font) || FontUI.DEFAULT)).catch(() => {});
 window.api.onFont((f) => FontUI.apply(f));
 
-// acelasi canal "scan" ca fereastra principala (preload expune onScan)
+// acelasi canal "scan" ca fereastra principala (preload expune onScan).
+// Evenimentele sunt globale (orice fereastra le primeste), deci ignoram payloadele fara
+// hideNames (nu sunt pentru overlay) si erorile de scan (pastram ultimele bare afisate).
 let lastData = null;
-window.api.onScan((d) => { lastData = d; render(d); });
+window.api.onScan((d) => {
+  if (!d || d.error) return;
+  if (!Object.prototype.hasOwnProperty.call(d, "hideNames")) return;
+  lastData = d; render(d);
+});

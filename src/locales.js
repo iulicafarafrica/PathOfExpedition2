@@ -104,7 +104,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Send anonymous usage statistics",
 
-    "opt.telemetryTitle": "Off by default. If enabled, we send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it on or off anytime in Options → Privacy.",
+    "opt.telemetryTitle": "On by default. Untick to stop sending a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can change this anytime in Options → Privacy.",
 
     "status.telemetryOn": "Anonymous statistics enabled",
 
@@ -344,7 +344,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Anonieme gebruiksstatistieken verzenden",
 
-    "opt.telemetryTitle": "Standaard uit. Als je het inschakelt, sturen we een paar anonieme statistieken: appversie, besturingssysteem en taal. Geen persoonlijke gegevens en niets over je game. Je kunt het altijd aan- of uitzetten via Options → Privacy.",
+    "opt.telemetryTitle": "Standaard aan. Vink uit om te stoppen met het verzenden van een paar anonieme statistieken: appversie, besturingssysteem en taal. Geen persoonlijke gegevens en niets over je game. Je kunt dit altijd wijzigen via Options → Privacy.",
 
     "status.telemetryOn": "Anonieme statistieken ingeschakeld",
 
@@ -584,7 +584,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Anonyme Nutzungsstatistiken senden",
 
-    "opt.telemetryTitle": "Standardmäßig aus. Wenn du es aktivierst, senden wir ein paar anonyme Statistiken: App-Version, Betriebssystem und Sprache. Keine persönlichen Daten und nichts über dein Spiel. Du kannst es jederzeit unter Options → Privacy ein- oder ausschalten.",
+    "opt.telemetryTitle": "Standardmäßig an. Hake ab, um keine anonymen Statistiken mehr zu senden: App-Version, Betriebssystem und Sprache. Keine persönlichen Daten und nichts über dein Spiel. Jederzeit änderbar unter Options → Privacy.",
 
     "status.telemetryOn": "Anonyme Statistiken aktiviert",
 
@@ -824,7 +824,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Envoyer des statistiques d'utilisation anonymes",
 
-    "opt.telemetryTitle": "Désactivé par défaut. Si vous l'activez, nous envoyons quelques statistiques anonymes : version de l'application, système d'exploitation et langue. Aucune donnée personnelle et rien sur votre jeu. Vous pouvez l'activer ou le désactiver à tout moment dans Options → Privacy.",
+    "opt.telemetryTitle": "Activé par défaut. Décochez pour arrêter l'envoi de quelques statistiques anonymes : version de l'application, système d'exploitation et langue. Aucune donnée personnelle et rien sur votre jeu. Modifiable à tout moment dans Options → Privacy.",
 
     "status.telemetryOn": "Statistiques anonymes activées",
 
@@ -1064,7 +1064,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Enviar estadísticas de uso anónimas",
 
-    "opt.telemetryTitle": "Desactivado por defecto. Si lo activas, enviamos algunas estadísticas anónimas: versión de la aplicación, sistema operativo e idioma. Sin datos personales y nada sobre tu juego. Puedes activarlo o desactivarlo en cualquier momento en Options → Privacy.",
+    "opt.telemetryTitle": "Activado por defecto. Desmarca para dejar de enviar algunas estadísticas anónimas: versión de la aplicación, sistema operativo e idioma. Sin datos personales y nada sobre tu juego. Puedes cambiarlo en cualquier momento en Options → Privacy.",
 
     "status.telemetryOn": "Estadísticas anónimas activadas",
 
@@ -1304,7 +1304,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Enviar estatísticas de uso anônimas",
 
-    "opt.telemetryTitle": "Desativado por padrão. Se você ativar, enviamos algumas estatísticas anônimas: versão do aplicativo, sistema operacional e idioma. Sem dados pessoais e nada sobre o seu jogo. Você pode ativar ou desativar isso a qualquer momento em Options → Privacy.",
+    "opt.telemetryTitle": "Ativado por padrão. Desmarque para parar de enviar algumas estatísticas anônimas: versão do aplicativo, sistema operacional e idioma. Sem dados pessoais e nada sobre o seu jogo. Você pode alterar isso a qualquer momento em Options → Privacy.",
 
     "status.telemetryOn": "Estatísticas anônimas ativadas",
 
@@ -1544,7 +1544,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "Отправлять анонимную статистику использования",
 
-    "opt.telemetryTitle": "По умолчанию выключено. Если включить, мы отправляем немного анонимной статистики: версию приложения, операционную систему и язык. Никаких личных данных и ничего о вашей игре. Включить или отключить можно в любой момент в Options → Privacy.",
+    "opt.telemetryTitle": "Включено по умолчанию. Снимите галочку, чтобы прекратить отправку нескольких анонимных статистик: версия приложения, операционная система и язык. Никаких персональных данных и ничего о вашей игре. Можно изменить в любой момент в Options → Privacy.",
 
     "status.telemetryOn": "Анонимная статистика включена",
 
@@ -1784,7 +1784,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "匿名の使用統計を送信する",
 
-    "opt.telemetryTitle": "既定ではオフです。有効にすると、アプリのバージョン、オペレーティングシステム、言語といった匿名の統計を少数送信します。個人データやゲームに関する情報は含まれません。Options → Privacy からいつでもオン/オフにできます。",
+    "opt.telemetryTitle": "既定でオンです。チェックを外すと、アプリのバージョン・OS・言語といった匿名の統計の送信を停止します。個人データやゲームの内容は送信しません。Options → Privacy でいつでも変更できます。",
 
     "status.telemetryOn": "匿名統計を有効にしました",
 
@@ -2024,7 +2024,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "익명 사용 통계 보내기",
 
-    "opt.telemetryTitle": "기본적으로 꺼져 있습니다. 활성화하면 앱 버전, 운영체제, 언어 등 익명 통계 몇 가지를 보냅니다. 개인 데이터나 게임에 관한 정보는 전혀 포함되지 않습니다. Options → Privacy에서 언제든 켜거나 끌 수 있습니다.",
+    "opt.telemetryTitle": "기본적으로 켜져 있습니다. 체크를 해제하면 앱 버전, 운영 체제, 언어 등 익명 통계 전송을 중지합니다. 개인 데이터나 게임 정보는 전송하지 않습니다. Options → Privacy에서 언제든 변경할 수 있습니다.",
 
     "status.telemetryOn": "익명 통계가 활성화되었습니다",
 
@@ -2264,7 +2264,7 @@ window.I18N_LOCALES = {
 
     "opt.telemetry": "ส่งสถิติการใช้งานแบบไม่ระบุตัวตน",
 
-    "opt.telemetryTitle": "ปิดเป็นค่าเริ่มต้น หากเปิดใช้งาน เราจะส่งสถิติแบบไม่ระบุตัวตนเพียงเล็กน้อย: เวอร์ชันแอป ระบบปฏิบัติการ และภาษา ไม่มีข้อมูลส่วนตัวและไม่มีข้อมูลเกี่ยวกับเกมของคุณ เปิดหรือปิดได้ทุกเมื่อที่ Options → Privacy",
+    "opt.telemetryTitle": "เปิดเป็นค่าเริ่มต้น ยกเลิกการเลือกเพื่อหยุดส่งสถิติแบบไม่ระบุตัวตน: เวอร์ชันแอป ระบบปฏิบัติการ และภาษา ไม่มีข้อมูลส่วนบุคคลและไม่มีข้อมูลเกี่ยวกับเกมของคุณ เปลี่ยนได้ทุกเมื่อใน Options → Privacy",
 
     "status.telemetryOn": "เปิดใช้สถิติแบบไม่ระบุตัวตนแล้ว",
 
