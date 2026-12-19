@@ -1,38 +1,38 @@
 <div align="center">
 
-# Path of Expedition
+<img src="docs/logo.png" alt="Path of Expedition" width="640">
 
 ### Live Expedition loot pricing + Runeshape planner for **Path of Exile 2**
 
-Price your Expedition drops while you run. Plan your Runeshape combos. Never alt-tab again.
+*Price your Expedition drops while you run. Plan your Runeshape combos. Never alt-tab again.*
 
 [![Latest release](https://img.shields.io/github/v/release/iulicafarafrica/PathOfExpedition2?style=for-the-badge&color=c9a227&label=Download)](https://github.com/iulicafarafrica/PathOfExpedition2/releases)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=for-the-badge&logo=windows&logoColor=white)](#quick-start)
 [![License](https://img.shields.io/badge/License-MIT-2ea043?style=for-the-badge)](LICENSE)
-[![Rust + Tauri](https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-dea584?style=for-the-badge&logo=rust&logoColor=white)](#tech)
+[![Rust + Tauri](https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-dea584?style=for-the-badge&logo=rust&logoColor=white)](#for-developers)
 [![Prices](https://img.shields.io/badge/Prices-poe.ninja-8b5cf6?style=for-the-badge)](https://poe.ninja)
 
-**2.0.0 is a major rewrite in Rust + Tauri 2.** Same features, same overlay, same planner — in a
-~3 MB installer instead of ~94 MB, with the OCR running natively inside the app.
+**[Quick start](#quick-start)** · **[Features](#features)** · **[In-game tools](#in-game-tools)** · **[Troubleshooting](#troubleshooting)** · **[Privacy & security](#privacy--security)** · **[Build](#for-developers)**
 
 </div>
 
-## Screenshots
+> [!NOTE]
+> **2.0.0 is a major rewrite in Rust + Tauri 2.** Same features, same overlay, same planner — in a ~3 MB installer instead of ~94 MB, with the OCR running natively inside the app.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/overlay.jpeg" alt="In-game price overlay"><br><em>Live poe.ninja prices drawn straight over your Runeshape panel.</em></td>
-<td width="50%"><img src="docs/screenshots/window.png" alt="The app window"><br><em>Prefer a normal window? Same price list, with icons, value tiers and a running total.</em></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/rune-planner.png" alt="Rune Planner tab"><br><em>Pick your runes and see the exact recipe, what it can extend to and the jackpots to chase.</em></td>
-<td width="50%"><img src="docs/screenshots/all-combos.png" alt="All Combos tab"><br><em>All 324 combinations with category, danger level and price snapshot.</em></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/rune-overlay.jpeg" alt="Rune overlay in game"><br><em>The rune overlay next to the Runeshape panel: danger, reward, spread advice and chase progress for every row.</em></td>
-<td width="50%"></td>
-</tr>
-</table>
+---
+
+## Table of contents
+
+- [What is this?](#what-is-this)
+- [Screenshots](#screenshots)
+- [Quick start](#quick-start)
+- [Features](#features)
+- [In-game tools](#in-game-tools)
+- [Troubleshooting](#troubleshooting)
+- [Privacy & security](#privacy--security)
+- [How the OCR works](#how-the-ocr-works)
+- [For developers](#for-developers)
+- [Changelog & license](#changelog--license)
 
 ---
 
@@ -53,10 +53,28 @@ It also ships with the full Runeshape rune database (**33 runes, 324 combination
 
 ---
 
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/overlay.jpeg" alt="In-game price overlay"><br><em>Live poe.ninja prices drawn straight over your Runeshape panel.</em></td>
+<td width="50%"><img src="docs/screenshots/window.png" alt="The app window"><br><em>Prefer a normal window? Same price list, with icons, value tiers and a running total.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/rune-planner.png" alt="Rune Planner tab"><br><em>Pick your runes and see the exact recipe, what it can extend to and the jackpots to chase.</em></td>
+<td width="50%"><img src="docs/screenshots/all-combos.png" alt="All Combos tab"><br><em>All 324 combinations with category, danger level and price snapshot.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/rune-overlay.jpeg" alt="Rune overlay in game"><br><em>The rune overlay next to the Runeshape panel: danger, reward, spread advice and chase progress for every row.</em></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+---
+
 ## Quick start
 
-1. **Download** the latest installer from [Releases](https://github.com/iulicafarafrica/PathOfExpedition2/releases):
-   `Path of Expedition_<version>_x64-setup.exe` (about **3 MB**). No admin rights needed — it installs for the current user.
+1. **Download** the latest installer from [Releases](https://github.com/iulicafarafrica/PathOfExpedition2/releases): `Path of Expedition_<version>_x64-setup.exe` (about **3 MB**). No admin rights needed — it installs for the current user.
 2. **Launch it** and pick your **league** from the dropdown.
 3. The app already knows your game's language (**Language → Auto**) and opens in it. Change it under **⚙ → Language** if you prefer a different UI language.
 4. In-game, open the **Runeshape Combinations** panel.
@@ -137,7 +155,9 @@ Your region and league are saved. If you move the game window, re-select the reg
 
 ---
 
-## Price overlay
+## In-game tools
+
+### Price overlay
 
 - Transparent, always on top, **click-through** — the game keeps mouse and keyboard focus.
 - Placed in the free strip to the right of your selected region; nothing is drawn over the reward list itself.
@@ -145,14 +165,14 @@ Your region and league are saved. If you move the game window, re-select the reg
 - A small legend appears at the bottom of the overlay whenever rows are shown; a subtle warning appears when OCR seems to have skipped a row (gap in vertical spacing).
 - Because it sits outside the OCR region, it can be captured normally with Snipping Tool, Print Screen or OBS.
 
-## Rune Planner
+### Rune Planner
 
 - **Rune Planner** tab: click the runes shown in the Runeshape panel to see the exact recipe, recipes your runes can extend to, and whether a rune is worth spreading (`good`) or avoiding (`bad`).
 - **All Combos** tab: browse all 324 recipes by category, danger level, reward value and static value snapshot.
 - **Chase list**: Mirror of Kalandra, 10x Divine Orb and permanent Boons, with progress hints.
 - **Read runes from screen**: select the rune icon region once (`Set rune region`), then **Read runes** detects the runes in that region using bundled rune art (template matching, done locally in the WebView).
 
-## Rune overlay
+### Rune overlay
 
 - Open with **Rune overlay** in the Rune Planner tab; it sits in the strip to the right of your rune region, click-through like the price overlay.
 - Shows **DANGER**, the reward, what to spread, and chase progress for every detected row.
@@ -160,9 +180,39 @@ Your region and league are saved. If you move the game window, re-select the reg
 
 ---
 
-## Security & privacy
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| **Overlay doesn't appear / prices stay empty** | Make sure the Runeshape panel is open and the region covers the reward list. Use **Test region** to see what OCR reads and **Auto-detect** to reset the region. |
+| **Wrong language / no prices in RU, JA, KO or TH** | Install that language's Windows OCR pack and set **Game language** to match (or leave it on Auto). |
+| **Exclusive fullscreen** | Switch the game to borderless windowed; GDI capture cannot read exclusive fullscreen. |
+| **Overlay is misplaced after moving the game** | Select the region again or re-run **Auto-detect**. |
+| **SmartScreen warning** | Builds are not code-signed yet; choose *More info → Run anyway*, or build from source. |
+
+**Found a bug or something looks wrong?** Please [open an issue](https://github.com/iulicafarafrica/PathOfExpedition2/issues) and include: app version (footer), Windows version, what you did to trigger it, and — if relevant — the OCR lines from **⚙ → Debug**. Screenshots of the panel help a lot.
+
+---
+
+## Privacy & security
+
+### Privacy
+
+> **On by default. We send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it off anytime in Options → Privacy.**
+
+- Anonymous usage stats go through [Aptabase](https://aptabase.com) (open-source, EU servers), sent only from the Rust backend: `app_started`, `first_run`, `app_updated`, `update_started`, `overlay_toggled`, `rune_overlay_toggled`, plus app version, OS, locale, WebView2 version and a random in-memory session id. Aptabase adds its own SDK version.
+- No personal data, no game data, no OCR content, no item names, no league or screen region are sent. The renderer has no `aptabase` permission, so pages cannot send arbitrary events.
+- **Opt-out:** **Options → Privacy → “Send anonymous usage statistics”** (on by default, so the project can see how many users it has). Unticking writes `telemetry:false`; from then on nothing is sent or queued and no `analytics-state.json` is written. Events already queued while it was on are flushed before disabling.
+- **Migration:** configs from 2.0.0/2.0.1 (which had no `telemetryConsent` field) keep their stored `telemetry` value and get `telemetryConsent:1` — an explicit opt-out stays off, everyone else stays on.
+- GitHub release download counts remain the only "downloads" metric; Aptabase reports active users, versions and the events above (see [CHANGELOG.md](CHANGELOG.md)).
+
+> [!WARNING]
+> The binaries are **not code-signed** yet (a certificate is pending), so Windows SmartScreen may show a warning on first run. You can always build from source.
 
 ### How the app is hardened
+
+<details>
+<summary><b>Show the hardening details</b></summary>
 
 - **Least-privilege capabilities per window** (Tauri ACL): the main window only gets the app commands plus event listening; the price overlay can only read config and listen for overlay events; the rune overlay only reads config, planner data and rune frames; the debug window only reads config and debug logs; the region selector only has config, `region_selected`, drag and close. No `core:default` and no event `emit` in secondary windows.
 - **Renderer API surface removed**: `withGlobalTauri` is **off** — there is no `window.__TAURI__` object in any page. A tiny local bundle (`src/tauri-api.bundle.js`, built from `@tauri-apps/api`) exposes only `invoke`, `listen` and `getCurrentWindow`.
@@ -173,7 +223,12 @@ Your region and league are saved. If you move the game window, re-select the reg
 - **No PowerShell, no temp scripts**: OCR (`Windows.Media.Ocr`) and screen capture (Win32 GDI) run in-process in Rust. Screenshots are memory-only (never written to disk); the only temp file is a small rotating text debug log (`%TEMP%\xpc-debug.log`) with counts/coordinates only - no OCR text and no local paths/usernames.
 - **Atomic persistence** for config, session, price cache and analytics state; single-instance lock; debug window gated to its own capability.
 
+</details>
+
 ### Security tests & verification
+
+<details>
+<summary><b>Show the tests and verification results</b></summary>
 
 Security was checked both statically and at runtime (dev builds and the packaged release):
 
@@ -191,17 +246,8 @@ Security was checked both statically and at runtime (dev builds and the packaged
   - overlay item names: fresh installs and migrated old configs start with `hideNames:true` / `namesDefaultOff:true` ("Names: OFF"); every broadcast `scan` payload carries `hideNames`, the overlay ignores payloads without it or with OCR errors, and rendering with `hideNames:true` produces zero `.name` spans (verified live with remote debugging);
   - header logo: the old diamond + text mark is replaced by `src/img/logo.png` (720x260, transparent background and transparent banner interior), rendered 96 px high with the league · poe.ninja subtitle centered beneath; loaded without console errors and stays inside the header on parchment, dark and light themes at 1217x741 (no horizontal overflow);
   - build hardening: the release binary contains zero `C:\Users\<user>` / cargo registry paths (remapped) and has Control Flow Guard enabled (`GUARD_CF`, function table populated).
-- **Not yet done**: the binaries are not code-signed (a certificate is pending), so Windows SmartScreen may show a warning on first run. You can always build from source.
 
-### Privacy
-
-> **On by default. We send a few anonymous stats: app version, operating system and language. No personal data and nothing about your game. You can turn it off anytime in Options → Privacy.**
-
-- Anonymous usage stats go through [Aptabase](https://aptabase.com) (open-source, EU servers), sent only from the Rust backend: `app_started`, `first_run`, `app_updated`, `update_started`, `overlay_toggled`, `rune_overlay_toggled`, plus app version, OS, locale, WebView2 version and a random in-memory session id. Aptabase adds its own SDK version.
-- No personal data, no game data, no OCR content, no item names, no league or screen region are sent. The renderer has no `aptabase` permission, so pages cannot send arbitrary events.
-- Opt-out: **Options → Privacy → “Send anonymous usage statistics”** (on by default, so the project can see how many users it has). Unticking writes `telemetry:false`; from then on nothing is sent or queued and no `analytics-state.json` is written. Events already queued while it was on are flushed before disabling.
-- Migration: configs from 2.0.0/2.0.1 (which had no `telemetryConsent` field) keep their stored `telemetry` value and get `telemetryConsent:1` — an explicit opt-out stays off, everyone else stays on.
-- GitHub release download counts remain the only "downloads" metric; Aptabase reports active users, versions and the events above (see [CHANGELOG.md](CHANGELOG.md)).
+</details>
 
 ---
 
@@ -209,23 +255,29 @@ Security was checked both statically and at runtime (dev builds and the packaged
 
 Path of Expedition does **not** ship an OCR model and does not send screenshots anywhere:
 
-1. **Capture** — `Win32 GDI` (`BitBlt` from the desktop DC) grabs only the selected region, in physical pixels, directly in Rust (`src-tauri/src/screen.rs`); Auto-detect temporarily captures the monitor in memory to find the panel anchor. Screenshots are never written to disk or sent anywhere; the only local log is a small rotating text file (`%TEMP%\xpc-debug.log`) with counts/coordinates, no OCR text.
-2. **OCR** — the image is passed to **`Windows.Media.Ocr`** (the OCR engine included in Windows 10/11) through the `windows` crate, in-process (`src-tauri/src/ocr.rs`). The engine is created for the game language (`en-US`, `de-DE`, …), falls back to `en-US` and then to the user profile languages, and returns text lines with word bounding boxes.
-3. **Parse & match** — lines are trimmed, stack multipliers are extracted (`3x`, OCR-misread `IOX`/`l0x`, trailing `xN`), panel noise and chat lines are filtered, localized names are translated to English using the bundled trade-database maps, and prices are looked up with level/word-safe matching (`crates/core`).
+| Step | What happens |
+| --- | --- |
+| **1. Capture** | `Win32 GDI` (`BitBlt` from the desktop DC) grabs only the selected region, in physical pixels, directly in Rust (`src-tauri/src/screen.rs`). Auto-detect temporarily captures the monitor in memory to find the panel anchor. Screenshots are never written to disk or sent anywhere; the only local log is a small rotating text file (`%TEMP%\xpc-debug.log`) with counts/coordinates, no OCR text. |
+| **2. OCR** | The image is passed to **`Windows.Media.Ocr`** (the OCR engine included in Windows 10/11) through the `windows` crate, in-process (`src-tauri/src/ocr.rs`). The engine is created for the game language (`en-US`, `de-DE`, …), falls back to `en-US` and then to the user profile languages, and returns text lines with word bounding boxes. |
+| **3. Parse & match** | Lines are trimmed, stack multipliers are extracted (`3x`, OCR-misread `IOX`/`l0x`, trailing `xN`), panel noise and chat lines are filtered, localized names are translated to English using the bundled trade-database maps, and prices are looked up with level/word-safe matching (`crates/core`). |
 
 For Russian, Japanese, Korean and Thai, install the matching Windows OCR language pack; otherwise the app falls back to English and tells you.
 
 ---
 
-## Tech
+## For developers
 
-- **Rust** backend (`src-tauri/`, `crates/core/`) with **Tauri 2** (WebView2 on Windows).
-- **Frontend**: the same HTML/CSS/vanilla JS renderer as 1.x, unchanged visually; `src/tauri-shim.js` maps `window.api` onto Tauri commands using a small local API bundle.
-- **OCR**: `Windows.Media.Ocr` via the `windows` crate (no PowerShell, no external process).
-- **Screen capture**: Win32 GDI in-process (no `desktopCapturer`, no helper process).
-- **Prices**: poe.ninja public API (6 categories in parallel), cached with rates, offline snapshot.
-- **Analytics**: `tauri-plugin-aptabase` (Rust-only events) with opt-out (on by default).
-- **Bundle**: single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`; `npm run build` (`tools/tauri-build.js`) adds `--remap-path-prefix` (no local usernames/cargo paths in the binary), `-C control-flow-guard` (CFG) and `/d1trimfile` for C dependencies.
+### Tech stack
+
+| Area | Details |
+| --- | --- |
+| **Backend** | **Rust** (`src-tauri/`, `crates/core/`) with **Tauri 2** (WebView2 on Windows). |
+| **Frontend** | The same HTML/CSS/vanilla JS renderer as 1.x, unchanged visually; `src/tauri-shim.js` maps `window.api` onto Tauri commands using a small local API bundle. |
+| **OCR** | `Windows.Media.Ocr` via the `windows` crate (no PowerShell, no external process). |
+| **Screen capture** | Win32 GDI in-process (no `desktopCapturer`, no helper process). |
+| **Prices** | poe.ninja public API (6 categories in parallel), cached with rates, offline snapshot. |
+| **Analytics** | `tauri-plugin-aptabase` (Rust-only events) with opt-out (on by default). |
+| **Bundle** | Single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`; `npm run build` (`tools/tauri-build.js`) adds `--remap-path-prefix` (no local usernames/cargo paths in the binary), `-C control-flow-guard` (CFG) and `/d1trimfile` for C dependencies. |
 
 ### Project layout
 
@@ -234,44 +286,27 @@ crates/core/      pure Rust logic: config, text/prices, session, planner, rows/r
 src-tauri/        Tauri app: commands, scan pipeline, OCR, GDI capture, windows/overlays, log/debug
 src/              frontend (HTML/CSS/JS), locales, API bundle + tauri-shim.js
 tools/            release-stats.js (GitHub download counts), tauri-build.js (hardened release build)
-docs/             screenshots, release notes
+docs/             logo, screenshots, release notes
 ```
 
 ### Build from source (Windows)
 
-Requirements: Rust (stable MSVC), Visual Studio Build Tools 2022 (C++ workload), Node.js 22+, WebView2 runtime.
+**Requirements:** Rust (stable MSVC), Visual Studio Build Tools 2022 (C++ workload), Node.js 22+, WebView2 runtime.
 
 ```powershell
 npm install
-npm run test:core      # 71 unit + 3 integration tests (cargo test -p poe-core)
-npm run build:shim     # rebuild src/tauri-api.bundle.js after editing src/tauri-api-entry.js
-npm run dev            # dev build (frontend served on http://127.0.0.1:1430)
-npm run build          # release build + NSIS installer in src-tauri/target/release/bundle/nsis
+npm run test:core       # 71 unit + 3 integration tests (cargo test -p poe-core)
+npm run build:shim      # rebuild src/tauri-api.bundle.js after editing src/tauri-api-entry.js
+npm run dev             # dev build (frontend served on http://127.0.0.1:1430)
+npm run build           # release build + NSIS installer in src-tauri/target/release/bundle/nsis
 npm run stats:downloads # GitHub release download counts
 ```
 
-The installer is written to `src-tauri/target/release/bundle/nsis/Path of Expedition_<version>_x64-setup.exe`
-(and the bare executable to `src-tauri/target/release/path-of-expedition.exe`).
+The installer is written to `src-tauri/target/release/bundle/nsis/Path of Expedition_<version>_x64-setup.exe` (and the bare executable to `src-tauri/target/release/path-of-expedition.exe`).
 
 ---
 
-## Troubleshooting
+## Changelog & license
 
-- **Overlay doesn't appear / prices stay empty** — make sure the Runeshape panel is open and the region covers the reward list; use **Test region** to see what OCR reads and **Auto-detect** to reset the region.
-- **Wrong language / no prices in RU, JA, KO or TH** — install that language's Windows OCR pack and set **Game language** to match (or leave it on Auto).
-- **Exclusive fullscreen** — switch the game to borderless windowed; GDI capture cannot read exclusive fullscreen.
-- **Overlay is misplaced after moving the game** — select the region again or re-run **Auto-detect**.
-- **SmartScreen warning** — builds are not code-signed yet; choose *More info → Run anyway*, or build from source.
-- **Found a bug or something looks wrong?** Please **open an issue** at
-  [github.com/iulicafarafrica/PathOfExpedition2/issues](https://github.com/iulicafarafrica/PathOfExpedition2/issues)
-  and include: app version (footer), Windows version, what you did to trigger it, and — if relevant — the OCR lines from **⚙ → Debug**. Screenshots of the panel help a lot.
-
----
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) for the full 2.0.0 release notes. History up to 1.6.4 (Electron) is kept in the legacy changelog/branches.
-
-## License
-
-[MIT](LICENSE) © iulian.icb / nr5x.dev. Not affiliated with Grinding Gear Games or poe.ninja.
+- **Changelog:** see [CHANGELOG.md](CHANGELOG.md) for the full 2.0.0 release notes. History up to 1.6.4 (Electron) is kept in the legacy changelog/branches.
+- **License:** [MIT](LICENSE) © iulian.icb / nr5x.dev. Not affiliated with Grinding Gear Games or poe.ninja.
