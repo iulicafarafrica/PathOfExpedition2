@@ -8,6 +8,8 @@ use tauri::{AppHandle, Manager, PhysicalPosition, PhysicalSize, Url, WebviewUrl,
 
 pub const OVERLAY_STRIP: f64 = 420.0; // px DIP de banda libera in dreapta regiunii de preturi
 pub const RUNE_OVERLAY_STRIP: f64 = 430.0; // px DIP in dreapta regiunii de rune
+/// Zoom-ul ferestrei principale (butoane, meniuri, text mai mari); overlay-urile au zoom propriu 1.0.
+pub const MAIN_UI_ZOOM: f64 = 1.25;
 
 /// Best practice Tauri: fereastra poate naviga doar catre paginile noastre locale
 /// (aceeasi origine: `tauri://localhost` / `http://tauri.localhost` in release,
@@ -55,6 +57,8 @@ pub fn build_main(app: &AppHandle, bounds: Option<(i32, i32, u32, u32)>) -> Resu
         .on_new_window(|_url, _features| NewWindowResponse::Deny)
         .on_page_load(|w, payload| {
             if let PageLoadEvent::Finished = payload.event() {
+                // interfata principala la 125% (butoane, meniuri, lista mai mari); overlay-urile nu sunt afectate
+                let _ = w.set_zoom(MAIN_UI_ZOOM);
                 let _ = w.show();
             }
         })

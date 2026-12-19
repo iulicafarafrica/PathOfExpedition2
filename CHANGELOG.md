@@ -28,6 +28,8 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
   Version stays 2.0.1.
+- **Main window interface zoomed to 125%** (`MAIN_UI_ZOOM`): buttons, tabs, menus, options drawer, lists and
+  text are ~25% larger on 100% / 125% display scaling. Overlay windows are not affected (unchanged CSS sizes).
 ### Tests
 - New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
 - Fixes the auto-detect false-positive where rows were detected far from the panel title.
