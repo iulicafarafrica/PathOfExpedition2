@@ -4,6 +4,29 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
 
+## [2.0.1] - 2026-12-19
+
+### Fixed
+- **Overlay bars drifting down / misaligned after display scaling changes.** Overlay positions are now
+  converted from capture pixels to CSS pixels using the overlay window's real DPI (`scale_factor`) and
+  a fresh Win32 `GetDpiForMonitor` reading for the captured region, instead of a cached monitor scale.
+  Changing Windows display scaling (100% ↔ 125% ↔ 150%) or moving windows across monitors no longer
+  shifts the price bars progressively lower than the in-game rows.
+- **Legend covering the last price bars.** The overlay window now reserves 150 CSS px below the last row
+  (was 110), so the 4-line legend sits under the last bar instead of hiding the bottom reward rows.
+- **Price bars jittering / moving down slightly when hovering or clicking in-game.** Row Y positions are
+  stabilized between scans (same item within 20 physical px keeps its previous Y), rows are sorted top
+  to bottom, and the UI is no longer re-rendered when a scan returns identical rows/prices/session
+  (previously animated game frames caused a fresh OCR + re-render every 3 s even when nothing changed).
+- **Auto-detect producing a huge region and missing the panel.** Full-screen auto-detect now chains
+  explicit-quantity rows to the panel title (within 160 DIP) and always accepts known rewards from
+  `recipes.json`; far-away HUD/chat text like `3x ...` no longer stretches the region over the whole
+  screen (which led to "panel anchor missing" and no prices until the region was re-selected).
+
+### Tests
+- New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
+- Fixes the auto-detect false-positive where rows were detected far from the panel title.
+
 ## [2.0.0] - 2026-12-19
 
 **Major rewrite: the app is now built with Rust + Tauri 2 instead of Electron.**

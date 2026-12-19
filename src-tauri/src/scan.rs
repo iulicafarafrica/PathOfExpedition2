@@ -33,6 +33,13 @@ pub fn parse_region(v: &Value) -> Option<(i32, i32, i32, i32)> {
 }
 
 pub fn monitor_scale_at(app: &AppHandle, x: i32, y: i32) -> f64 {
+    // Win32 intai: GetDpiForMonitor intoarce DPI-ul curent chiar si dupa ce utilizatorul
+    // schimba scaling-ul Windows in timp ce aplicatia ruleaza (cache-ul Tauri poate fi vechi).
+    if let Some(sf) = screen::dpi_scale_at(x, y) {
+        if sf > 0.0 {
+            return sf;
+        }
+    }
     if let Ok(Some(m)) = app.monitor_from_point(x as f64, y as f64) {
         let sf = m.scale_factor();
         if sf > 0.0 {
@@ -193,7 +200,13 @@ pub fn send_overlay(app: &AppHandle, state: &AppState, r: Option<Value>) {
     };
     let cfg = lock(&state.config).clone();
     let region = cfg.region.as_ref().and_then(parse_region);
-    let mut k = lock(&state.rt).last_capture_k;
+    // Factorul de conversie fizic->CSS trebuie sa fie DPI-ul REAL al ferestrei overlay
+    // (CSS top = y_fizic / k). Daca luam o valoare veche (ex. dupa schimbarea scaling-ului
+    // Windows sau mutarea overlay-ului pe alt monitor), barele aluneca in jos proportional cu y.
+    let mut k = ow.scale_factor().unwrap_or(0.0);
+    if !(k > 0.0) {
+        k = lock(&state.rt).last_capture_k;
+    }
     if !(k > 0.0) {
         k = region.map(|(x, y, w, h)| monitor_scale_at(app, x + w / 2, y + h / 2)).unwrap_or(1.0);
     }
@@ -232,7 +245,8 @@ pub fn send_overlay(app: &AppHandle, state: &AppState, r: Option<Value>) {
         let max_h_phys = screen::work_area_at(bx + 10, by + 10)
             .map(|(_x, wy, _w, wh)| ((wy + wh - by) as f64).max(300.0 * kk))
             .unwrap_or(1200.0 * kk);
-        let h_css = (max_y / kk + 110.0).max(140.0).min(max_h_phys / kk);
+        // +150 CSS px sub ultimul rand: loc pentru legenda (4 linii) fara sa acopere ultima bara
+        let h_css = (max_y / kk + 150.0).max(140.0).min(max_h_phys / kk);
         let h_phys = (h_css * kk).round().max(1.0) as u32;
         let target_w = (win::OVERLAY_STRIP * kk).round().max(1.0) as u32;
         if let Ok(sz) = ow.inner_size() {
@@ -350,7 +364,31 @@ pub fn run_scan_sync(app: &AppHandle, state: &AppState, force: bool) -> Value {
     }
     let unchanged = r.get("unchanged").and_then(Value::as_bool).unwrap_or(false);
     if !unchanged {
-        broadcast(app, state, &r);
+        // nu re-trimitem catre UI daca tot ce se afiseaza e identic (aceleasi randuri, preturi, sesiune)
+        let sig = json!([
+            r.get("rows"),
+            r.get("pricesAt"),
+            r.get("pricesStale"),
+            r.get("pricesEmpty"),
+            r.get("rowWarning"),
+            r.get("panelMissing"),
+            r.get("error"),
+            r.get("errorKey"),
+            r.get("session"),
+        ])
+        .to_string();
+        let changed = {
+            let mut rt = lock(&state.rt);
+            if rt.last_broadcast_sig == sig {
+                false
+            } else {
+                rt.last_broadcast_sig = sig;
+                true
+            }
+        };
+        if changed {
+            broadcast(app, state, &r);
+        }
     }
     // Scroll rapid: cand randurile se schimba, mai facem un scan dupa ~700ms.
     let sig = {
@@ -509,6 +547,8 @@ fn do_scan(app: &AppHandle, state: &AppState, force: bool, ui_lang: &str, game_l
             let mut rt = lock(&state.rt);
             rt.panel_miss_count = 0;
             rt.last_rows = Vec::new();
+            rt.overlay_y.clear();
+            rt.last_broadcast_sig.clear();
             rt.last_scan_hash = if lang_changed { None } else { Some(shot.bgra.clone()) };
             rt.last_scan_lang = game_lang.clone();
             rt.last_scan_prices_at = prices_at_num;
@@ -526,7 +566,7 @@ fn do_scan(app: &AppHandle, state: &AppState, force: bool, ui_lang: &str, game_l
     lock(&state.rt).panel_miss_count = 0;
 
     let parsed = rows::parse_lines(&lines);
-    let kept: Vec<Value> = {
+    let mut kept: Vec<Value> = {
         let pc = lock(&state.prices);
         let mut kept = Vec::new();
         let mut filtered = 0usize;
@@ -552,6 +592,42 @@ fn do_scan(app: &AppHandle, state: &AppState, force: bool, ui_lang: &str, game_l
         ));
         kept
     };
+    // Ordine stabila sus->jos (dupa Y), apoi suprimam jitter-ul mic de Y (hover/click in joc sau
+    // fluctuatii OCR): daca acelasi rand are in scanul anterior o pozitie la <= 20 px fizici,
+    // pastram pozitia veche. Asa barele overlay-ului nu mai aluneca la fiecare miscare a mouse-ului.
+    kept.sort_by(|a, b| {
+        let ya = a.get("y").and_then(Value::as_f64).unwrap_or(0.0);
+        let yb = b.get("y").and_then(Value::as_f64).unwrap_or(0.0);
+        ya.partial_cmp(&yb).unwrap_or(std::cmp::Ordering::Equal)
+    });
+    {
+        let mut rt = lock(&state.rt);
+        let prev = std::mem::take(&mut rt.overlay_y);
+        let mut next: std::collections::HashMap<String, f64> = std::collections::HashMap::new();
+        let mut occ: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+        for r in kept.iter_mut() {
+            let base = r
+                .get("matchedName")
+                .and_then(Value::as_str)
+                .filter(|s| !s.is_empty())
+                .or_else(|| r.get("name").and_then(Value::as_str))
+                .unwrap_or("")
+                .to_string();
+            let n = occ.entry(base.clone()).or_insert(0);
+            *n += 1;
+            let key = format!("{base}#{n}");
+            let y = r.get("y").and_then(Value::as_f64).unwrap_or(0.0);
+            let stable = match prev.get(&key) {
+                Some(py) if (y - *py).abs() <= 20.0 => *py,
+                _ => y,
+            };
+            next.insert(key, stable);
+            if let Some(o) = r.as_object_mut() {
+                o.insert("y".into(), json!(stable));
+            }
+        }
+        rt.overlay_y = next;
+    }
 
     let ys: Vec<f64> = kept.iter().map(|r| r.get("y").and_then(Value::as_f64).unwrap_or(0.0)).collect();
     let gap = rows::find_row_gaps(&ys, sf);

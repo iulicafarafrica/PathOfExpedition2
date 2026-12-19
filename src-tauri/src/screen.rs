@@ -198,6 +198,25 @@ pub fn game_window_rect() -> Option<(i32, i32, i32, i32)> {
     data.best
 }
 
+/// DPI-ul real (actualizat la schimbarea scaling-ului Windows) al monitorului care contine punctul dat.
+/// Intoarce factorul fizic/CSS (ex. 1.25 pentru 125%).
+pub fn dpi_scale_at(x: i32, y: i32) -> Option<f64> {
+    use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
+    unsafe {
+        let hmon = MonitorFromPoint(POINT { x, y }, MONITOR_DEFAULTTONEAREST);
+        if hmon.0.is_null() {
+            return None;
+        }
+        let mut dx: u32 = 0;
+        let mut dy: u32 = 0;
+        if GetDpiForMonitor(hmon, MDT_EFFECTIVE_DPI, &mut dx, &mut dy).is_ok() && dx > 0 {
+            Some(dx as f64 / 96.0)
+        } else {
+            None
+        }
+    }
+}
+
 /// Work area (fara taskbar) a monitorului care contine punctul dat, in pixeli fizici.
 pub fn work_area_at(x: i32, y: i32) -> Option<(i32, i32, i32, i32)> {
     unsafe {

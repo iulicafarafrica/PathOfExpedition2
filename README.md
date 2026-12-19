@@ -178,7 +178,7 @@ Your region and league are saved. If you move the game window, re-select the reg
 Security was checked both statically and at runtime (dev builds and the packaged release):
 
 - **External audit follow-up (13 findings on 1.6.2)** was verified line by line. The hardening from Electron 1.6.4 (fuses, IPC sender validation + per-window preload, deny permission handlers, CSP directives, atomic writes, `-EncodedCommand` PowerShell, private update staging) is either carried over in Rust or eliminated by design: Tauri has no Electron fuses or Node runtime, no IPC exposed beyond per-window capabilities, and no PowerShell/temp scripts at all.
-- **Automated core tests**: `68` unit tests + `3` integration tests (`cargo test -p poe-core`) cover config validation/atomic writes, URL allowlists, updater metadata checks (bad hosts, missing digest/size, tampered bytes, wrong size), price matching guards, session logic, planner logic, OCR row/region parser fixtures (scrolled list, closed panel, missing row, 4K scaling) and localized name maps.
+- **Automated core tests**: `69` unit tests + `3` integration tests (`cargo test -p poe-core`) cover config validation/atomic writes, URL allowlists, updater metadata checks (bad hosts, missing digest/size, tampered bytes, wrong size), price matching guards, session logic, planner logic, OCR row/region parser fixtures (scrolled list, closed panel, missing row, 4K scaling, far-away noise rejected by auto-detect) and localized name maps.
 - **Runtime release checks** (packaged installer build, WebView2 with remote debugging):
   - navigation guard: `location.href = "https://example.com"` is blocked (page stays local) and `window.open("https://example.com")` returns `null` / opens nothing;
   - `window.__TAURI__` is `undefined` in main, overlay, debug and select pages; only the minimal API bundle is present;
@@ -239,7 +239,7 @@ Requirements: Rust (stable MSVC), Visual Studio Build Tools 2022 (C++ workload),
 
 ```powershell
 npm install
-npm run test:core      # 68 unit + 3 integration tests (cargo test -p poe-core)
+npm run test:core      # 69 unit + 3 integration tests (cargo test -p poe-core)
 npm run build:shim     # rebuild src/tauri-api.bundle.js after editing src/tauri-api-entry.js
 npm run dev            # dev build (frontend served on http://127.0.0.1:1430)
 npm run build          # release build + NSIS installer in src-tauri/target/release/bundle/nsis

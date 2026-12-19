@@ -581,7 +581,12 @@ pub async fn toggle_overlay(on: bool, app: AppHandle, state: State<'_, AppState>
             let _ = app.track_event("overlay_toggled", Some(json!({ "on": "false" })));
         }
         windows::close_overlay(&app, "overlay");
-        lock(&state.rt).last_overlay_sig.clear();
+        {
+            let mut rt = lock(&state.rt);
+            rt.last_overlay_sig.clear();
+            rt.overlay_y.clear();
+            rt.last_broadcast_sig.clear();
+        }
         scan::reset_poll(&state);
         return Ok(json!({ "ok": true, "on": false }));
     }
@@ -589,7 +594,11 @@ pub async fn toggle_overlay(on: bool, app: AppHandle, state: State<'_, AppState>
     let Some(b) = windows::overlay_bounds(&app, &cfg) else {
         return Ok(json!({ "ok": false, "on": false, "error": "Set a region first (Select region)." }));
     };
-    lock(&state.rt).last_overlay_sig.clear();
+    {
+        let mut rt = lock(&state.rt);
+        rt.last_overlay_sig.clear();
+        rt.overlay_y.clear();
+    }
     if app.get_webview_window("overlay").is_some() {
         windows::place_overlay(&app, "overlay", b);
         windows::show_overlay(&app, "overlay");
@@ -1037,6 +1046,8 @@ fn detect_region_sync(app: &AppHandle) -> Value {
             let mut rt = lock(&state.rt);
             rt.last_scan_hash = None;
             rt.last_overlay_sig.clear();
+            rt.overlay_y.clear();
+            rt.last_broadcast_sig.clear();
             rt.last_rows_sig.clear();
             rt.panel_miss_count = 0;
         }
@@ -1198,6 +1209,8 @@ pub fn region_selected(webview: Webview, _region: Option<Value>, app: AppHandle)
             let mut rt = lock(&state.rt);
             rt.last_scan_hash = None;
             rt.last_overlay_sig.clear();
+            rt.overlay_y.clear();
+            rt.last_broadcast_sig.clear();
             rt.panel_miss_count = 0;
         }
         scan::reset_poll(&state);

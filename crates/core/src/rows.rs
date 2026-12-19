@@ -318,7 +318,11 @@ pub fn detect_region_from_lines(
     let _ = tx;
     let max_below = ty + max_panel_dip * k;
 
-    let mut rows: Vec<(f64, f64, f64, f64)> = Vec::new();
+    // Candidate sub titlu: recompense cunoscute (din recipes.json) sau randuri cu cantitate
+    // explicita. Randurile doar "explicite" dar necunoscute sunt acceptate doar daca sunt in
+    // lant langa titlu / randul anterior (<= 160 DIP): altfel text din HUD/chat de jos ar
+    // intinde regiunea peste tot ecranul si auto-detect ar produce o regiune uriasa fara sens.
+    let mut cands: Vec<((f64, f64, f64, f64), bool)> = Vec::new();
     for l in &arr {
         let b = line_box(l);
         if b.1 <= ty {
@@ -332,8 +336,18 @@ pub fn detect_region_from_lines(
             Some(f) => normalize_name(&f(&r.name)),
             None => r.name.clone(),
         };
-        let is_known = r.explicit || known.map(|s| s.contains(&en)).unwrap_or(false);
-        if is_known {
+        let is_known = known.map(|s| s.contains(&en)).unwrap_or(false);
+        if r.explicit || is_known {
+            cands.push((b, is_known));
+        }
+    }
+    cands.sort_by(|a, b| a.0 .1.partial_cmp(&b.0 .1).unwrap_or(std::cmp::Ordering::Equal));
+    let chain_max = 160.0 * k;
+    let mut rows: Vec<(f64, f64, f64, f64)> = Vec::new();
+    for (b, is_known) in cands {
+        let near_title = b.1 - ty <= chain_max;
+        let near_prev = rows.last().map(|p: &(f64, f64, f64, f64)| b.1 - p.1 <= chain_max).unwrap_or(false);
+        if is_known || near_title || near_prev {
             rows.push(b);
         }
     }
@@ -566,5 +580,36 @@ mod tests {
         );
         assert!(!miss.ok);
         assert_eq!(miss.error.as_deref(), Some("noAnchor"));
+    }
+
+    #[test]
+    fn detect_region_ignores_far_explicit_noise_but_keeps_known_rewards() {
+        // titlu sus + un rand "explicit" razlet la 600 DIP sub el (HUD/chat) -> nu intinde regiunea
+        let lines = vec![
+            LineInput { text: "Runeshape Combinations".into(), x: 10.0, y: 100.0, x2: 250.0, y2: 120.0 },
+            LineInput { text: "3x Random HUD Noise".into(), x: 10.0, y: 700.0, x2: 400.0, y2: 720.0 },
+        ];
+        let disp = DisplayBox { x: 0.0, y: 0.0, width: 1920.0, height: 1080.0 };
+        let empty = HashSet::new();
+        let d = detect_region_from_lines(&lines, &disp, 1.0, Some(&empty), None);
+        assert!(!d.ok);
+        assert_eq!(d.error.as_deref(), Some("noRows"));
+        // o recompensa cunoscuta jos este pastrata (lista poate fi derulata)
+        let k = known(&["chaos orb"]);
+        let lines2 = vec![
+            LineInput { text: "Runeshape Combinations".into(), x: 10.0, y: 100.0, x2: 250.0, y2: 120.0 },
+            LineInput { text: "1x Chaos Orb".into(), x: 10.0, y: 400.0, x2: 400.0, y2: 420.0 },
+        ];
+        let d2 = detect_region_from_lines(&lines2, &disp, 1.0, Some(&k), None);
+        assert!(d2.ok, "{:?}", d2.error);
+        assert_eq!(d2.rows, 1);
+        // randurile explicite apropiate de titlu raman acceptate
+        let lines3 = vec![
+            LineInput { text: "Runeshape Combinations".into(), x: 10.0, y: 100.0, x2: 250.0, y2: 120.0 },
+            LineInput { text: "3x Regal Orb".into(), x: 10.0, y: 180.0, x2: 400.0, y2: 200.0 },
+        ];
+        let d3 = detect_region_from_lines(&lines3, &disp, 1.0, Some(&empty), None);
+        assert!(d3.ok);
+        assert_eq!(d3.rows, 1);
     }
 }

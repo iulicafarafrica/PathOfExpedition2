@@ -2,7 +2,7 @@ use poe_core::config::Config;
 use poe_core::prices::PriceCache;
 use poe_core::session::SessionState;
 use serde_json::Value;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::{Mutex, MutexGuard};
@@ -23,6 +23,10 @@ pub struct Runtime {
     pub last_rows_sig: String,
     pub last_overlay_sig: String,
     pub last_capture_k: f64,
+    /// ultima pozitie Y stabila pe fiecare rand (nume#ocurenta) - suprimam jitter-ul OCR la hover/click
+    pub overlay_y: HashMap<String, f64>,
+    /// semnatura ultimului broadcast (ca sa nu re-randam lista la fiecare scan identic)
+    pub last_broadcast_sig: String,
     pub scanning: bool,
     pub select_open: bool,
     pub game_lang: String,
