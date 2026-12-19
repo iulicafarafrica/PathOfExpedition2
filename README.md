@@ -245,7 +245,7 @@ Security was checked both statically and at runtime (dev builds and the packaged
   - telemetry default-on (opt-out): fresh installs start with `telemetry:true` (`telemetryConsent:1`), the checkbox is checked and `analytics-state.json` is created; old configs without `telemetryConsent` keep their stored choice (explicit opt-outs stay off); unticking in **Options → Privacy** writes `telemetry:false` and stops collection, with the localized status message;
   - overlay item names: fresh installs and migrated old configs start with `hideNames:true` / `namesDefaultOff:true` ("Names: OFF"); every broadcast `scan` payload carries `hideNames`, the overlay ignores payloads without it or with OCR errors, and rendering with `hideNames:true` produces zero `.name` spans (verified live with remote debugging);
   - header logo: the old diamond + text mark is replaced by `src/img/logo.png` (720x260, transparent background and transparent banner interior), rendered 96 px high with the league · poe.ninja subtitle centered beneath; loaded without console errors and stays inside the header on parchment, dark and light themes at 1217x741 (no horizontal overflow);
-  - build hardening: the release binary contains zero `C:\Users\<user>` / cargo registry paths (remapped) and has Control Flow Guard enabled (`GUARD_CF`, function table populated).
+  - build hardening: the release binary contains no `C:\Users\<user>` paths and no local usernames (build paths are remapped). The only leftover is a relative `.cargo\registry\...` path from a C dependency (`aws-lc-sys`), which carries no username or personal data. Control Flow Guard is enabled (`GUARD_CF`, function table populated).
 
 </details>
 
@@ -277,7 +277,7 @@ For Russian, Japanese, Korean and Thai, install the matching Windows OCR languag
 | **Screen capture** | Win32 GDI in-process (no `desktopCapturer`, no helper process). |
 | **Prices** | poe.ninja public API (6 categories in parallel), cached with rates, offline snapshot. |
 | **Analytics** | `tauri-plugin-aptabase` (Rust-only events) with opt-out (on by default). |
-| **Bundle** | Single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`; `npm run build` (`tools/tauri-build.js`) adds `--remap-path-prefix` (no local usernames/cargo paths in the binary), `-C control-flow-guard` (CFG) and `/d1trimfile` for C dependencies. |
+| **Bundle** | Single NSIS installer, `currentUser`, no admin prompt. Release profile uses LTO, `codegen-units = 1`, `strip`, `opt-level = "s"`, `panic = "abort"`; `npm run build` (`tools/tauri-build.js`) adds `--remap-path-prefix` (no local usernames or user paths in the binary), `-C control-flow-guard` (CFG) and `/d1trimfile` for C dependencies. |
 
 ### Project layout
 
