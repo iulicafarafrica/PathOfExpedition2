@@ -17,7 +17,7 @@
 </div>
 
 > [!NOTE]
-> **2.0.0 is a major rewrite in Rust + Tauri 2.** Same features, same overlay, same planner — in a ~3 MB installer instead of ~94 MB, with the OCR running natively inside the app.
+> **2.0.0 is a major rewrite in Rust + Tauri 2.** Same features, same overlay, same planner in a 8 MB installer instead of ~94 MB, with the OCR running natively inside the app.
 
 ---
 
