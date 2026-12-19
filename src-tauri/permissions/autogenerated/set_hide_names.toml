@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-hide-names"
+description = "Enables the set_hide_names command without any pre-configured scope."
+commands.allow = ["set_hide_names"]
+
+[[permission]]
+identifier = "deny-set-hide-names"
+description = "Denies the set_hide_names command without any pre-configured scope."
+commands.deny = ["set_hide_names"]

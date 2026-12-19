@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-debug"
+description = "Enables the open_debug command without any pre-configured scope."
+commands.allow = ["open_debug"]
+
+[[permission]]
+identifier = "deny-open-debug"
+description = "Denies the open_debug command without any pre-configured scope."
+commands.deny = ["open_debug"]

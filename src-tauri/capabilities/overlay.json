@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "overlay-window",
+  "description": "Overlay-ul de preturi: doar citire config + ascultare evenimente (nu poate porni update-uri etc.).",
+  "windows": ["overlay"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-get-config"]
+}

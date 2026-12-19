@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "rune-overlay-window",
+  "windows": ["rune-overlay"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "allow-get-config", "allow-planner-data", "allow-rune-frame"
+  ]
+}

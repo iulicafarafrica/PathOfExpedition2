@@ -1,0 +1,6 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "debug-window",
+  "windows": ["debug"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-get-config", "allow-get-debug"]
+}

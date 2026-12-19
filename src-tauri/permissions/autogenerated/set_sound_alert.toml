@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-sound-alert"
+description = "Enables the set_sound_alert command without any pre-configured scope."
+commands.allow = ["set_sound_alert"]
+
+[[permission]]
+identifier = "deny-set-sound-alert"
+description = "Denies the set_sound_alert command without any pre-configured scope."
+commands.deny = ["set_sound_alert"]

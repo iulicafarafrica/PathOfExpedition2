@@ -1,27 +1,4 @@
-# Dependencies
 node_modules/
-
-# Build output
-dist/
-
-# Logs
-*.log
-
-# Unused OCR training data (app uses Windows WinRT OCR, not tesseract)
-eng.traineddata
-
-# Local test artifacts
-screen.jpeg
-
-# Screenshots/scripts folosite doar in timpul dezvoltarii (nu in README)
-exp*.png
-exp*.jpeg
-1.png
-2.jpeg
-9A9syfj.jpeg
-stats.ahk
-stats.ps1
-
-# OS
-.DS_Store
-Thumbs.db
+target/
+src-tauri/gen/
+*.bad

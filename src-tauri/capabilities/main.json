@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Fereastra principala: comenzile aplicatiei + doar evenimentele de care are nevoie (least privilege).",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "allow-get-config", "allow-set-league", "allow-open-external", "allow-open-item",
+    "allow-open-debug", "allow-get-debug", "allow-check-ocr", "allow-check-update",
+    "allow-do-update", "allow-scan-now", "allow-toggle-overlay", "allow-set-sound-alert",
+    "allow-set-alert-min", "allow-set-hide-names", "allow-set-min-value",
+    "allow-set-overlay-style", "allow-reset-session", "allow-set-font", "allow-set-theme",
+    "allow-set-lang", "allow-set-game-lang", "allow-select-region", "allow-test-region",
+    "allow-detect-region", "allow-refresh-prices", "allow-planner-data", "allow-plan-recipes",
+    "allow-capture-runes", "allow-select-rune-region", "allow-toggle-rune-overlay",
+    "allow-set-telemetry"
+  ]
+}

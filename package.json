@@ -1,54 +1,18 @@
 {
-  "name": "path-of-expedition",
-  "version": "1.6.2",
+  "name": "path-of-expedition-tauri",
   "private": true,
-  "description": "PoE2 Expedition Runeshape price checker",
-  "main": "main.js",
-  "author": "iulian.icb",
+  "version": "2.0.0",
   "scripts": {
-    "start": "electron .",
-    "test": "node test/run.js",
-    "preflight": "node scripts/preflight.js",
-    "preflight:release": "node scripts/preflight.js --release",
-    "predist": "node scripts/preflight.js",
-    "dist": "electron-builder",
-    "build-names": "node tools/build-names.js",
-    "update-prices": "node tools/update-prices.js"
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:shim": "esbuild src/tauri-api-entry.js --bundle --format=iife --global-name=__TAURI_API__ --minify --target=es2020 --outfile=src/tauri-api.bundle.js",
+    "stats:downloads": "node tools/release-stats.js",
+    "test:core": "cargo test -p poe-core"
   },
   "devDependencies": {
-    "electron": "^45.0.0",
-    "electron-builder": "^26.15.3"
-  },
-  "build": {
-    "appId": "com.iulianicb.pathofexpedition",
-    "productName": "Path of Expedition",
-    "files": [
-      "main.js",
-      "preload.js",
-      "rows.js",
-      "names.js",
-      "planner.js",
-      "lib/**/*",
-      "renderer/**/*",
-      "data/**/*",
-      "node_modules/**/*"
-    ],
-    "win": {
-      "icon": "build/icon.ico",
-      "target": [
-        "portable",
-        "nsis"
-      ]
-    },
-    "portable": {
-      "unpackDirName": "PathOfExpedition"
-    },
-    "electronLanguages": [
-      "en-US"
-    ],
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    }
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2",
+    "esbuild": "^0.28.2"
   }
 }

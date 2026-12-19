@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "select-window",
+  "windows": ["select"],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-close",
+    "allow-get-config",
+    "allow-region-selected"
+  ]
+}

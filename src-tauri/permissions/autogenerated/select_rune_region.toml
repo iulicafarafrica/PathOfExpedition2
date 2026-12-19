@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-select-rune-region"
+description = "Enables the select_rune_region command without any pre-configured scope."
+commands.allow = ["select_rune_region"]
+
+[[permission]]
+identifier = "deny-select-rune-region"
+description = "Denies the select_rune_region command without any pre-configured scope."
+commands.deny = ["select_rune_region"]

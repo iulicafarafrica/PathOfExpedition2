@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-detect-region"
+description = "Enables the detect_region command without any pre-configured scope."
+commands.allow = ["detect_region"]
+
+[[permission]]
+identifier = "deny-detect-region"
+description = "Denies the detect_region command without any pre-configured scope."
+commands.deny = ["detect_region"]

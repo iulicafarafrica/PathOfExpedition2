@@ -2,177 +2,233 @@
 
 All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
-`package.json`.
+`package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
 
-## [1.6.2] - 2026-12-19
+## [2.0.0] - 2026-12-19
 
-### Changed
-- **Redesigned the "Update available" banner.** It now has an icon, a clear title, a subtitle with the new and current versions, and a "View release" button instead of a single line of centered text. Works in all three themes (parchment, dark, light) and is keyboard accessible (Enter / Space).
-- Banner strings were shortened and translated in all 10 UI languages (separate title, subtitle and button label).
+**Major rewrite: the app is now built with Rust + Tauri 2 instead of Electron.**
+Same features, same overlay, same planner, same UI — in a much smaller and faster package.
 
-## [1.6.1] - 2026-12-19
+### Highlights
 
-### Fixed
-- **10x stacks misread by OCR.** When OCR read the stack marker as letters (`IOX`, `1OX`, `l0x`, `1Ox` instead of `10x`), the row was parsed as `1x` and showed the unit price instead of the stack total. Leading stack tokens are now decoded with `O/o -> 0` and `I/l/i -> 1` when followed by an `x` marker, while `IX` / `lx` still parse as `1x`.
+- **Rust + Tauri 2 backend.** Electron/Node is gone; the whole backend (windows, IPC, scan pipeline,
+  OCR, capture, updater, config/session/prices persistence) is Rust, with Tauri 2 (WebView2 on Windows).
+  The existing HTML/CSS/vanilla-JS renderer is kept, so the interface looks and works like before.
+- **Tiny installer.** `Path of Expedition_2.0.0_x64-setup.exe` is about **3.1 MB** (vs ~94 MB for the
+  1.6.4 Electron installer — roughly 30× smaller). No Chromium and no Node runtime are bundled; the app
+  uses the WebView2 runtime already present on Windows 10/11. The bare `path-of-expedition.exe` is ~8.5 MB.
+- **Native OCR in-process.** `Windows.Media.Ocr` is called directly from Rust through the `windows`
+  crate. No PowerShell, no helper processes, no `.ps1`/PNG files written to `%TEMP%` while scanning.
+- **Native screen capture.** Win32 GDI (`BitBlt` on the desktop DC) captures only the selected region
+  in physical pixels. Multi-monitor, mixed DPI (125% / 150%), secondary monitors and monitors with
+  negative coordinates are supported.
+- **Same feature set as 1.6.4**, including the 1.6.3/1.6.4 fixes below.
 
-### Tests
-- Regression test for OCR-confused 10x stacks (100 tests total).
+### Added / ported to Rust + Tauri
 
-### Credits
-- Thanks to [@JaySchenk](https://github.com/JaySchenk) ([PR #3](https://github.com/iulicafarafrica/PathOfExpedition2/pull/3)) for reporting and fixing this.
+- **Pricing**: poe.ninja live prices for Currency, Runes, Expedition, Verisium, Uncut Gems and
+  Omens/Sagas (6 categories fetched in parallel), exchange rates, offline price snapshot with rates,
+  display rounding identical to poe.ninja, 7-day trend and sparkline, market-mover highlight, item
+  icons and poe.ninja item links, min-value filter, refresh prices (including instant re-pricing of
+  the rows on screen without a new OCR pass), league switch (resets the current run and re-prices).
+- **Scan pipeline**: 3 s polling with overlay on / 30 s in background, unchanged-frame skip
+  (no redundant OCR), panel anchor gate with 300 ms confirm after a miss, rapid follow-up scan after
+  scrolling (~700 ms), row-gap warning, panel-missing hysteresis, chat/noise filtering.
+- **Session stats**: drops, units, unpriced count, best drop, Divine/hour, 10-run history, reset,
+  automatic new run after the panel has been missing for 2 minutes, atomic `session.json`.
+- **Overlays**: transparent, always-on-top, click-through, placed in the strip to the right of the
+  region (`x = region.x + region.width`, 420 CSS px wide, DPI-aware), auto-height following the rows,
+  live overlay style (opacity, text size, bar scale, text and accent colors), hide names, min filter,
+  legend and row-warning hint. The overlay sits outside the OCR region, so it can be captured/screen-recorded.
+- **Rune overlay + rune reader**: second click-through overlay beside the rune region; `rune_frame`
+  captures the rune region only while the game window is in the foreground; `capture_runes` for the
+  **Read runes** button in the Rune Planner; bundled rune art in `src/data/runes`.
+- **Rune Planner**: 33 runes, 324 recipes, exact/contains matches with value sorting, cost/net
+  calculation (when rune prices are available), danger scores, propagate advice, chase list
+  (Mirror of Kalandra, 10× Divine Orb, Boons), All Combos tab.
+- **Languages**: 10 UI languages (EN, NL, DE, FR, ES, PT-BR, RU, JA, KO, TH), game language detection
+  from `poe2_production_Config.ini` and from OCR text, localized item names matched to English through
+  bundled trade-database maps (`de/fr/es/pt/ru/ja/ko/th`), language-aware OCR engine selection with
+  fallback to `en-US`.
+- **Options / UI**: language, game language, font, theme (parchment/dark/light), alert threshold and
+  sound alert, hide names, overlay style, overlay style reset, min filter, refresh prices, check OCR,
+  update, debug window, settings drawer.
+- **Region tools**: **Select region** (frameless, resizable, draggable selector; Enter saves, Esc /
+  Alt+F4 / close cancels and restores overlays), **Test region** (capture preview + raw OCR lines +
+  parsed rows + prices + panel/title detection + gap warning), **Auto-detect** (full-screen OCR on
+  the game's monitor first, DIP-independent region math, then falls back to cursor/primary monitors).
+- **Debug window**: live application log with delta updates and the raw OCR lines of the last scan;
+  only the debug window has permission to read logs.
+- **Main window**: created in Rust, hidden until the page finishes loading (no white flash, with a
+  safety fallback), background color, window position/size saved on close and restored on next start,
+  navigation guard, new windows denied.
+- **Single instance**: launching again focuses the existing window. Closing the main window exits
+  the app and closes the overlays.
+- **Auto-update**: checks GitHub Releases at startup and every 30 minutes; shows the redesigned
+  update banner from 1.6.2; downloads the installer chosen in Rust, verifies host allowlist
+  (`github.com` / `objects.githubusercontent.com`), size and SHA-256, writes it into a private temp
+  directory with `create_new`, re-verifies SHA-256 from disk and only then launches it. No `.sig`
+  files are required.
+- **Offline & periodic tasks**: prices refresh every 30 min, stale/empty cache retried every 5 min,
+  league list refreshed every 6 h; offline snapshot used when poe.ninja is unreachable.
 
-## [1.6.0] - 2026-12-18
+### Security & hardening (all applied)
 
-### Added
-- **Test region** button in Prices: captures the selected region and shows a preview with the image, raw OCR lines, parsed items and their prices, whether the Runeshape panel was recognised, and a warning when a gap between rows suggests OCR skipped one.
-- **Auto-detect** button in Prices: reads the screen with OCR, finds the Runeshape panel title and reward rows, and sets the capture region automatically. The maths is done in display-independent coordinates, so 1080p and 4K (any scaling) yield the same region.
-- OCR fixture tests (`test/fixtures/ocr-cases.json`) for scrolled lists, closed panel, missing row and 4K scaling (99 tests total).
+- **Per-window least-privilege capabilities (Tauri ACL)**:
+  - `main`: only the app commands + `core:event:allow-listen` / `allow-unlisten` (no `core:default`,
+    no `allow-rune-frame`);
+  - `overlay`: `get_config` + event listen/unlisten;
+  - `rune-overlay`: `get_config`, `planner_data`, `rune_frame` + event listen/unlisten;
+  - `debug`: `get_config`, `get_debug` + event listen/unlisten;
+  - `select`: `get_config`, `region_selected`, `core:window:allow-start-dragging`, `allow-close`.
+  - No renderer permission for Aptabase; analytics events can only be sent from Rust.
+- **`withGlobalTauri: false`**: `window.__TAURI__` no longer exists in any page. A 17 KB local API
+  bundle (`src/tauri-api.bundle.js`, built with esbuild from `@tauri-apps/api`) exposes only
+  `invoke`, `listen` and `getCurrentWindow` as `window.__TAURI_API__`, used by `src/tauri-shim.js`.
+- **Navigation locked down**: every window (main, overlay, debug, select) has an `on_navigation`
+  guard that only allows local app origins (`tauri://localhost` / `http://tauri.localhost`, or
+  `http://127.0.0.1:1430` in dev) and denies all new-window requests (`on_new_window → Deny`).
+  External links still go only through `open_external` with origin check + strict allowlist.
+- **CSP**: single policy in `tauri.conf.json` (no `<meta>` CSP in pages) with `default-src 'self'`,
+  `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `connect-src`
+  only IPC and images only from `self`, `data:`, `web.poecdn.com` and `assets.poe.ninja`.
+  `dangerousDisableAssetCspModification: ["style-src"]` keeps the declared `style-src 'self'
+  'unsafe-inline'` effective in release (Tauri otherwise adds a style nonce and ignores
+  `'unsafe-inline'`, which blocked the overlay's inline `top:` positions).
+- **Region selection validated in Rust**: `region_selected` checks the sender is the `select` window
+  and reads the real window geometry (outer position + inner size, physical pixels) — coordinates
+  sent by JavaScript are ignored. Region changes reset scan caches and polling.
+- **Updater**: asset chosen in Rust (not by the renderer), host allowlist, size + SHA-256 required,
+  private temp dir with `create_new`, re-verification from disk immediately before launch.
+- **Content security in renderer**: existing `esc()` escaping preserved; `open_item` builds the
+  poe.ninja URL in Rust from validated league/category/slug components.
+- **Atomic persistence**: `poe_core::atomic::write_atomic` (unique temp file + fsync + rename) for
+  config, session, price cache and analytics state. Corrupt config is kept as `config.json.bad`.
+- **No PowerShell, no temp scripts or temp PNGs** during OCR/scan (removes the `%TEMP%` script and
+  AV-heuristic findings from the 1.6.2 audit by construction).
+- **Electron audit findings** (13 findings on 1.6.2): the hardening added in Electron 1.6.4 is either
+  carried over in Rust (updater staging, atomic writes, CSP directives, allowlisted links) or
+  eliminated by design (Electron fuses, Node runtime, IPC sender/frame validation → Tauri capabilities
+  + per-window ACL; PowerShell in `%TEMP%` → native in-process OCR/capture).
 
-### Changed
-- The in-game overlay shows a small warning when a gap between detected rows suggests OCR skipped a row.
-- Faster price updates while scrolling with the overlay on: when the detected rows change, an extra scan runs after ~700 ms instead of waiting for the 3-second poll.
-- New region-test, auto-detect and row-warning texts are localised in all 10 UI languages.
+### Security tests & verification performed
 
-## [1.5.7] - 2026-12-18
+- **External audit verification**: all 13 findings of the static audit on 1.6.2 were verified against
+  the code and binaries (fuse values, Authenticode `NotSigned` on all builds, PS scripts in `%TEMP%`,
+  predictable update path, non-atomic writes, IPC without sender validation, CSP directives,
+  permission handlers, `file://`, sync I/O, dev-only npm audit). The audit was ~90% accurate;
+  corrections and accepted-risk items were documented. The 1.6.4 fixes were verified (fuses
+  `0 1 0 0 1 1 0 1 1`, IPC per-window preload, deny permissions, CSP, atomic writes, `-EncodedCommand`,
+  private update staging) and the Tauri port was checked against the same list.
+- **Automated tests** (`cargo test -p poe-core`): **68 unit tests + 3 integration tests**:
+  - config defaults, corrupt-file handling (`*.bad`), bad-value normalization, window bounds
+    validation, overlay style normalization/patching;
+  - atomic write behaviour, URL allowlist (lookalike/evil URLs blocked), external link rules;
+  - updater: host allowlist (userinfo/host suffix/http rejected), missing digest/size rejected,
+    size mismatch rejected, tampered bytes rejected, Setup asset preferred, version comparison;
+  - prices: level and word guards (`Thaumaturgic Flux (Level 10)` not matched to Level 13,
+    `Greater Vision Rune` not matched to Greater Iron Rune, OCR `2O` → 20), fuzzy matching,
+    league normalization/filters, overview parsing, snapshot roundtrip and rate derivation,
+    poe.ninja display rounding;
+  - session: only new rows counted, duplicate stacks, best drop, units/unknown counting, active
+    timer, per-hour floor, reset/history limit, panel-missing auto run, corrupt data sanitize;
+  - planner: rune normalization, exact/contains matching, price sorting, cost/net, danger, advice,
+    chase list, recipe list mapping;
+  - OCR parser/region: row multipliers (`3x`, `IOX`/`l0x` = 10x, `IX`/`lx` = 1x, chat lines not
+    explicit items), localized panel titles rejected as items, panel detection by title or known
+    rewards (with translation), row-gap detection at 1080p and 4K, auto-detect region identical at
+    1080p and 4K, integration fixtures in `crates/core/tests/ocr_fixtures.rs`;
+  - localized names: NFKD normalization, diacritics/apostrophes, non-Latin scripts kept, client
+    language parsing, prefix/fuzzy localized-to-English resolution, language detection counts.
+- **Runtime security checks on dev and packaged release builds** (WebView2 with remote debugging):
+  - navigation guard: `location.href = "https://example.com"` stays on the local page;
+    `window.open("https://example.com")` returns `null` and opens nothing;
+  - `typeof window.__TAURI__ === "undefined"` in main, overlay, debug and select pages; API bundle
+    present with only `invoke`, `listen`, `getCurrentWindow`;
+  - restricted capability sets work: overlay renders bars and receives live style/font/language
+    events; debug window reads config + logs; select window drags, saves (Enter) and cancels
+    (close/Esc) with overlays restored; zero console errors in main/overlay/debug;
+  - release CSP: overlay bars get their inline `top:` styles applied (`69px … 372px`), zero CSP
+    or console errors;
+  - region selection on a secondary monitor and on a portrait monitor with negative coordinates
+    (`-900,100`) captures and OCRs correctly; overlay positions at `region.x + region.width` with
+    420 CSS px width at 100% and 125% DPI;
+  - live OCR on a real Expedition panel: 7 rows priced correctly (alloys + Orb of Alchemy,
+    `2x Runic Alloy` with unit and stack total, trends), session 7 drops / 8 units, overlay aligned
+    row by row;
+  - updater check returns clean data and does not offer the older 1.6.4 release;
+  - telemetry opt-out: with `telemetry:false` no event is queued and `analytics-state.json` is not
+    created; toggling in **Options → Privacy** persists and shows the localized status;
+  - single-instance, graceful close (window bounds saved, process exits cleanly).
+- **Not done yet**: code signing (Authenticode certificate pending) — SmartScreen may warn on first run.
 
-### Fixed
-- When the Runeshape panel is closed, the in-game price overlay now clears within a second. After a scan that no longer finds the panel, the app immediately re-checks (~300ms) instead of waiting for the next 3-second poll and the second scan, while still keeping the overlay through a single failed OCR capture during scrolling.
+### Privacy
 
-## [1.5.6] - 2026-12-18
+- **Anonymous usage stats via Aptabase** (`tauri-plugin-aptabase`, project "Path of expedition",
+  EU servers, key `A-EU-4396984393`). Events are sent **only from Rust**:
+  `app_started` (each launch; Aptabase adds OS + version + locale + WebView2 version + random
+  in-memory session id), `first_run` (first launch after install = confirmed new install),
+  `app_updated` (`from` → `to`, first launch after a new version = update actually launched),
+  `update_started` (Update clicked), `overlay_toggled`, `rune_overlay_toggled`.
+  No personal data, no game data, no OCR content, no item names, no league, no screen region.
+- **Opt-out** in **Options → Privacy → “Send anonymous usage statistics”** (default on; `telemetry`
+  in `config.json`). When off, no event is sent and `analytics-state.json` is not written; events
+  already queued while it was on are flushed before disabling. The renderer has no `aptabase`
+  permission, so pages cannot send arbitrary events.
+- Text shown to users (release notes / README / tooltip):
 
-### Fixed
-- In-game price overlay no longer disappears when the Runeshape reward list is scrolled. The panel gate now also accepts known Runeshape rewards from `data/recipes.json` (translated from the game language) when the "Runeshape Combinations" title has scrolled out of the captured region, and the last known rows are kept for one scan before clearing, so a failed OCR capture during scrolling no longer wipes the overlay.
-- Overlay window height is no longer capped at 1200 DIP: it is limited by the display space available below the selected region, so lower rows are not cut off on 4K displays or tall regions.
+  > To help us improve the app, we send a few anonymous stats: app version, operating system and
+  > language. No personal data and nothing about your game. You can turn it off anytime in
+  > Options → Privacy.
+- Download counts are tracked separately from GitHub Releases (`npm run stats:downloads`,
+  `tools/release-stats.js`), with no data collected from users.
 
-## [1.5.5] - 2026-12-18
+### UI / branding
 
-### Fixed
-- **Expedition sagas now have live prices.** `Medved's`, `Olroth's`, `Uhtred's` and `Vorana's Saga` were showing no price because poe.ninja serves them under the `Ritual` category, not under `Expedition` (which only holds the Fluxes and the Expedition Logbook). `Ritual` is now fetched as well (6 requests per refresh instead of 5); the static price snapshot and All Combos were refreshed with `npm run update-prices`, which now includes `Ritual` too.
-- **Correct poe.ninja links for the current league and category.** Clicking an item row now opens the right page for `Conquerors of Wraeclast`, `HC Conquerors of Wraeclast` and `Hardcore` (the league slugs were missing), and `Ritual` maps to the website's `/omens/` section where the sagas live.
-- **Standard and other leagues without a poe.ninja economy.** Standard only has 5 Currency + 4 UncutGems and no Runes or Sagas on poe.ninja, so prices appeared blank. When all category requests succeed but return fewer than 20 items (e.g. Standard, Hardcore), the app now uses the prices from `Conquerors of Wraeclast` instead of showing blank prices. Real network errors still show "prices unavailable".
+- Footer credit is now **`made by nr5x.dev`** (was `made by iulian.icb`).
+- The Ko-fi button now says **“Support this project”** (was “Buy me a coffee”) and was moved to the
+  **top-right of the header**, next to the settings button; localized in all 10 UI languages
+  (EN “Support this project”, NL “Steun dit project”, DE “Projekt unterstützen”, FR “Soutenir ce
+  projet”, ES “Apoya este proyecto”, PT “Apoie este projeto”, RU “Поддержать проект”, JA
+  “このプロジェクトを支援”, KO “이 프로젝트 후원하기”, TH “สนับสนุนโปรเจกต์นี้”).
+- New README (Rust/Tauri), CHANGELOG, LICENSE (MIT) and `docs/screenshots`.
 
-### Changed
-- `NINJA_TYPES` lives in `lib/prices.js` and is shared by `main.js` and `tools/update-prices.js`, so the app and the static price snapshot always fetch the same poe.ninja categories.
+### Fixed (inherited from 1.6.3 / 1.6.4, reimplemented in Rust)
 
-### Credits
-- Thanks to [@JaySchenk](https://github.com/JaySchenk) ([PR #1](https://github.com/iulicafarafrica/PathOfExpedition2/pull/1)) for identifying that poe.ninja files the Expedition sagas under `Ritual` and that the `Conquerors of Wraeclast` / `HC Conquerors of Wraeclast` / `Hardcore` league slugs and the `/omens/` page path were missing.
+- Price matching guards: level-specific items never match a different level; known rewards missing
+  from poe.ninja (e.g. `Greater Vision Rune`) never match a similar item; OCR `Level 2O` → 20 works.
+- Sparse-league fallback threshold 20 → 100 (Standard/Hardcore and sparse HC leagues use current-league
+  prices correctly); offline snapshot saves/restores/derives exchange rates.
+- Select region cancel (Esc / Alt+F4 / close) no longer blocks scanning and restores overlays.
+- Chat-like lines starting with `I`, `O`, `l` are no longer treated as explicit `1x` items.
+- OCR-misread 10× stacks (`IOX`, `1OX`, `l0x`) parse as 10×, while `IX`/`lx` stay 1×.
+- Price refresh race guard (older fetch can't overwrite newer/other league; rates committed with map).
+- Update banner (icon, title, version subtitle, “View release” button) and all 10 locale sets complete.
 
-## [1.5.4] - 2026-12-18
+### Migration from 1.x (Electron)
 
-### Fixed
-- All Combos now sorts rows by normalized Divine value (`valueDiv`) instead of comparing raw numbers across divine, exalted and chaos; unpriced rows stay at the end of each category. Previously e.g. Divine Orb x10 was sorted below cheap currency and Aldur's Saga below 74 exalted items.
-- Rune names in Rune Planner recipe rows are now clickable and open All Combos filtered by that rune, matching the existing hint.
+- 2.0.0 is a new application: settings from 1.x (region, league, overlay style) are **not migrated**.
+  Select the region once in the new app (`Select region` or `Auto-detect`); everything else works
+  the same. You can uninstall the old 1.x version afterwards (or delete the portable folder).
+- Users on 1.6.x will see 2.0.0 as the latest release and can update straight to the Tauri installer.
 
-### Changed
-- `npm run update-prices` also writes `valueDiv` and refreshed the static price snapshot from live poe.ninja.
+### Known limitations
 
-## [1.5.3] - 2026-12-18
+- **Code signing pending** — no Authenticode certificate yet; SmartScreen may warn on first run.
+- **Exclusive fullscreen** — GDI capture cannot read exclusive-fullscreen games; use borderless
+  windowed / windowed mode (same limitation as the Electron capture).
+- **Rune overlay** needs a selected rune region and only draws while the Path of Exile window is in
+  the foreground.
+- Windows 10/11 x64 only.
 
-### Changed
-- Static fallback prices in `data/recipes.json` are now a snapshot from live poe.ninja (default league Conquerors of Wraeclast) instead of stale PoE2DB values; they are shown in All Combos and used offline by the Rune Planner.
-- Rune Planner price lookups now use exact name matching for rewards and input runes, so a reward missing from poe.ninja (for example Greater Vision Rune) no longer picks a similar item's price (Greater Iron Rune).
+### Feedback
 
-### Added
-- `tools/update-prices.js` and `npm run update-prices` refresh the static price snapshot from poe.ninja.
+Found a bug or something looks wrong? Please open an issue at
+[github.com/iulicafarafrica/PathOfExpedition2/issues](https://github.com/iulicafarafrica/PathOfExpedition2/issues)
+with the app version (footer), Windows version, steps to reproduce, and — if relevant — the OCR lines
+from **⚙ → Debug**.
 
-## [1.5.2] - 2026-12-18
+## Previous releases (1.x, Electron)
 
-### Changed
-- Rune Planner database updated to Path of Exile 2 1.0.0 from PoE2DB: 324 Runeshape combinations. Added Ancient Rune of Blades, Ancient Rune of Extraction and Ancient Rune of Mechanism, renamed Rune of Acrobatics to Rune of Liberation, added Unique Sword and updated Swift Alloy; removed Refutation and Refutation (Level 20). Static fallback prices and rune combo counts refreshed.
-- Added `tools/build-runeshape.js` to regenerate recipes and rune data from the PoE2DB Runeshape page.
-
-## [1.5.1] - 2026-12-18
-
-### Changed
-- Faster startup: Rune Planner and All Combos data/rendering are now lazy-loaded on first tab open, and rune template images load only when the planner is used. Temporary-file cleanup and the startup config save run after the window is created.
-
-## [1.5.0] - 2026-12-18
-
-### Added
-- Run session timer now starts at the first counted drop and measures only active time while the Expedition panel is detected; it pauses when the panel disappears. Old empty sessions are migrated to an unstarted timer.
-- Automatic run handling: if the panel is missing for at least 2 minutes, the next drop archives the previous run and starts a new one; changing league archives the current run as well.
-- Session metadata now separates drops (rows), items (sum of stack quantities) and unpriced drops; the panel-total tile is labelled Current panel to avoid confusion with the run total.
-
-### Changed
-- Session history stores active duration, units and unpriced drops; Divine/hour is calculated from active time instead of wall-clock time.
-
-## [1.4.1] - 2026-12-18
-
-### Fixed
-- Item icons load again: poe.ninja now returns absolute assets.poe.ninja URLs; the app accepts both assets.poe.ninja and web.poecdn.com, and the content security policy allows the new host in the main window and both overlays.
-- CSS variables for the switch track, filter chips, input and status colours are now defined in all three themes; removed a dead session reference left after the redesign.
-
-## [1.4.0] - 2026-12-11
-
-### Added
-- Redesigned main window layout: grouped toolbar (League, Filter, Capture, Actions), a price card with column headers, a session rail with stat tiles, and a settings drawer grouped by Appearance, Alerts, Overlay style and Data.
-- Session tiles for drops, best drop, run time and panel total, with Reset run and History actions and a visible previous-runs list.
-
-### Changed
-- Flat visual language across the main window: larger corner radii on controls and cards, lighter surfaces with thin borders, a darker parchment background, and larger base type sizes.
-- The minimum-value filter now uses a switch control, matching the quick filter chips.
-- Main window zoom adjusted to 1.0 to match the new type sizes. The in-game overlay, OCR and themes behaviour are unchanged.
-
-### Fixed
-- Undefined CSS variables for the switch track, chip state and input surfaces, which could leave those controls unpainted.
-- Tabs are now real buttons with selected state, the settings drawer closes with Escape, and keyboard focus is visible on interactive controls.
-
-## [1.3.2] - 2026-12-08
-
-### Added
-- Support for the Conquerors of Wraeclast league, including its Hardcore variant, and the new league as the default for new installations.
-- League list refreshed from poe.ninja's index state, with a local fallback. Legacy leagues remain available for existing characters.
-
-### Changed
-- When poe.ninja has not published prices for a league yet, the app now says so explicitly instead of showing an old or empty price snapshot.
-
-## [1.3.1] - 2026-11-21
-
-### Added
-- Refresh prices button in the Prices toolbar, also available under Options > Refresh prices.
-
-### Changed
-- Manual price refresh now re-prices the items already displayed without starting a new OCR scan.
-
-### Fixed
-- The Prices updated timestamp now updates after every fetch: on launch, on the automatic 30-minute refresh, and on manual refresh.
-
-## [1.3.0] - 2026-11-21
-
-### Added
-- UI themes: Parchment, Dark and Light. The selected theme is saved between sessions.
-- Larger interface scale for improved readability.
-
-### Changed
-- Larger cards on the Other tools tab.
-- The Buy me a coffee link now points to ko-fi.com/nr5xdev.
-- Theme changes apply only to the application window; the in-game overlay and OCR behaviour are unaffected.
-
-### Security
-- External URL allowlist reduced to the links actually used by the application.
-
-## [1.2.2] - 2026-11-21
-
-### Changed
-- Other tools entries renamed to PoE 1 and 2 Chat Alert and PoE 1 & 2 Trade Watcher.
-- Both action buttons renamed to Get tool.
-
-## [1.2.1] - 2026-11-21
-
-### Changed
-- Both Other tools buttons now link to nr5x.dev/path-of-exile.
-- Updated descriptions for Chat Alert and Trade Watcher.
-
-### Security
-- External URL allowlist updated; the previous GitHub and Chrome Web Store entries were removed.
-
-## [1.2.0] - 2026-11-21
-
-### Added
-- Configurable sound alert threshold: 1, 5, 10 or 20 Divine.
-- Quick filter chips for the price list: All, 1+ and 10+.
-- Session summary with total Divine per run, drop count, best drop, Divine per hour, Reset run, and the last 10 runs.
-- Overlay style settings: opacity, text size, bar scale, text colour and highlight colour.
-
-### Fixed
-- A startup issue that could reset the saved configuration due to the initialisation order of the alert threshold value.
+Versions 1.0.0 – 1.6.4 were built with Electron. Their full history is kept in the legacy changelog
+(see the 1.x tags/branches of this repository).

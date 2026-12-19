@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-region-selected"
+description = "Enables the region_selected command without any pre-configured scope."
+commands.allow = ["region_selected"]
+
+[[permission]]
+identifier = "deny-region-selected"
+description = "Denies the region_selected command without any pre-configured scope."
+commands.deny = ["region_selected"]

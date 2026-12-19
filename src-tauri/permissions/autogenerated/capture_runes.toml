@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-capture-runes"
+description = "Enables the capture_runes command without any pre-configured scope."
+commands.allow = ["capture_runes"]
+
+[[permission]]
+identifier = "deny-capture-runes"
+description = "Denies the capture_runes command without any pre-configured scope."
+commands.deny = ["capture_runes"]
