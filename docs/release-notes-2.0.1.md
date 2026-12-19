@@ -1,15 +1,16 @@
-# Path of Expedition 2.0.1 — overlay alignment & auto-detect fixes
+# Path of Expedition 2.0.1 — overlay alignment, auto-detect fixes, new update banner & parchment background
 
-Small patch for the **2.0.0** Rust + Tauri release (same ~3 MB installer). Recommended for everyone on 2.0.0 — it installs as an automatic update and keeps your settings.
+Small patch for the **2.0.0** Rust + Tauri release (~3.4 MB installer). Recommended for everyone on 2.0.0 — it installs as an automatic update and keeps your settings.
 
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `645ED45688842898F9D5C774E84DF0DC39BBADEADCB3B0B9A2DA1EAEDED5ED8E`
+  SHA-256: `601C2F3543257E296E50ADF7D2779378FC356420C630FA9EA6D2E46BFF98428C`
 
 ## Changed
 
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
+- **Parchment background**: the app window now uses the parchment artwork as background in all themes (parchment, dark, light), with a subtle dark veil and light-gold header text; the content panels keep their theme surfaces. The image is bundled locally (no network fetch).
 
 ## Fixed
 

@@ -28,6 +28,10 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
   Version stays 2.0.1.
+- **New application background**: the parchment artwork (`src/img/parchment-bg.jpg`, bundled locally,
+  ~340 KB JPEG) is drawn behind the window in all themes (parchment, dark, light), with a subtle dark
+  veil for readability; header/tabs/footer/labels were switched to light gold text over it, while the
+  content panels keep their theme surfaces.
 
 ### Tests
 - New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
