@@ -538,6 +538,9 @@ document.getElementById("bmc").onclick = () => {
 // (butoane, tab-uri, meniuri, panouri, text) se micsoreaza uniform ca o poza; cand e mai mare, creste
 // uniform (pana la MAX_Z). CSS zoom nu schimba window.innerWidth, deci nu exista bucla de feedback.
 (function initElasticScale() {
+  // Fereastra are min_inner_size 1122x646 in windows.rs (~85% din layout), deci utilizatorul nu o poate
+  // micsora sub ~85% cu mouse-ul; MIN_Z ramane 0.35 doar ca plasa de siguranta (snap/API) ca sa nu se
+  // rearanjeze meniurile niciodata.
   const BASE_W = 1320, BASE_H = 760, MAX_Z = 1.4, MIN_Z = 0.35;
   let raf = 0;
   function apply() {

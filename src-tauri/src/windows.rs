@@ -48,7 +48,9 @@ pub fn build_main(app: &AppHandle, bounds: Option<(i32, i32, u32, u32)>) -> Resu
     let win = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
         .title("Path of Expedition")
         .inner_size(1000.0, 760.0)
-        .min_inner_size(680.0, 480.0)
+        // fereastra nu poate fi micsorata sub ~85% din layout-ul de baza (1320x760 * 0.85),
+        // ca interfata sa nu devina niciodata minuscula; elasticitatea lucreaza intre 85% si 140%
+        .min_inner_size(1122.0, 646.0)
         .background_color(tauri::window::Color(17, 24, 39, 255))
         .visible(false)
         .on_navigation(|url| allowed_navigation(url))

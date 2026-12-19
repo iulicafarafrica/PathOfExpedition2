@@ -5,11 +5,11 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 ## Download
 
 - **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `247A86E690745937BA31479D4804B7CEBAB030BFD7EC347568739FF902954B80`
+  SHA-256: `54290BABA27C38BC251AF4DAB300F1FFD09BE6AD1F34C83209277FEF3E703915`
 
 ## Changed
 
-- **Elastic UI scaling**: the main window now scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. Layout stays identical at every size. In-game overlays are unchanged.
+- **Elastic UI scaling (85%–140%)**: the main window scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. Scaling stops at 85% (minimum window inner size 1122×646), so buttons and menus stay readable and never become tiny. Layout stays identical at every size. In-game overlays are unchanged.
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
 
 ## Fixed

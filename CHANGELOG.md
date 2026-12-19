@@ -28,11 +28,12 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
   Version stays 2.0.1.
-- **Elastic main-window scaling**: the whole interface (buttons, tabs, menus, options drawer, panels, text)
-  now scales uniformly with the window size against a fixed base layout (~1320×760 CSS px, max 140%).
+- **Elastic main-window scaling (85%–140%)**: the whole interface (buttons, tabs, menus, options drawer,
+  panels, text) scales uniformly with the window size against a fixed base layout (~1320×760 CSS px).
   Resizing the window smaller shrinks everything proportionally (like a scaled picture) and resizing it
   larger grows it back — the layout never reflows/wraps and the menus stay exactly in place (also verified
-  with longer locales such as German). In-game overlays are unchanged.
+  with longer locales such as German). Scaling is limited to a **minimum of 85%** (minimum window inner
+  size 1122×646), so buttons/menus stay readable instead of becoming tiny. In-game overlays are unchanged.
 ### Tests
 - New core test covering auto-detect with far-away explicit noise vs known rewards (69 unit + 3 integration tests).
 - Fixes the auto-detect false-positive where rows were detected far from the panel title.
