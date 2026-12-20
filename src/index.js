@@ -83,7 +83,7 @@ function fillLeagues(list, selected) {
 }
 function syncSubtitle() {
   const el = document.getElementById("appSubtitle");
-  if (el) el.textContent = leagueEl.value ? leagueEl.value + " · poe.ninja" : "";
+  if (el) el.textContent = leagueEl.value || "";
 }
 
 function esc(s) {
@@ -174,7 +174,7 @@ function render(rows, error, panelMissing, errorKey) {
     const ico = r.icon ? `<img class="ico" src="${esc(r.icon)}" alt="">` : "";
     const name = esc(r.displayName || r.matchedName || r.name);
     const sub = r.category ? `<span class="item-sub">${esc(r.category)}</span>` : "";
-    const tier = r.tier ? ` ${r.tier}` : "";
+    const tier = r.tier ? ` ${esc(r.tier)}` : "";
     const clickable = r.matchedName ? " clickable" : "";
     const spark = `<span class="spark">${sparkSvg(r.trendData, r.trend)}</span>`;
     let trend = "";

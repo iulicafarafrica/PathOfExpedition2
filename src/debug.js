@@ -6,7 +6,7 @@ const logsEl = document.getElementById("logs");
 const T = (k, v) => I18N.t(k, v);
 
 function esc(s) {
-  return String(s).replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 }
 
 // logurile vin ca DELTA (doar liniile noi) - nu re-trimitem tot bufferul la 1.5s
