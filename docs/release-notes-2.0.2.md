@@ -5,12 +5,12 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 ## Download
 
 - **`Path of Expedition_2.0.2_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `BE36BC1BEB47E2F9AC4E9D262344CFF5AB1F78284389DAA647ECFA48A003D4B3`
+  SHA-256: `762579011D6CDC517103302104AB0F294CA28781CA4EC50E558AD9905C046BF2`
 
 ## Changed
 
 - **New header logo**: the small diamond + "Path of Expedition" text mark is replaced by the transparent wordmark logo (trimmed to the lettering), shown 52 px high, with only the league name centered underneath (no "poe.ninja" suffix). It blends into all three themes (parchment, dark, light).
-- **Elastic UI scaling (85%–140%)**: the main window scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. Scaling stops at 85% (minimum window inner size 1122×646), so buttons and menus stay readable and never become tiny. Layout stays identical at every size. In-game overlays are unchanged.
+- **Elastic UI scaling (35%–140%)**: the main window scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. The window can be shrunk down to 35% of the base layout (minimum window inner size 462×266), so it fits in a corner of the screen; at very small sizes text and buttons become tiny, but the layout stays identical at every size. In-game overlays are unchanged.
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
 - **Telemetry is on by default (opt-out)**: anonymous usage statistics ("Send anonymous usage statistics" in **Options → Privacy**) are checked on a fresh install so the project can count active users. You can untick it at any time; when off, nothing is sent or queued. Existing 2.0.0 configs keep their stored choice (if you already unticked it, it stays off). The description was updated in all 10 languages.
 - **Stricter CSP without `'unsafe-inline'`**: `style-src 'self'` only, with Tauri per-load nonces for every `<style>` block. Overlay/rune rows are positioned through the CSSOM and sparkline colors come from CSS classes.

@@ -539,9 +539,9 @@ document.getElementById("bmc").onclick = () => {
 // (butoane, tab-uri, meniuri, panouri, text) se micsoreaza uniform ca o poza; cand e mai mare, creste
 // uniform (pana la MAX_Z). CSS zoom nu schimba window.innerWidth, deci nu exista bucla de feedback.
 (function initElasticScale() {
-  // Fereastra are min_inner_size 1122x646 in windows.rs (~85% din layout), deci utilizatorul nu o poate
-  // micsora sub ~85% cu mouse-ul; MIN_Z ramane 0.35 doar ca plasa de siguranta (snap/API) ca sa nu se
-  // rearanjeze meniurile niciodata.
+  // Fereastra are min_inner_size 462x266 in windows.rs (35% din layout), la fel ca MIN_Z, deci
+  // utilizatorul o poate micsora mult sub jumatate de ecran; MIN_Z ramane plasa de siguranta ca
+  // meniurile sa nu se rearanjeze niciodata si ca scalarea sa se opreasca inainte de apparitia scroll-ului.
   const BASE_W = 1320, BASE_H = 760, MAX_Z = 1.4, MIN_Z = 0.35;
   let raf = 0;
   function apply() {
@@ -551,6 +551,10 @@ document.getElementById("bmc").onclick = () => {
     let z = Math.min(w / BASE_W, h / BASE_H);
     z = Math.max(MIN_Z, Math.min(MAX_Z, z));
     document.body.style.zoom = z.toFixed(4);
+    // elementele fixed (drawer-ul de Options, modalul Test region) sunt in body-ul scalat cu zoom:
+    // 100vh/88vh se evalueaza in pixeli dinainte de zoom, deci le inmultim cu 1/z ca sa umple
+    // vizual fereastra la orice nivel de scalare (nu doar la zoom 1)
+    document.documentElement.style.setProperty("--elastic-inv", (1 / z).toFixed(5));
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(apply); }
   window.addEventListener("resize", schedule);

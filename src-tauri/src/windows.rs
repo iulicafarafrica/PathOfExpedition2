@@ -8,6 +8,10 @@ use tauri::{AppHandle, Manager, PhysicalPosition, PhysicalSize, Url, WebviewUrl,
 
 pub const OVERLAY_STRIP: f64 = 420.0; // px DIP de banda libera in dreapta regiunii de preturi
 pub const RUNE_OVERLAY_STRIP: f64 = 430.0; // px DIP in dreapta regiunii de rune
+/// Limita minima a ferestrei principale (DIP / pixeli logici): 35% din layout-ul de baza 1320x760,
+/// aceeasi limita ca MIN_Z din JS (index.js). Sub ea interfata s-ar opri din scalare si ar aparea scroll.
+pub const MIN_INNER_W: f64 = 462.0; // 1320 * 0.35
+pub const MIN_INNER_H: f64 = 266.0; // 760 * 0.35
 
 /// Best practice Tauri: fereastra poate naviga doar catre paginile noastre locale
 /// (aceeasi origine: `tauri://localhost` / `http://tauri.localhost` in release,
@@ -35,7 +39,7 @@ pub fn saved_main_bounds(cfg: &Config) -> Option<(i32, i32, u32, u32)> {
     if !(x.is_finite() && y.is_finite() && w.is_finite() && h.is_finite()) {
         return None;
     }
-    Some((x.round() as i32, y.round() as i32, w.round().max(680.0) as u32, h.round().max(480.0) as u32))
+    Some((x.round() as i32, y.round() as i32, w.round().max(MIN_INNER_W) as u32, h.round().max(MIN_INNER_H) as u32))
 }
 
 /// Fereastra principala: creata in Rust ca sa putem pune gramada de bune practici:
@@ -48,9 +52,10 @@ pub fn build_main(app: &AppHandle, bounds: Option<(i32, i32, u32, u32)>) -> Resu
     let win = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
         .title("Path of Expedition")
         .inner_size(1000.0, 760.0)
-        // fereastra nu poate fi micsorata sub ~85% din layout-ul de baza (1320x760 * 0.85),
-        // ca interfata sa nu devina niciodata minuscula; elasticitatea lucreaza intre 85% si 140%
-        .min_inner_size(1122.0, 646.0)
+        // fereastra poate fi micsorata pana la ~35% din layout-ul de baza (1320x760 * 0.35),
+        // la fel ca MIN_Z din JS: interfata (butoane, tab-uri, meniuri) se scaleaza uniform ca o poza,
+        // fara rearanjare, deci fereastra poate sta si intr-un colt de ecran
+        .min_inner_size(MIN_INNER_W, MIN_INNER_H)
         .background_color(tauri::window::Color(17, 24, 39, 255))
         .visible(false)
         .on_navigation(|url| allowed_navigation(url))

@@ -44,12 +44,13 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   transparent wordmark logo (`src/img/logo.png`, 720x108, empty top/bottom margins trimmed to the
   lettering) rendered 52 px high, with only the league name centered underneath (no `· poe.ninja`
   suffix). The logo sits cleanly on the parchment, dark and light themes (works at every elastic zoom level).
-- **Elastic main-window scaling (85%-140%)**: the whole interface (buttons, tabs, menus, options drawer,
+- **Elastic main-window scaling (35%-140%)**: the whole interface (buttons, tabs, menus, options drawer,
   panels, text) scales uniformly with the window size against a fixed base layout (~1320×760 CSS px).
   Resizing the window smaller shrinks everything proportionally (like a scaled picture) and resizing it
   larger grows it back — the layout never reflows/wraps and the menus stay exactly in place (also verified
-  with longer locales such as German). Scaling is limited to a **minimum of 85%** (minimum window inner
-  size 1122×646), so buttons/menus stay readable instead of becoming tiny. In-game overlays are unchanged.
+  with longer locales such as German). The window can now be shrunk down to **35%** of the base layout
+  (minimum window inner size 462×266 DIP), so it fits in a corner of the screen; at very small sizes
+  text and buttons become tiny but stay laid out identically. In-game overlays are unchanged.
 - **Telemetry is on by default (opt-out).** Fresh installs start with `telemetry:true` (`telemetryConsent:1`),
   so **Options → Privacy → Send anonymous usage statistics** is checked and the project can see how many
   users it has. Unticking stops collection (`telemetry:false`); configs from 2.0.0/2.0.1 without
