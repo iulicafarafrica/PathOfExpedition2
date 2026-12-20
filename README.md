@@ -308,5 +308,5 @@ The installer is written to `src-tauri/target/release/bundle/nsis/Path of Expedi
 
 ## Changelog & license
 
-- **Changelog:** see [CHANGELOG.md](CHANGELOG.md) for the full 2.0.0 release notes. History up to 1.6.4 (Electron) is kept in the legacy changelog/branches.
+- **Changelog:** see [CHANGELOG.md](CHANGELOG.md) for the full release notes. History up to 1.6.4 (Electron) is kept in the legacy changelog/branches.
 - **License:** [MIT](LICENSE) © iulian.icb / nr5x.dev. Not affiliated with Grinding Gear Games or poe.ninja.

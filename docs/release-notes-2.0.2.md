@@ -1,18 +1,18 @@
-# Path of Expedition 2.0.1 - overlay alignment, auto-detect fixes, new update banner, elastic UI & telemetry on by default (opt-out)
+# Path of Expedition 2.0.2 - overlay alignment, auto-detect fixes, new header wordmark logo, new update banner, elastic UI & telemetry on by default (opt-out)
 
 Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommended for everyone on 2.0.0 — it installs as an automatic update and keeps your settings.
 
 ## Download
 
-- **`Path of Expedition_2.0.1_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
-  SHA-256: `E20AED65030DF921CE59971CE36DB84EFEC5133B30E035EA47AD65FA7CC6599E`
+- **`Path of Expedition_2.0.2_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
+  SHA-256: `BE36BC1BEB47E2F9AC4E9D262344CFF5AB1F78284389DAA647ECFA48A003D4B3`
 
 ## Changed
 
 - **New header logo**: the small diamond + "Path of Expedition" text mark is replaced by the transparent wordmark logo (trimmed to the lettering), shown 52 px high, with only the league name centered underneath (no "poe.ninja" suffix). It blends into all three themes (parchment, dark, light).
 - **Elastic UI scaling (85%–140%)**: the main window scales the whole interface (buttons, tabs, menus, options drawer, panels, text) proportionally with the window size against a fixed base layout — when the window is made smaller everything shrinks uniformly like a scaled picture instead of the menus re-flowing/wrapping; when made larger it grows back. Scaling stops at 85% (minimum window inner size 1122×646), so buttons and menus stay readable and never become tiny. Layout stays identical at every size. In-game overlays are unchanged.
 - **New "Update available" banner style**: a black bar with gold border, animated golden title text (moving shine), a light sweep across the bar and a softly pulsing arrow icon (turns off with reduced-motion). Works in all three themes.
-- **Telemetry is on by default (opt-out)**: anonymous usage statistics ("Send anonymous usage statistics" in **Options → Privacy**) are checked on a fresh install so the project can count active users. You can untick it at any time; when off, nothing is sent or queued. Existing 2.0.0/2.0.1 configs keep their stored choice (if you already unticked it, it stays off). The description was updated in all 10 languages.
+- **Telemetry is on by default (opt-out)**: anonymous usage statistics ("Send anonymous usage statistics" in **Options → Privacy**) are checked on a fresh install so the project can count active users. You can untick it at any time; when off, nothing is sent or queued. Existing 2.0.0 configs keep their stored choice (if you already unticked it, it stays off). The description was updated in all 10 languages.
 - **Stricter CSP without `'unsafe-inline'`**: `style-src 'self'` only, with Tauri per-load nonces for every `<style>` block. Overlay/rune rows are positioned through the CSSOM and sparkline colors come from CSS classes.
 - **Hardened release build**: `npm run build` now remaps local build/cargo paths (`--remap-path-prefix` + `/d1trimfile` for C dependencies, so no local username appears in the binary) and enables Control Flow Guard (`-C control-flow-guard`).
 - **poe.ninja resilience**: failed or partial price refreshes back off 15 → 30 → 60 minutes for automatic retries; the manual Refresh button is debounced to 5 seconds.
@@ -29,7 +29,7 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 
 ## Notes
 
-- Upgrade path: 2.0.0 → 2.0.1 is offered automatically (2.0.1 is newer). Download counts are tracked on GitHub Releases; anonymous usage stats are **on by default (opt-out)** in **Options → Privacy** and can be unticked at any time.
+- Upgrade path: 2.0.0 → 2.0.2 is offered automatically (2.0.2 is newer). Download counts are tracked on GitHub Releases; anonymous usage stats are **on by default (opt-out)** in **Options → Privacy** and can be unticked at any time.
 - Requires Windows 10/11 x64 and WebView2. Use borderless windowed / windowed mode (exclusive fullscreen can't be captured by GDI). Builds are not code-signed yet.
 - New here? 2.0.0 is the major rewrite: Rust + Tauri 2 backend, native in-process Windows OCR (no PowerShell/temp files), ~3 MB installer instead of ~94 MB, same features/planner/overlays.
 

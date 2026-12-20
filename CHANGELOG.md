@@ -4,7 +4,7 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
 
-## [2.0.1] - 2026-12-19
+## [2.0.2] - 2026-12-20
 
 ### Fixed
 - **Overlay item names reappearing even when Names was OFF.** Tauri's `emit` delivers an event to every
@@ -40,7 +40,6 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
 - **"Update available" banner restyled** in all themes: black bar (`#050505`) with a gold border, animated
   golden title text (moving shine), a light sweep across the bar and a softly pulsing/moving arrow icon
   (disabled automatically with `prefers-reduced-motion`). CTA button is dark with gold text.
-  Version stays 2.0.1.
 - **New logo in the header.** The old diamond + `Path of Expedition` text mark is replaced by the
   transparent wordmark logo (`src/img/logo.png`, 720x108, empty top/bottom margins trimmed to the
   lettering) rendered 52 px high, with only the league name centered underneath (no `· poe.ninja`
