@@ -6,6 +6,8 @@ Small patch for the **2.0.0** Rust + Tauri release (~3.2 MB installer). Recommen
 
 - **`Path of Expedition_2.0.2_x64-setup.exe`** — Windows 10/11 x64, per-user install (no admin prompt).
   SHA-256: `762579011D6CDC517103302104AB0F294CA28781CA4EC50E558AD9905C046BF2`
+- **`Path of Expedition 2.0.2.exe`** — Windows 10/11 x64 standalone executable (same app, no installer).
+  SHA-256: `82226876F7BC3AA6F5BD40DF869F7AC55D828E1DC6BF25989D37A5A6063699A7`
 
 ## Changelog
 
