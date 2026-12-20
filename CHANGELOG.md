@@ -15,16 +15,13 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   `minDivine`, and the overlay ignores payloads without `hideNames` or with OCR errors.
   **Item names now default to OFF** (`hide_names: true`); existing configs are migrated once
   (`namesDefaultOff`) so the app starts with names hidden, and re-enabling Names still persists.
-- **Overlay bars drifting lower again when Windows display scaling changed while the app was running.**
-  Overlay window sizing/scale now uses the live Win32 `GetDpiForMonitor` value for the overlay's monitor
-  (not Tauri's cached `scale_factor()`, which can stay stale at 1.0), and the overlay renderer converts
-  physical row coordinates to CSS with its real `window.devicePixelRatio`. Bars stay aligned with the
-  in-game rows and the legend no longer overlaps the last bar even if the payload scale is stale.
-- **Overlay bars drifting down / misaligned after display scaling changes.** Overlay positions are now
-  converted from capture pixels to CSS pixels using the overlay window's real DPI (`scale_factor`) and
-  a fresh Win32 `GetDpiForMonitor` reading for the captured region, instead of a cached monitor scale.
-  Changing Windows display scaling (100% ↔ 125% ↔ 150%) or moving windows across monitors no longer
-  shifts the price bars progressively lower than the in-game rows.
+- **Overlay prices drifting lower than the in-game rows after Windows display scaling changes or moving
+  across monitors.** Tauri's cached window scale factor can stay stale (e.g. 1.0 while WebView2 renders at
+  1.25), and changing display scaling (100% ↔ 125% ↔ 150%) or moving windows across monitors could slide
+  the bars progressively downward. Overlay window sizing/positions now use the live Win32
+  `GetDpiForMonitor` value for the overlay's monitor and the captured region, and the renderer converts
+  physical rows to CSS with its real `window.devicePixelRatio`. Bars stay aligned at any scaling
+  (verified: 125 px physical rows → 125 px physical bars at 125% scaling, even with a stale payload scale).
 - **Legend covering the last price bars.** The overlay window now reserves 150 CSS px below the last row
   (was 110), so the 4-line legend sits under the last bar instead of hiding the bottom reward rows.
 - **Price bars jittering / moving down slightly when hovering or clicking in-game.** Row Y positions are
@@ -49,8 +46,11 @@ Versioning; each release is tagged `vX.Y.Z` and matches the version in
   Resizing the window smaller shrinks everything proportionally (like a scaled picture) and resizing it
   larger grows it back — the layout never reflows/wraps and the menus stay exactly in place (also verified
   with longer locales such as German). The window can now be shrunk down to **35%** of the base layout
-  (minimum window inner size 462×266 DIP), so it fits in a corner of the screen; at very small sizes
-  text and buttons become tiny but stay laid out identically. In-game overlays are unchanged.
+  (minimum window inner size 462×266 DIP; previously it stopped at 85% / 1122×646), so it fits in a corner
+  of the screen. The old narrow-width (`<700 px`) one-column fallback was removed, so the layout no longer
+  reflows at small sizes, and the Options drawer and Region test modal fill the window height at every
+  zoom level. At very small sizes text and buttons become tiny but stay laid out identically. In-game
+  overlays are unchanged.
 - **Telemetry is on by default (opt-out).** Fresh installs start with `telemetry:true` (`telemetryConsent:1`),
   so **Options → Privacy → Send anonymous usage statistics** is checked and the project can see how many
   users it has. Unticking stops collection (`telemetry:false`); configs from 2.0.0/2.0.1 without
