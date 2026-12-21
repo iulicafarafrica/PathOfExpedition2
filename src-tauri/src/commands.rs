@@ -122,7 +122,10 @@ async fn fetch_release(state: &AppState) -> Result<Option<Release>, String> {
             a.iter()
                 .filter_map(|x| {
                     let name = x["name"].as_str()?.to_string();
-                    if !name.to_ascii_lowercase().ends_with(".exe") {
+                    let lower = name.to_ascii_lowercase();
+                    // `.sig` e pastrat in lista ca sa putem gasi semnatura asset-ului ales
+                    // (pick_asset alege oricum doar `.exe`).
+                    if !lower.ends_with(".exe") && !lower.ends_with(".sig") {
                         return None;
                     }
                     Some(Asset {
@@ -391,7 +394,7 @@ pub async fn check_update(app: AppHandle, state: State<'_, AppState>) -> Result<
     }
 }
 
-/// Asset-ul il alege main-ul, nu rendererul. Descarcare -> verificare (host/size/SHA-256) ->
+/// Descarcare -> verificare (host/size/SHA-256 + semnatura Minisign) ->
 /// scriere intr-un director temporar NOU (nu o cale predictibila) -> re-verificare -> lansare.
 #[tauri::command]
 pub async fn do_update(webview: Webview, app: AppHandle, state: State<'_, AppState>) -> Result<Value, String> {
@@ -406,6 +409,10 @@ pub async fn do_update(webview: Webview, app: AppHandle, state: State<'_, AppSta
         }
         let asset = update::pick_asset(&release.assets).ok_or("No downloadable asset")?.clone();
         update::check_asset_meta(&asset).map_err(|e| e.to_string())?;
+        let sig_asset = update::find_signature_asset(&release.assets, &asset)
+            .ok_or_else(|| update::UpdateError::NoSignature.to_string())?
+            .clone();
+        update::check_signature_meta(&sig_asset).map_err(|e| e.to_string())?;
 
         let resp = state.http.get(&asset.url).send().await.map_err(|e| e.to_string())?;
         if !resp.status().is_success() {
@@ -414,6 +421,18 @@ pub async fn do_update(webview: Webview, app: AppHandle, state: State<'_, AppSta
         let bytes = resp.bytes().await.map_err(|e| e.to_string())?;
         let sha = update::verify_asset(&asset, &bytes).map_err(|e| e.to_string())?;
 
+        // Semnatura Minisign (`.sig` din acelasi release, verificata cu cheia publica din binar).
+        let sig_resp = state.http.get(&sig_asset.url).send().await.map_err(|e| e.to_string())?;
+        if !sig_resp.status().is_success() {
+            return Err(format!("Signature download failed (HTTP {})", sig_resp.status()));
+        }
+        let sig_bytes = sig_resp.bytes().await.map_err(|e| e.to_string())?;
+        if sig_bytes.len() as u64 != sig_asset.size || sig_bytes.len() as u64 > update::MAX_SIGNATURE_BYTES {
+            return Err(update::UpdateError::BadSignature.to_string());
+        }
+        let sig_text = std::str::from_utf8(&sig_bytes).map_err(|_| update::UpdateError::BadSignature.to_string())?;
+        update::verify_update_signature(sig_text, &bytes).map_err(|e| e.to_string())?;
+
         let dir = tempfile::Builder::new().prefix("poe-update-").tempdir().map_err(|e| e.to_string())?.keep();
         let dest = dir.join(safe_file_name(&asset.name));
         let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&dest).map_err(|e| e.to_string())?;
@@ -421,9 +440,10 @@ pub async fn do_update(webview: Webview, app: AppHandle, state: State<'_, AppSta
         f.sync_all().map_err(|e| e.to_string())?;
         drop(f);
 
-        // re-verificare imediat inainte de lansare (reduce fereastra TOCTOU)
+        // re-verificare imediat inainte de lansare (reduce fereastra TOCTOU): SHA-256 + semnatura
         let on_disk = std::fs::read(&dest).map_err(|e| e.to_string())?;
         update::verify_asset(&asset, &on_disk).map_err(|e| e.to_string())?;
+        update::verify_update_signature(sig_text, &on_disk).map_err(|e| e.to_string())?;
         if telemetry_on(&state) {
             let _ = app.track_event(
                 "update_started",
@@ -431,7 +451,7 @@ pub async fn do_update(webview: Webview, app: AppHandle, state: State<'_, AppSta
             );
         }
         app.opener().open_path(dest.to_string_lossy(), None::<&str>).map_err(|e| e.to_string())?;
-        Ok(json!({ "ok": true, "name": asset.name, "sha256": sha, "mode": "installer" }))
+        Ok(json!({ "ok": true, "name": asset.name, "sha256": sha, "signed": true, "mode": "installer" }))
     };
     Ok(match run.await {
         Ok(v) => v,
@@ -836,6 +856,7 @@ pub async fn open_debug(app: AppHandle) -> Value {
     match WebviewWindowBuilder::new(&app, "debug", WebviewUrl::App("debug.html".into()))
         .title("Debug - Path of Expedition")
         .inner_size(720.0, 520.0)
+        .additional_browser_args(windows::BROWSER_ARGS)
         .on_navigation(|url| windows::allowed_navigation(url))
         .on_new_window(|_url, _features| tauri::webview::NewWindowResponse::Deny)
         .build()
@@ -1182,6 +1203,7 @@ async fn select_region_flow(app: AppHandle, kind: &'static str) -> Value {
         .decorations(false)
         .resizable(true)
         .always_on_top(true)
+        .additional_browser_args(windows::BROWSER_ARGS)
         .on_navigation(|url| windows::allowed_navigation(url))
         .on_new_window(|_url, _features| tauri::webview::NewWindowResponse::Deny)
         .build();

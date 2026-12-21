@@ -13,6 +13,13 @@ pub const RUNE_OVERLAY_STRIP: f64 = 430.0; // px DIP in dreapta regiunii de rune
 pub const MIN_INNER_W: f64 = 462.0; // 1320 * 0.35
 pub const MIN_INNER_H: f64 = 266.0; // 760 * 0.35
 
+/// Argumente WebView2 explicite pentru toate ferestrele: aceleasi default-uri wry 0.58
+/// (`msWebOOUI`, `msPdfOOUI` + autoplay pentru alerte audio), dar FARA `msSmartScreenProtection`
+/// (SmartScreen-ul WebView2 ramane activ). `additional_browser_args` INLOCUIESTE complet sirul
+/// implicit al wry, deci trebuie sa includem explicit si autoplay. Toate webview-urile folosesc
+/// acelasi sir (wry cere argumente identice cand impart acelasi data directory).
+pub const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI --autoplay-policy=no-user-gesture-required";
+
 /// Best practice Tauri: fereastra poate naviga doar catre paginile noastre locale
 /// (aceeasi origine: `tauri://localhost` / `http://tauri.localhost` in release,
 /// `http://127.0.0.1:1430` in dev). Orice link extern trece prin `open_external`.
@@ -57,6 +64,7 @@ pub fn build_main(app: &AppHandle, bounds: Option<(i32, i32, u32, u32)>) -> Resu
         // fara rearanjare, deci fereastra poate sta si intr-un colt de ecran
         .min_inner_size(MIN_INNER_W, MIN_INNER_H)
         .background_color(tauri::window::Color(17, 24, 39, 255))
+        .additional_browser_args(BROWSER_ARGS)
         .visible(false)
         .on_navigation(|url| allowed_navigation(url))
         .on_new_window(|_url, _features| NewWindowResponse::Deny)
@@ -108,6 +116,7 @@ pub fn create_overlay(app: &AppHandle, label: &str, page: &str, b: (i32, i32, u3
     let (x, y, w, h) = b;
     let win = WebviewWindowBuilder::new(app, label, WebviewUrl::App(page.into()))
         .title("Path of Expedition overlay")
+        .additional_browser_args(BROWSER_ARGS)
         .transparent(true)
         .decorations(false)
         .always_on_top(true)

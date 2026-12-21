@@ -4,6 +4,32 @@ All notable changes to Path of Expedition. This project follows Semantic
 Versioning; each release is tagged `vX.Y.Z` and matches the version in
 `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`.
 
+## [2.0.3] - 2026-12-21
+
+### Changed
+- **Smaller header logo.** The wordmark logo in the app header is now 36 px high (was 52 px), so the
+  header is more compact and leaves more room for the tabs. The rest of the layout, the tabs, the
+  options drawer and the elastic window scaling (35%-140%) are unchanged.
+- **Signed updates (Minisign).** The updater now also downloads the `.sig` file published next to the
+  installer in the GitHub release and verifies its **Minisign** signature with a public key embedded
+  in the app, on top of the existing size + SHA-256 check. It does this twice: on the downloaded bytes
+  and again on the file written to disk, immediately before launching it. A release without a valid
+  `.sig` is refused, so a compromised GitHub account/release can no longer push an arbitrary
+  executable. (Clients older than 2.0.3 do not check the signature; all releases from 2.0.3 on are
+  signed.)
+- **Single `reqwest` version (0.13).** The app now uses the same `reqwest` 0.13.5 as the telemetry
+  plugin instead of also bundling 0.12.28. Our HTTP client (poe.ninja, GitHub API/update downloads)
+  calls `.no_proxy()`, so it still connects directly and ignores `HTTP_PROXY`/`HTTPS_PROXY`/system
+  proxy settings; TLS trust uses the Windows certificate store via `rustls-platform-verifier`.
+- **WebView2 SmartScreen left enabled.** All windows now pass explicit WebView2 arguments without
+  `msSmartScreenProtection` (keeping the `msWebOOUI`/`msPdfOOUI` disables and audio autoplay for
+  alerts), instead of inheriting wry's default that turned WebView2 SmartScreen off.
+
+### Notes
+- Patch release: same features as 2.0.2. Installs as an automatic update and keeps your settings.
+- The update signing key is offline and not part of the repository; each release uploads the
+  `.exe` + matching `.exe.sig` files.
+
 ## [2.0.2] - 2026-12-20
 
 ### Fixed

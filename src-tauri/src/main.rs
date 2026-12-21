@@ -80,6 +80,10 @@ fn main() {
             let http = reqwest::Client::builder()
                 .user_agent(format!("PathOfExpedition/{} (desktop app)", app.package_info().version))
                 .timeout(Duration::from_secs(20))
+                // Request-urile noastre (poe.ninja, GitHub) merg direct, fara proxy din mediu/registru.
+                // Feature-ul `system-proxy` e activ in build prin unificarea de features cu
+                // tauri-plugin-aptabase (acelasi reqwest 0.13), deci il oprim explicit aici.
+                .no_proxy()
                 .build()?;
             app.manage(AppState {
                 dir,
