@@ -2,3 +2,5 @@ node_modules/
 target/
 src-tauri/gen/
 *.bad
+releases/
+stats/
